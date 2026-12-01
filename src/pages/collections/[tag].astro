@@ -132,7 +132,7 @@ const productCount = collectionProducts.length;
     
     <div class="relative z-10 container mx-auto px-6 pb-16 text-center text-sb-cream">
       <!-- Breadcrumbs -->
-      <nav class="text-[10px] tracking-luxury uppercase font-bold text-gray-300 mb-6 flex justify-center items-center space-x-2 reveal">
+      <nav class="text-[10px] tracking-luxury uppercase font-bold text-[#E8E4DC] mb-6 flex justify-center items-center space-x-2 reveal">
         <a href="/" class="hover:text-sb-gold transition-colors">Home</a>
         <span class="text-gray-500">/</span>
         <span class="text-gray-500">Collections</span>
@@ -141,7 +141,7 @@ const productCount = collectionProducts.length;
       </nav>
       
       <h1 class="font-serif text-6xl md:text-8xl mb-6 font-light reveal">{displayTitle}</h1>
-      <p class="text-lg md:text-xl font-light italic max-w-2xl mx-auto text-gray-300 reveal drop-shadow-md">
+      <p class="text-lg md:text-xl font-light italic max-w-2xl mx-auto text-[#E8E4DC] reveal drop-shadow-md">
         {currentCollection.description}
       </p>
     </div>
@@ -176,7 +176,7 @@ const productCount = collectionProducts.length;
       {productCount === 0 ? (
         <div class="col-span-full text-center py-24">
           <i class="fas fa-seedling text-sb-gold text-4xl mb-6 opacity-50"></i>
-          <p class={`text-2xl font-serif mb-2 font-light ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>We are currently arranging new blooms.</p>
+          <p class={`text-2xl font-serif mb-2 font-light ${isDark ? 'text-[#E8E4DC]' : 'text-[#2A2A2A]'}`}>We are currently arranging new blooms.</p>
           <p class={`text-sm font-light ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Check back shortly for our updated <strong>{displayTitle}</strong> collection.</p>
           <a href="/" class="inline-block mt-8 text-[10px] uppercase tracking-luxury font-bold border-b border-sb-gold text-sb-gold pb-1 hover:text-sb-black hover:border-sb-black transition-colors">Return to Home</a>
         </div>

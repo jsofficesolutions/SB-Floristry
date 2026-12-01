@@ -11,13 +11,13 @@ import Layout from '../layouts/Layout.astro';
   <!-- Studio Image Slot: Clean editorial detail shot of hand-written commission notes beside secateurs, ribbon, and freshly conditioned blooms -->
   <section class="py-20 md:py-28 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-4xl text-center">
-      <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-5 block">
+      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
         Enquiries &amp; Consultations &bull; Romford Studio
       </span>
       <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-charcoal leading-[1.08] mb-6">
         Start Your Floral Enquiry
       </h1>
-      <p class="text-base md:text-xl text-gray-700 font-light leading-relaxed max-w-3xl mx-auto">
+      <p class="text-base md:text-xl text-[#2A2A2A] font-light leading-relaxed max-w-3xl mx-auto">
         Whether you are planning a 2027 wedding, commissioning a bespoke or gothic bouquet, arranging a sympathy tribute, or styling a commercial venue, share the essentials below. Biljana and Sonja read every message personally.
       </p>
     </div>
@@ -33,7 +33,7 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-4">
             Tell Us What You Have in Mind
           </h2>
-          <p class="text-gray-600 font-light leading-relaxed mb-10 text-base md:text-lg">
+          <p class="text-[#2A2A2A] font-light leading-relaxed mb-10 text-base md:text-lg">
             You do not need every stem decided before getting in touch. Share your date, postcode or venue, approximate budget, and any saved inspiration images—and we will reply within 24 to 48 hours.
           </p>
 
@@ -49,7 +49,7 @@ import Layout from '../layouts/Layout.astro';
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div class="space-y-2">
-                <label for="ct-name" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                <label for="ct-name" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
                   Your Name *
                 </label>
                 <input
@@ -63,7 +63,7 @@ import Layout from '../layouts/Layout.astro';
               </div>
 
               <div class="space-y-2">
-                <label for="ct-email" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                <label for="ct-email" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
                   Email Address *
                 </label>
                 <input
@@ -79,7 +79,7 @@ import Layout from '../layouts/Layout.astro';
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div class="space-y-2">
-                <label for="ct-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                <label for="ct-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
                   Telephone Number *
                 </label>
                 <input
@@ -93,7 +93,7 @@ import Layout from '../layouts/Layout.astro';
               </div>
 
               <div class="space-y-2">
-                <label for="ct-service" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                <label for="ct-service" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
                   What Are You Enquiring About? *
                 </label>
                 <select
@@ -116,7 +116,7 @@ import Layout from '../layouts/Layout.astro';
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div class="space-y-2">
-                <label for="ct-date" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                <label for="ct-date" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
                   Event, Service, or Delivery Date
                 </label>
                 <input
@@ -129,7 +129,7 @@ import Layout from '../layouts/Layout.astro';
               </div>
 
               <div class="space-y-2">
-                <label for="ct-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                <label for="ct-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
                   Delivery Postcode or Venue Name *
                 </label>
                 <input
@@ -144,7 +144,7 @@ import Layout from '../layouts/Layout.astro';
             </div>
 
             <div class="space-y-2">
-              <label for="ct-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+              <label for="ct-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
                 Approximate Budget
               </label>
               <select
@@ -163,7 +163,7 @@ import Layout from '../layouts/Layout.astro';
             </div>
 
             <div class="space-y-2">
-              <label for="ct-details" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+              <label for="ct-details" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
                 Colour Palette, Style &amp; Details *
               </label>
               <textarea
@@ -177,7 +177,7 @@ import Layout from '../layouts/Layout.astro';
             </div>
 
             <div class="space-y-2">
-              <label for="ct-photos" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+              <label for="ct-photos" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
                 Upload Inspiration Photos (Optional)
               </label>
               <input
@@ -186,7 +186,7 @@ import Layout from '../layouts/Layout.astro';
                 name="inspirationPhotos"
                 accept="image/*"
                 multiple
-                class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:border file:border-sb-charcoal/25 file:text-xs file:uppercase file:tracking-wider file:bg-white file:text-sb-charcoal hover:file:border-sb-gold-brushed cursor-pointer"
+                class="w-full text-sm text-[#2A2A2A] file:mr-4 file:py-2 file:px-4 file:border file:border-sb-charcoal/25 file:text-xs file:uppercase file:tracking-wider file:bg-white file:text-sb-charcoal hover:file:border-sb-gold-brushed cursor-pointer"
               />
               <p class="text-[11px] text-gray-500 font-light">Up to 3 images</p>
               <p data-file-status class="hidden text-xs text-sb-gold-brushed font-medium"></p>
@@ -201,7 +201,7 @@ import Layout from '../layouts/Layout.astro';
               </button>
             </div>
 
-            <p class="text-xs text-gray-600 font-light leading-relaxed border-t border-sb-charcoal/10 pt-5">
+            <p class="text-xs text-[#2A2A2A] font-light leading-relaxed border-t border-sb-charcoal/10 pt-5">
               No payment is taken today. Once we confirm availability and your brief, we will send a tailored proposal or a private, secure payment link.
             </p>
           </form>
@@ -235,7 +235,7 @@ import Layout from '../layouts/Layout.astro';
               <div class="border-t border-white/10 pt-6">
                 <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">Location</p>
                 <p class="text-sb-alabaster font-normal mb-2">Private Design Studio — Romford, Essex</p>
-                <p class="text-gray-300 leading-relaxed mb-3">
+                <p class="text-[#E8E4DC] leading-relaxed mb-3">
                   Hand-delivering bespoke bouquets within 12 miles of Romford, and styling weddings, events, corporate spaces, and sympathy tributes across Essex and Greater London.
                 </p>
                 <p class="text-xs text-gray-400 italic leading-relaxed">
@@ -245,7 +245,7 @@ import Layout from '../layouts/Layout.astro';
 
               <div class="border-t border-white/10 pt-6">
                 <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-3">Studio Hours</p>
-                <ul class="space-y-2.5 text-gray-300">
+                <ul class="space-y-2.5 text-[#E8E4DC]">
                   <li class="flex justify-between gap-4 border-b border-white/10 pb-2">
                     <span>Monday – Friday</span>
                     <span class="text-sb-alabaster">9:00am – 5:00pm</span>
@@ -265,7 +265,7 @@ import Layout from '../layouts/Layout.astro';
                 <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">
                   Sympathy Reassurance Note
                 </p>
-                <p class="text-gray-300 leading-relaxed mb-3">
+                <p class="text-[#E8E4DC] leading-relaxed mb-3">
                   Arranging funeral flowers and prefer not to fill in a form? Call us directly on <a href="tel:07712707849" class="text-sb-gold-brushed font-bold hover:underline">07712 707 849</a> and we will talk everything through at your pace.
                 </p>
                 <a href="/funerals/" class="text-[11px] uppercase tracking-luxury text-sb-gold-brushed font-bold hover:underline">
@@ -284,7 +284,7 @@ import Layout from '../layouts/Layout.astro';
   <section class="py-24 bg-sb-alabaster text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
           Before You Enquire
         </span>
         <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light">
@@ -298,7 +298,7 @@ import Layout from '../layouts/Layout.astro';
             <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
               01. Bespoke &amp; Gothic Bouquets
             </h3>
-            <p class="text-gray-600 font-light leading-relaxed mb-6">
+            <p class="text-[#2A2A2A] font-light leading-relaxed mb-6">
               Starting from £120. Please allow 5 to 7 days’ notice so we can order fresh, luxury-grade stems specifically for your palette. Hand-delivered personally within 12 miles of Romford (Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Loughton, Epping, and Wanstead) or studio collection by appointment.
             </p>
           </div>
@@ -317,7 +317,7 @@ import Layout from '../layouts/Layout.astro';
             <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
               02. Weddings, Events &amp; Corporate
             </h3>
-            <p class="text-gray-600 font-light leading-relaxed mb-6">
+            <p class="text-[#2A2A2A] font-light leading-relaxed mb-6">
               Now welcoming 2027 wedding bookings across Essex and Greater London. For private events, staircase installations, and luxury stem bars, we ideally recommend at least one month’s notice, though we are always happy to check shorter dates. Weekly corporate accounts start from £100 per week.
             </p>
           </div>
@@ -336,7 +336,7 @@ import Layout from '../layouts/Layout.astro';
             <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
               03. Funerals &amp; Sympathy
             </h3>
-            <p class="text-gray-600 font-light leading-relaxed mb-6">
+            <p class="text-[#2A2A2A] font-light leading-relaxed mb-6">
               Direct delivery to funeral directors and homes across Romford, Brentwood, Chigwell, Chelmsford, Epping, and Greater London. While 5 to 7 days’ notice helps us source specialist stems, we understand funeral timings move quickly—please call us even at shorter notice.
             </p>
           </div>

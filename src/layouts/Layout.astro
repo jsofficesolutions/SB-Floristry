@@ -144,12 +144,50 @@ const isDark = theme === 'dark';
 
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      transform: translateY(28px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
     .reveal.active {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .reveal-image {
+      opacity: 0;
+      clip-path: inset(12% 8% 12% 8%);
+      transform: translateY(16px);
+      transition:
+        opacity 0.45s ease-out var(--delay, 0ms),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+        clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(0.55s + var(--delay, 0ms));
+      will-change: clip-path, opacity, transform;
+    }
+    .reveal-image.active {
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0%);
+      transform: translateY(0);
+    }
+    .reveal-image img {
+      transform: scale(1.14);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+      will-change: transform;
+    }
+    .reveal-image.active img {
+      transform: scale(1);
+    }
+    .group:hover .reveal-image.active img {
+      transform: scale(1.04);
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-image, .reveal-image img {
+        opacity: 1 !important;
+        clip-path: none !important;
+        transform: none !important;
+        transition: none !important;
+      }
     }
 
     .btn-luxury {
@@ -178,7 +216,7 @@ const isDark = theme === 'dark';
     }
   </style>
 </head>
-<body class={`font-sans flex flex-col min-h-screen antialiased ${isDark ? 'bg-sb-obsidian text-sb-alabaster' : 'bg-sb-alabaster text-sb-charcoal'}`}>
+<body class={`font-sans text-[17px] leading-relaxed flex flex-col min-h-screen antialiased ${isDark ? 'bg-sb-obsidian text-[#E8E4DC]' : 'bg-sb-alabaster text-[#2A2A2A]'}`}>
 
   {!minimalChrome && <Header theme={theme} />}
 
@@ -191,7 +229,7 @@ const isDark = theme === 'dark';
 
   <script is:inline>
     document.addEventListener('astro:page-load', () => {
-      const revealEls = document.querySelectorAll('.reveal');
+      const revealEls = document.querySelectorAll('.reveal, .reveal-image');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
           (entries) => {
@@ -202,7 +240,7 @@ const isDark = theme === 'dark';
               }
             });
           },
-          { rootMargin: '80px', threshold: 0.05 }
+          { rootMargin: '0px 0px -60px 0px', threshold: 0.12 }
         );
         revealEls.forEach((el) => observer.observe(el));
       } else {
