@@ -5,203 +5,309 @@ import CartModal from '../components/CartModal.astro';
 import { ViewTransitions } from 'astro:transitions';
 import { features } from '../config/features';
 
-const { title, description } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  robots?: string;
+  theme?: 'light' | 'dark';
+  minimalChrome?: boolean;
+  includeLocalBusinessSchema?: boolean;
+  ogImage?: string;
+}
 
-// Clean title format: prevent double " | SB Floristry"
+const {
+  title,
+  description,
+  robots = 'index, follow',
+  theme = 'light',
+  minimalChrome = false,
+  includeLocalBusinessSchema = false,
+  ogImage = 'https://www.sbfloristry.co.uk/images/hero.jpg',
+} = Astro.props;
+
 const cleanTitle = title?.includes('SB Floristry') ? title : `${title} | SB Floristry`;
+const canonicalUrl = new URL(Astro.url.pathname, 'https://www.sbfloristry.co.uk').toString();
 
-// Unified Studio Contact Line
-const STUDIO_PHONE = "+447712707849";
-const STUDIO_PHONE_INTL = "+447983145311";
-
-// JSON-LD for Local Business SEO (Luxury Studio)
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "Florist",
-  "name": "SB Floristry",
-  "image": "https://www.sbfloristry.co.uk/images/hero.jpg",
-  "@id": "https://www.sbfloristry.co.uk",
-  "url": "https://www.sbfloristry.co.uk",
-  "telephone": STUDIO_PHONE,
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "",
-    "addressLocality": "Romford",
-    "addressRegion": "Essex",
-    "postalCode": "RM1",
-    "addressCountry": "GB"
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Florist', 'LocalBusiness'],
+  name: 'SB Floristry',
+  description:
+    'Mother-and-daughter luxury floral design studio in Romford, Essex, crafting bespoke bouquets, wedding installations, corporate florals, gothic botanical designs, and dignified sympathy tributes across Essex and Greater London.',
+  image: 'https://www.sbfloristry.co.uk/images/hero.jpg',
+  '@id': 'https://www.sbfloristry.co.uk/#studio',
+  url: 'https://www.sbfloristry.co.uk',
+  telephone: '+447712707849',
+  email: 'info@sbfloristry.co.uk',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Romford',
+    addressRegion: 'Essex',
+    addressCountry: 'GB',
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 51.579,
-    "longitude": 0.184
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
-    ],
-    "opens": "09:00",
-    "closes": "18:00"
-  },
-  "priceRange": "£££"
+  areaServed: [
+    'Romford',
+    'Brentwood',
+    'Chigwell',
+    'Chelmsford',
+    'Epping',
+    'Gidea Park',
+    'Upminster',
+    'Hornchurch',
+    'Loughton',
+    'Essex',
+    'Greater London',
+  ],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '17:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday'],
+      opens: '09:00',
+      closes: '14:00',
+    },
+  ],
+  priceRange: '£££',
 };
+
+const isDark = theme === 'dark';
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-GB" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{cleanTitle}</title>
-    <meta name="description" content={description}>
-    
-    <ViewTransitions />
-    
-    <!-- Open Graph / Facebook / WhatsApp Preview -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.sbfloristry.co.uk/">
-    <meta property="og:title" content={cleanTitle}>
-    <meta property="og:description" content={description}>
-    <meta property="og:image" content="https://www.sbfloristry.co.uk/images/hero.jpg">
-    <meta property="og:site_name" content="SB Floristry">
-    
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{cleanTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={robots} />
+  <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Schema.org JSON-LD for Local SEO -->
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <ViewTransitions />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={cleanTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:site_name" content="SB Floristry" />
 
-    <style is:global>
-        :root {
-            --sb-gold: #D4AF37;
-            --sb-cream: #F9F8F6;
-            --sb-black: #0a0a0a;
-            --sb-dark: #1A1A1A;
-        }
-        
-        .font-serif { font-family: 'Playfair Display', serif; }
-        .font-sans { font-family: 'Lato', sans-serif; }
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-        .hero-zoom { animation: slowZoom 25s infinite alternate; }
-        @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.05); } }
+  {includeLocalBusinessSchema && (
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  )}
 
-        .text-gold-metallic {
-            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-            -webkit-background-clip: text; background-clip: text; color: transparent;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
 
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        
-        img { opacity: 0; transition: opacity 1.2s ease-out; }
-        img.loaded { opacity: 1; }
-        
-        .btn-luxury { position: relative; overflow: hidden; transition: color 0.4s; z-index: 1; }
-        .btn-luxury::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: #D4AF37; z-index: -1; transform: scaleY(0); transform-origin: bottom;
-            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-        }
-        .btn-luxury:hover::before { transform: scaleY(1); }
-        .btn-luxury:hover { color: #0a0a0a !important; border-color: #D4AF37; }
-    </style>
+  <style is:global>
+    :root {
+      --sb-gold: #D4AF37;
+      --sb-gold-brushed: #C5A059;
+      --sb-cream: #F9F8F6;
+      --sb-alabaster: #F9F8F6;
+      --sb-linen: #F3EFE9;
+      --sb-black: #0a0a0a;
+      --sb-obsidian: #0D0D0D;
+      --sb-dark: #1A1A1A;
+    }
+
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .font-sans { font-family: 'Lato', sans-serif; }
+
+    .hero-zoom { animation: slowZoom 25s infinite alternate; }
+    @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.05); } }
+
+    .text-gold-metallic {
+      background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-luxury {
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s, border-color 0.4s;
+      z-index: 1;
+    }
+    .btn-luxury::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #C5A059;
+      z-index: -1;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .btn-luxury:hover::before { transform: scaleY(1); }
+    .btn-luxury:hover {
+      color: #0D0D0D !important;
+      border-color: #C5A059 !important;
+    }
+  </style>
 </head>
-<body class="bg-[#F9F8F6] font-sans text-[#1A1A1A] flex flex-col min-h-screen">
-    
-    <Header />
-    
-    <main class="flex-grow transition-colors duration-500">
-        <slot />
-    </main>
+<body class={`font-sans flex flex-col min-h-screen antialiased ${isDark ? 'bg-sb-obsidian text-sb-alabaster' : 'bg-sb-alabaster text-sb-charcoal'}`}>
 
-    {features.deliveryChecker && (
-      <div class="fixed bottom-6 right-6 z-[90] flex flex-col gap-4 items-end">
-          <div class="relative group flex items-center">
-              <div id="deliveryTooltip" class="absolute right-full mr-4 bg-sb-black text-sb-gold text-[10px] uppercase tracking-widest font-bold py-3 px-5 whitespace-nowrap shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-sm">
-                  Check Delivery Eligibility
-              </div>
-              <button id="openDeliveryModal" aria-label="Check Delivery Eligibility" class="w-12 h-12 bg-sb-black text-sb-gold rounded-full shadow-2xl flex items-center justify-center border border-sb-gold/20 hover:bg-sb-gold hover:text-sb-black transition-colors duration-300 group focus:outline-none">
-                  <i class="fas fa-truck text-lg"></i>
-              </button>
-          </div>
-      </div>
+  {!minimalChrome && <Header theme={theme} />}
 
-      <div id="deliveryModal" class="fixed inset-0 bg-black/60 z-[100] hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm flex items-center justify-center p-4">
-          <div class="bg-sb-cream w-full max-w-md p-8 relative shadow-2xl transform scale-95 transition-transform duration-300" id="deliveryModalContent">
-              <button id="closeDeliveryModal" class="absolute top-4 right-4 text-gray-400 hover:text-sb-gold transition-colors focus:outline-none" aria-label="Close modal">
-                  <i class="fas fa-times text-xl"></i>
-              </button>
-              <h4 class="font-serif text-3xl text-sb-black mb-2">Delivery Check</h4>
-              <div class="flex flex-col gap-3">
-                  <input type="text" id="modalPostcodeInput" placeholder="Enter Postcode (e.g. RM1)" aria-label="Postcode" class="w-full bg-white px-4 py-3 text-xs tracking-widest outline-none border border-gray-200 focus:border-sb-gold transition-colors uppercase text-center">
-                  <button id="modalCheckPostcodeBtn" class="w-full bg-sb-black text-sb-gold px-6 py-3 text-[10px] font-bold tracking-luxury uppercase hover:bg-sb-gold hover:text-sb-black transition-colors focus:outline-none">Verify Postcode</button>
-              </div>
-              <div id="modalPostcodeResult" class="mt-4 text-center text-xs font-bold tracking-luxury hidden animate-fade-in min-h-[20px]"></div>
-          </div>
-      </div>
-    )}
+  <main class="flex-grow transition-colors duration-500">
+    <slot />
+  </main>
 
-    <Footer />
-    {features.shop && <CartModal />}
+  {!minimalChrome && <Footer />}
+  {!minimalChrome && features.shop && <CartModal />}
 
-    <script is:inline>
-        document.addEventListener('astro:page-load', () => {
-            const observer = new IntersectionObserver((entries) => { 
-                entries.forEach(entry => { 
-                    if (entry.isIntersecting) entry.target.classList.add('active'); 
-                }); 
-            }, { rootMargin: '100px', threshold: 0.1 });
-            
-            document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-            document.querySelectorAll('img').forEach(img => {
-                if (img.complete) img.classList.add('loaded');
-                else img.addEventListener('load', () => img.classList.add('loaded'));
+  <script is:inline>
+    document.addEventListener('astro:page-load', () => {
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+              }
             });
+          },
+          { rootMargin: '80px', threshold: 0.05 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('active'));
+      }
 
-            const contactForm = document.getElementById('home-contact-form');
-            if (contactForm) {
-                contactForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    const btn = contactForm.querySelector('button[type="submit"]');
-                    const origText = btn ? btn.innerText : 'SEND INQUIRY';
-                    if (btn) {
-                        btn.disabled = true;
-                        btn.innerText = 'DISPATCHING...';
-                    }
+      // Bind any commission/enquiry brief forms using data-enquire-form
+      document.querySelectorAll('form[data-enquire-form]').forEach((form) => {
+        if (form.dataset.bound === 'true') return;
+        form.dataset.bound = 'true';
 
-                    const formData = new FormData(contactForm);
-                    const payload = Object.fromEntries(formData.entries());
-
-                    try {
-                        const res = await fetch('/api/enquire', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(payload)
-                        });
-                        const result = await res.json();
-                        if (res.ok && result.success) {
-                            contactForm.innerHTML = `<div class='py-12 text-center bg-white/5 border border-white/10 p-8'><h4 class='font-serif text-3xl text-sb-cream mb-2 font-light'>Inquiry Received</h4><p class='text-gray-300 font-light text-sm'>Our studio directors review all commissions personally and will be in touch shortly.</p></div>`;
-                        } else {
-                            throw new Error(result.error || 'Failed to send inquiry.');
-                        }
-                    } catch (err) {
-                        alert(err.message || 'Error sending inquiry. Please try again or reach out to studio@sbfloristry.co.uk.');
-                        if (btn) {
-                            btn.disabled = false;
-                            btn.innerText = origText;
-                        }
-                    }
-                });
+        const fileInput = form.querySelector('input[type="file"]');
+        const fileStatus = form.querySelector('[data-file-status]');
+        if (fileInput) {
+          fileInput.addEventListener('change', () => {
+            const files = Array.from(fileInput.files || []);
+            if (files.length > 3) {
+              if (fileStatus) {
+                fileStatus.textContent = 'Please select up to 3 inspiration images.';
+                fileStatus.classList.remove('hidden');
+              }
+              fileInput.value = '';
+              return;
             }
+            const oversized = files.find((f) => f.size > 5 * 1024 * 1024);
+            if (oversized) {
+              if (fileStatus) {
+                fileStatus.textContent = `"${oversized.name}" exceeds 5MB. Please choose a smaller image.`;
+                fileStatus.classList.remove('hidden');
+              }
+              fileInput.value = '';
+              return;
+            }
+            if (fileStatus) {
+              if (files.length > 0) {
+                fileStatus.textContent = `${files.length} image${files.length === 1 ? '' : 's'} selected: ${files.map((f) => f.name).join(', ')}`;
+                fileStatus.classList.remove('hidden');
+              } else {
+                fileStatus.textContent = '';
+                fileStatus.classList.add('hidden');
+              }
+            }
+          });
+        }
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          const statusBox = form.querySelector('[data-form-status]');
+          const successHeading = form.dataset.successHeading || 'Thank You — Your Enquiry Is With Us';
+          const successBody =
+            form.dataset.successBody ||
+            'Your message has reached Sonja and Biljana at our Romford studio. We read every enquiry personally and will reply within 24 to 48 hours. If your enquiry is urgent—particularly regarding a funeral tribute—please call us directly on 07712 707 849.';
+          const isDarkForm = form.dataset.darkForm === 'true';
+          const origText = btn ? btn.textContent.trim() : 'Send';
+
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'SENDING...';
+          }
+          if (statusBox) {
+            statusBox.className = 'hidden';
+            statusBox.textContent = '';
+          }
+
+          try {
+            const formData = new FormData(form);
+            const res = await fetch('/api/enquire', {
+              method: 'POST',
+              body: formData,
+            });
+            const result = await res.json();
+
+            if (res.ok && result.success) {
+              form.innerHTML = isDarkForm
+                ? `<div class="py-12 px-8 bg-white/[0.03] border border-sb-gold-brushed/40 text-center">
+                     <h3 class="font-serif text-3xl text-sb-alabaster mb-3 font-light">${successHeading}</h3>
+                     <div class="w-12 h-px bg-sb-gold-brushed mx-auto my-4"></div>
+                     <p class="text-gray-300 font-light text-base leading-relaxed max-w-lg mx-auto">${successBody}</p>
+                   </div>`
+                : `<div class="py-12 px-8 bg-white border border-sb-gold-brushed/30 text-center shadow-sm">
+                     <h3 class="font-serif text-3xl text-sb-charcoal mb-3 font-light">${successHeading}</h3>
+                     <div class="w-12 h-px bg-sb-gold-brushed mx-auto my-4"></div>
+                     <p class="text-gray-600 font-light text-base leading-relaxed max-w-lg mx-auto">${successBody}</p>
+                   </div>`;
+            } else {
+              throw new Error(result.error || 'Unable to send your enquiry right now.');
+            }
+          } catch (err) {
+            if (statusBox) {
+              statusBox.className = isDarkForm
+                ? 'p-4 mb-4 text-xs tracking-wider bg-red-950/60 text-red-200 border border-red-400/40 block'
+                : 'p-4 mb-4 text-xs tracking-wider bg-red-50 text-red-800 border border-red-200 block';
+              statusBox.textContent =
+                err.message ||
+                'There was an issue sending your enquiry. Please call 07712 707 849 or email info@sbfloristry.co.uk.';
+            }
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = origText;
+            }
+          }
         });
-    </script>
+      });
+    });
+  </script>
 </body>
 </html>

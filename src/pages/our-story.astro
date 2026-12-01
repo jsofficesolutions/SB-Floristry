@@ -2,104 +2,244 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout 
-  title="Our Story | Luxury London & Essex Florists | SB Floristry" 
-  description="Meet the mother and daughter team behind SB Floristry. Discover our passion for luxury floral design, our family heritage, and our commitment to botanical artistry."
+<Layout
+  title="Our Story | Luxury Florists in Romford | SB Floristry"
+  description="Meet Sonja Rajnovic and Biljana Stevens, the mother-and-daughter florists behind SB Floristry in Romford—crafting bespoke florals for Essex & London."
 >
-  <!-- SEO Structured Data -->
-  <script type="application/ld+json" is:inline>
-    {
-      "@context": "https://schema.org",
-      "@type": "AboutPage",
-      "mainEntity": {
-        "@type": "LocalBusiness",
-        "name": "SB Floristry",
-        "description": "A luxury mother and daughter floral design studio based in Essex, delivering to London.",
-        "image": "https://www.sbfloristry.co.uk/images/story-mother-daughter.jpg"
-      }
-    }
-  </script>
+  <!-- Section 1: Hero -->
+  <section class="relative min-h-[70vh] flex items-center overflow-hidden bg-sb-obsidian text-sb-alabaster">
+    <div class="absolute inset-0">
+      <img
+        src="/images/story-mother-daughter.jpg"
+        alt="Sonja Rajnovic and Biljana Stevens at their Romford floral studio"
+        class="w-full h-full object-cover opacity-60"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian via-black/60 to-black/45"></div>
+    </div>
 
-  <!-- Editorial Header -->
-  <section class="pt-40 pb-20 bg-sb-cream text-center relative overflow-hidden">
-    <div class="container mx-auto px-6 relative z-10 reveal">
-        <span class="text-sb-gold text-xs tracking-[0.35em] uppercase font-bold mb-6 block">Heritage & Craft</span>
-        <h1 class="font-serif text-6xl md:text-8xl text-sb-black mb-6 font-light">Our Story</h1>
-        <div class="w-16 h-px bg-sb-gold mx-auto mb-10"></div>
-        <p class="text-xl font-light italic max-w-2xl mx-auto text-gray-500">
-          Rooted in family, blooming with passion.
+    <div class="relative z-10 container mx-auto px-6 py-24 max-w-4xl text-center">
+      <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-5 block">
+        Romford Private Studio &bull; Essex &amp; London
+      </span>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8">
+        Two Distinct Eyes. One Mother-and-Daughter Studio.
+      </h1>
+      <p class="text-base md:text-xl text-gray-200 font-light leading-relaxed max-w-3xl mx-auto">
+        SB Floristry was built on a shared love of extraordinary flowers, a refusal to cut corners on stem quality, and the quiet precision that comes from working side by side as family.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 2: How SB Floristry Began -->
+  <section class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-7 reveal">
+          <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+            Our Beginning
+          </span>
+          <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-8">
+            Built From Passion, Proven by the Work
+          </h2>
+          <div class="space-y-5 text-gray-700 font-light text-base md:text-lg leading-relaxed">
+            <p>
+              SB Floristry began not as a corporate business plan, but as a leap of faith. After years working as a legal secretary, Biljana made the decision to step away from the desk to raise her son, Leo, and build a creative life alongside her mother, Sonja.
+            </p>
+            <p>
+              What started with a shared appreciation for garden blooms and sculptural stems quickly grew into a dedicated Romford design studio. We chose from the very beginning not to run a conventional high-street flower shop stuffed with buckets of cheap filler stems. Instead, we built a commission-only studio—ordering every bloom specifically for the brief in front of us and letting the scale, texture, and finish of our work speak for itself.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 reveal" style="transition-delay: 120ms;">
+          <div class="aspect-[4/5] overflow-hidden border border-sb-charcoal/10 bg-white">
+            <img
+              src="/images/story-arranging.jpg"
+              alt="Fresh seasonal stems prepared on the SB Floristry studio bench"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Meet the Founders -->
+  <section class="py-24 bg-white text-sb-charcoal border-b border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+          The People Behind the Stems
+        </span>
+        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
+          Why Our Two Styles Work Better Together
+        </h2>
+        <p class="text-gray-600 font-light text-base md:text-lg leading-relaxed">
+          Most florists lean strictly one way—either soft and classic, or sharp and contemporary. Because there are two of us at the bench, SB Floristry naturally spans both worlds.
         </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
+        <!-- Sonja Rajnovic -->
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal">
+          <!-- Studio Portrait Slot: Individual working portrait of Sonja Rajnovic at the studio bench -->
+          <div class="aspect-[16/10] overflow-hidden mb-8 border border-sb-charcoal/10 bg-sb-linen">
+            <img
+              src="/images/product-essex-rose.jpg"
+              alt="Sonja Rajnovic classic romantic floral style"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
+            Sonja Rajnovic — Co-Founder &amp; Floral Designer
+          </h3>
+          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-6">
+            Style Signature: Classic Romance, Garden Abundance &amp; Soft Luxury
+          </p>
+          <p class="text-gray-700 font-light leading-relaxed">
+            With formal floristry training and a lifelong instinct for natural elegance, Sonja is the heart of our classic, romantic work. She is drawn to generous, overflowing silhouettes—heavy-headed garden roses, lush seasonal peonies, airy foliage, and layered pastel or jewel palettes that feel timeless and deeply personal. Whether crafting a bridal bouquet or an abundant funeral wreath, Sonja brings patience, grace, and classical balance to every stem.
+          </p>
+        </article>
+
+        <!-- Biljana Stevens -->
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 100ms;">
+          <!-- Studio Portrait Slot: Individual working portrait of Biljana Stevens at the studio bench -->
+          <div class="aspect-[16/10] overflow-hidden mb-8 border border-sb-charcoal/10 bg-sb-obsidian">
+            <img
+              src="/images/gallery-1.jpg"
+              alt="Biljana Stevens sculptural and dark botanical floral style"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
+            Biljana Stevens — Co-Founder &amp; Floral Designer
+          </h3>
+          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-6">
+            Style Signature: Dark Botanicals, Architectural Scale &amp; Studio Precision
+          </p>
+          <p class="text-gray-700 font-light leading-relaxed mb-6">
+            Biljana brings two things that rarely sit under the same roof: an unapologetic instinct for dark, editorial floristry and the calm, detail-driven organisation honed during her years as a legal secretary. Leading our Gothic Wing, she thrives on deep textures, velvety black roses, sleek black calla lilies, and bold statement bouquets—while making sure every venue schedule, delivery window, and client brief runs like clockwork.
+          </p>
+          <a
+            href="/edits/gothic/"
+            class="inline-flex items-center text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-sb-gold-brushed transition-colors"
+          >
+            Explore Biljana’s Dark-Botanical Work in The Gothic Wing &rarr;
+          </a>
+        </article>
+      </div>
     </div>
   </section>
-  
-  <!-- Content Section 1: The Studio & The Bond -->
-  <section class="py-24 bg-sb-cream relative">
-    <div class="container mx-auto px-6">
-      <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24 mb-32 reveal">
-        <div class="w-full lg:w-1/2 relative group">
-          <!-- Decorative Frame -->
-          <div class="absolute -inset-4 border border-sb-gold/30 translate-x-4 translate-y-4 -z-10 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
-          <img src="/images/story-mother-daughter.jpg" alt="Mother and Daughter Florists in Studio" class="w-full h-auto object-cover shadow-2xl grayscale-[20%] hover:grayscale-0 transition-all duration-700" />
+
+  <!-- Section 4: What We Stand For -->
+  <section class="py-24 bg-sb-linen text-sb-charcoal border-b border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+          Studio Standards
+        </span>
+        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
+          Four Promises Behind Every Commission
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal">
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
+            01. Luxury Stems Only, Zero Cheap Fillers
+          </h3>
+          <p class="text-gray-600 font-light leading-relaxed">
+            We source premium, heavy-headed seasonal flowers directly from specialist growers and wholesalers for every order. We never pad arrangements out with inexpensive carnations or generic supermarket fillers unless a client specifically asks for them.
+          </p>
         </div>
-        <div class="w-full lg:w-1/2">
-          <span class="text-sb-gold text-xs tracking-luxury uppercase font-bold mb-4 block">The Founders</span>
-          <h2 class="font-serif text-4xl md:text-5xl text-sb-black mb-8 font-light">A Mother & Daughter Bond</h2>
-          <p class="text-gray-600 mb-6 font-light leading-relaxed text-lg">
-            Welcome to SB Floristry. We are a boutique floral design studio driven by a shared, lifelong passion for the natural world. What began years ago as a deep appreciation for garden blooms has blossomed into a dedicated, professional partnership between mother and daughter.
+
+        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
+            02. Creative Freedom, Guided by Your Brief
+          </h3>
+          <p class="text-gray-600 font-light leading-relaxed">
+            We do our finest work when you share your colour palette, budget, and a few inspiration images—then trust us to select the most striking stems on the market that week. No rigid catalogues, and no two pieces ever repeated.
           </p>
-          <p class="text-gray-600 mb-8 font-light leading-relaxed text-lg">
-            Working side-by-side every day, our unique dynamic allows us to blend timeless, traditional floristry techniques with fresh, contemporary design aesthetics. We understand each other intuitively, which translates into seamless execution and deeply personal care for every client we serve.
+        </div>
+
+        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal">
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
+            03. Signature Black &amp; Gold Presentation
+          </h3>
+          <p class="text-gray-600 font-light leading-relaxed">
+            Every bespoke bouquet leaves our Romford studio conditioned in water, wrapped in matte-black paper, and carried in a structured black studio bag sealed with our shiny gold logo—ready to make an impression the moment it arrives.
           </p>
-          <img src="/images/logo.png" alt="SB Floristry Signature" class="h-16 opacity-70 mix-blend-multiply" />
+        </div>
+
+        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
+            04. Personal Care From First Message to Final Placement
+          </h3>
+          <p class="text-gray-600 font-light leading-relaxed">
+            You will never be passed to a call centre or a junior production line. Sonja and Biljana read every enquiry, condition every stem, and personally inspect every bouquet, installation, and sympathy tribute before it leaves the studio.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Content Section 2: The Craft -->
-  <section class="py-24 bg-white relative">
-    <div class="container mx-auto px-6">
-      <div class="flex flex-col lg:flex-row-reverse items-center gap-16 lg:gap-24 reveal">
-        <div class="w-full lg:w-1/2 relative group">
-          <div class="absolute -inset-4 bg-[#f2f0eb] -translate-x-4 -translate-y-4 -z-10 transition-transform duration-500 group-hover:-translate-x-2 group-hover:-translate-y-2"></div>
-          <img src="/images/story-arranging.jpg" alt="Hands arranging white roses" class="w-full h-auto object-cover shadow-xl transition-all duration-700" />
-        </div>
-        <div class="w-full lg:w-1/2">
-          <span class="text-sb-gold text-xs tracking-luxury uppercase font-bold mb-4 block">Our Philosophy</span>
-          <h2 class="font-serif text-4xl md:text-5xl text-sb-black mb-8 font-light">Artistry in Every Stem</h2>
-          <p class="text-gray-600 mb-6 font-light leading-relaxed text-lg">
-            We believe that flowers are far more than mere decoration; they are the emotional heartbeat of life's most meaningful moments. Whether crafting an intimate bridal bouquet, a grand venue installation, or a delicate sympathy tribute, we source only the most exquisite, premium stems.
-          </p>
-          <p class="text-gray-600 mb-8 font-light leading-relaxed text-lg">
-            Every arrangement that leaves our Romford studio is meticulously inspected by both of us. It is this unwavering commitment to perfection, quality, and personalized luxury that has defined our reputation across Essex and London.
-          </p>
-        </div>
+  <!-- Section 5: Where We Are Headed -->
+  <section class="py-24 bg-sb-alabaster text-sb-charcoal">
+    <div class="container mx-auto px-6 max-w-4xl text-center reveal">
+      <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+        Essex, London &amp; 2027
+      </span>
+      <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-8">
+        From Signature Bouquets to Sweeping Venue Installations
+      </h2>
+      <div class="space-y-5 text-gray-700 font-light text-base md:text-lg leading-relaxed mb-12">
+        <p>
+          Over the past two years, our proudest moments have come from the pieces clients still talk about—from oversized, deep-purple statement bouquets and velvety gothic commissions to deeply personal luxury funeral wreaths and event styling at local venues including Maylands Golf Club.
+        </p>
+        <p>
+          As we look ahead to 2027, we are expanding our focus into large-scale wedding floristry, dramatic staircase installations, and ongoing floral partnerships for hotels, boutiques, spas, and brand launches across Essex and Greater London—while keeping the exact same personal, mother-and-daughter standard that built our studio.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-8 text-xs uppercase tracking-luxury font-bold">
+        <a href="/weddings-events/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-sb-gold-brushed transition-colors">
+          Explore 2027 Weddings &amp; Events &rarr;
+        </a>
+        <a href="/bespoke-bouquets/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-sb-gold-brushed transition-colors">
+          Commission a Bespoke Bouquet &rarr;
+        </a>
+        <a href="/funerals/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-sb-gold-brushed transition-colors">
+          View Sympathy &amp; Funeral Tributes &rarr;
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Full Width Image Break -->
-  <section class="py-20 bg-sb-cream reveal">
-      <div class="container mx-auto px-6">
-          <div class="w-full h-[50vh] overflow-hidden relative">
-              <img src="/images/gallery-6.jpg" alt="SB Floristry Shop Sign" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-[2s]">
-          </div>
-      </div>
-  </section>
-  
-  <!-- Final Promise / CTA -->
-  <section class="py-32 bg-sb-black text-sb-cream relative border-t border-white/5">
-      <div class="container mx-auto px-6 text-center max-w-3xl">
-          <span class="text-gold-metallic text-3xl mb-8 block reveal"><i class="fas fa-leaf"></i></span>
-          <h2 class="font-serif text-4xl md:text-5xl text-sb-cream mb-8 reveal font-light">Our Promise</h2>
-          <p class="text-gray-400 leading-relaxed text-xl font-light mb-12 reveal">
-              When you choose SB Floristry, you are not just ordering flowers; you are trusting a family to tell your story. From our hands to yours, we promise unparalleled luxury, dedication, and beauty.
-          </p>
-          <div class="reveal">
-              <a href="/contact" class="btn-luxury border border-sb-gold text-sb-cream px-12 py-4 uppercase tracking-luxury text-xs font-bold inline-block hover:text-sb-black">
-                  Work With Us
-              </a>
-          </div>
-      </div>
+  <!-- Section 6: Closing Consultation Band -->
+  <section class="py-24 bg-sb-obsidian text-sb-alabaster border-t border-sb-gold-brushed/25">
+    <div class="container mx-auto px-6 max-w-4xl text-center reveal">
+      <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+        Begin Your Commission
+      </span>
+      <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6">
+        Work With Our Studio
+      </h2>
+      <p class="text-gray-300 font-light text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+        Whether you are planning a 2027 wedding, commissioning a statement bouquet, styling a commercial space, or arranging a personal farewell tribute, we would love to hear what you have in mind.
+      </p>
+      <a
+        href="/contact/"
+        class="inline-block bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 mb-8"
+      >
+        Work With Our Studio
+      </a>
+      <p class="text-sm text-gray-300 font-light">
+        Call our Romford studio on <a href="tel:07712707849" class="text-sb-gold-brushed hover:underline">07712 707 849</a> or email <a href="mailto:info@sbfloristry.co.uk" class="text-sb-gold-brushed hover:underline">info@sbfloristry.co.uk</a>.
+      </p>
+    </div>
   </section>
 </Layout>

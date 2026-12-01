@@ -2,221 +2,384 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout 
-  title="Contact Us | Consultations & Inquiries | SB Floristry" 
-  description="Get in touch with the mother and daughter team at SB Floristry. We welcome inquiries for bespoke arrangements, events, and luxury wedding floristry across Essex and London."
+<Layout
+  title="Contact & Enquiries | Luxury Florist Essex | SB Floristry"
+  description="Enquire with SB Floristry in Romford for bespoke bouquets, 2027 Essex & London weddings, corporate florals, gothic designs, and sympathy tributes."
+  includeLocalBusinessSchema={true}
 >
-  <!-- SEO Structured Data -->
-  <script type="application/ld+json" is:inline>
-    {
-      "@context": "https://schema.org",
-      "@type": "ContactPage",
-      "mainEntity": {
-        "@type": "LocalBusiness",
-        "name": "SB Floristry",
-        "telephone": "+44 7712 707 849",
-        "email": "info@sbfloristry.co.uk",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Romford",
-          "addressRegion": "Essex",
-          "addressCountry": "UK"
-        },
-        "areaServed": ["Essex", "London"],
-        "openingHours": [
-          "Mo-Fr 09:00-17:00",
-          "Sa 09:00-14:00"
-        ]
-      }
-    }
-  </script>
-
-  <!-- Hero Section -->
-  <section class="relative h-[65vh] overflow-hidden bg-sb-black">
-      <div class="absolute inset-0">
-          <img src="/images/gallery-1.jpg" alt="Florist Tools and Rose Petals" class="w-full h-full object-cover hero-zoom opacity-80" style="object-position: center 30%;">
-          <div class="absolute inset-0 bg-black/60"></div>
-          <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-sb-cream to-transparent"></div>
-      </div>
-      <div class="relative z-10 container mx-auto px-6 h-full flex flex-col justify-center items-center text-center text-sb-cream pt-20">
-          <span class="text-sb-gold text-[10px] md:text-xs tracking-[0.35em] uppercase font-bold mb-4 reveal">Inquiries & Consultations</span>
-          <h1 class="font-serif text-5xl md:text-7xl mb-6 font-light reveal">Contact Us</h1>
-      </div>
+  <!-- Section 1: Hero -->
+  <!-- Studio Image Slot: Clean editorial detail shot of hand-written commission notes beside secateurs, ribbon, and freshly conditioned blooms -->
+  <section class="py-20 md:py-28 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-4xl text-center">
+      <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-5 block">
+        Enquiries &amp; Consultations &bull; Romford Studio
+      </span>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-charcoal leading-[1.08] mb-6">
+        Start Your Floral Enquiry
+      </h1>
+      <p class="text-base md:text-xl text-gray-700 font-light leading-relaxed max-w-3xl mx-auto">
+        Whether you are planning a 2027 wedding, commissioning a bespoke or gothic bouquet, arranging a sympathy tribute, or styling a commercial venue, share the essentials below. Biljana and Sonja read every message personally.
+      </p>
+    </div>
   </section>
 
-  <!-- Main Contact Section -->
-  <section class="py-20 lg:py-32 bg-sb-cream transition-colors duration-500 relative -mt-10">
-      <div class="container mx-auto px-6 max-w-6xl">
-          <div class="flex flex-col lg:flex-row gap-16 lg:gap-24">
-              
-              <!-- Left: The Form -->
-              <div class="w-full lg:w-3/5 reveal">
-                  <h2 class="font-serif text-4xl text-sb-black mb-6 font-light">Let's Create Something Beautiful</h2>
-                  <p class="text-gray-600 font-light leading-relaxed mb-12 text-lg">
-                      Whether you are planning a grand event, an intimate wedding, or simply wish to order a bespoke arrangement, we would be honored to hear from you. Please complete the form below, and we will respond promptly.
-                  </p>
+  <!-- Section 2: Main Split Layout — Enquiry Form & Studio Details -->
+  <section class="py-20 md:py-24 bg-white text-sb-charcoal border-b border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-                  <form id="contact-page-form" class="space-y-8">
-                      <div id="contact-form-status" class="hidden p-4 rounded text-sm mb-4"></div>
-                      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                          <div class="space-y-2 relative group">
-                              <label class="text-[10px] font-bold tracking-luxury uppercase text-gray-500 group-focus-within:text-sb-gold transition-colors">Name *</label>
-                              <input type="text" name="name" required class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold outline-none py-2 transition-colors text-sb-black text-base placeholder-gray-300" placeholder="Jane Doe">
-                          </div>
-                          <div class="space-y-2 relative group">
-                              <label class="text-[10px] font-bold tracking-luxury uppercase text-gray-500 group-focus-within:text-sb-gold transition-colors">Email *</label>
-                              <input type="email" name="email" required class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold outline-none py-2 transition-colors text-sb-black text-base placeholder-gray-300" placeholder="jane@example.com">
-                          </div>
-                      </div>
-                      
-                      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                          <div class="space-y-2 relative group">
-                              <label class="text-[10px] font-bold tracking-luxury uppercase text-gray-500 group-focus-within:text-sb-gold transition-colors">Event Date (Optional)</label>
-                              <input type="date" name="date" class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold outline-none py-2 transition-colors text-gray-600 text-base font-sans cursor-pointer">
-                          </div>
-                          <div class="space-y-2 relative group">
-                              <label class="text-[10px] font-bold tracking-luxury uppercase text-gray-500 group-focus-within:text-sb-gold transition-colors">Inquiry Type *</label>
-                              <select name="interest" class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold outline-none py-2 transition-colors text-sb-black text-base cursor-pointer">
-                                  <option value="Weddings">Weddings</option>
-                                  <option value="Events">Brand Events & Galas</option>
-                                  <option value="Hospitality">Hotels & Spas</option>
-                                  <option value="Stem Bar">Stem Bar Activation</option>
-                                  <option value="Sympathy">Sympathy & Memorial</option>
-                                  <option value="Bespoke Commission">Bespoke Commission</option>
-                              </select>
-                          </div>
-                      </div>
-                      
-                      <div class="space-y-2 relative group">
-                          <label class="text-[10px] font-bold tracking-luxury uppercase text-gray-500 group-focus-within:text-sb-gold transition-colors">Message *</label>
-                          <textarea name="message" rows="4" required class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold outline-none py-2 transition-colors text-sb-black text-base placeholder-gray-300 resize-none" placeholder="Tell us about your floral vision, venue, or event requirements..."></textarea>
-                      </div>
-                      
-                      <div class="pt-6">
-                          <button type="submit" id="contact-submit-btn" class="btn-luxury border border-sb-black text-sb-black px-12 py-4 uppercase tracking-luxury text-xs font-bold inline-block hover:text-white w-full md:w-auto text-center transition-all duration-300">
-                              Send Inquiry
-                          </button>
-                      </div>
-                  </form>
+        <!-- Left Column (65%): The Commission & Consultation Form -->
+        <div class="lg:col-span-8 reveal">
+          <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-4">
+            Tell Us What You Have in Mind
+          </h2>
+          <p class="text-gray-600 font-light leading-relaxed mb-10 text-base md:text-lg">
+            You do not need every stem decided before getting in touch. Share your date, postcode or venue, approximate budget, and any saved inspiration images—and we will reply within 24 to 48 hours.
+          </p>
 
-                  <script is:inline>
-                    document.addEventListener('astro:page-load', () => {
-                      const form = document.getElementById('contact-page-form');
-                      const status = document.getElementById('contact-form-status');
-                      const btn = document.getElementById('contact-submit-btn');
+          <form
+            id="contact-page-form"
+            data-enquire-form
+            data-success-heading="Thank You — Your Enquiry Is With Us"
+            data-success-body="Your message has reached Sonja and Biljana at our Romford studio. We read every enquiry personally and will reply within 24 to 48 hours. If your enquiry is urgent—particularly regarding a funeral tribute—please call us directly on 07712 707 849."
+            class="space-y-8 bg-sb-alabaster border border-sb-charcoal/15 p-8 md:p-10"
+          >
+            <input type="hidden" name="sourcePage" value="/contact" />
+            <div data-form-status class="hidden"></div>
 
-                      if (!form) return;
-
-                      form.addEventListener('submit', async (e) => {
-                        e.preventDefault();
-                        const formData = new FormData(form);
-                        const payload = Object.fromEntries(formData.entries());
-
-                        if (btn) {
-                          btn.disabled = true;
-                          btn.innerText = 'SENDING INQUIRY...';
-                        }
-                        if (status) {
-                          status.className = 'hidden';
-                        }
-
-                        try {
-                          const res = await fetch('/api/enquire', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(payload)
-                          });
-                          const result = await res.json();
-
-                          if (res.ok && result.success) {
-                            form.innerHTML = `
-                              <div class="py-12 px-6 bg-white border border-gray-100 text-center shadow-sm">
-                                <h3 class="font-serif text-3xl text-sb-black mb-3 font-light">Inquiry Dispatched</h3>
-                                <div class="w-12 h-px bg-sb-gold mx-auto my-4"></div>
-                                <p class="text-gray-600 font-light text-base leading-relaxed max-w-md mx-auto">
-                                  Thank you. Your consultation request has reached our studio lead. Both founders review incoming inquiries personally and will respond within 24 to 48 hours.
-                                </p>
-                              </div>
-                            `;
-                          } else {
-                            throw new Error(result.error || 'Failed to dispatch inquiry.');
-                          }
-                        } catch (err) {
-                          console.error(err);
-                          if (status) {
-                            status.className = 'p-4 mb-4 text-xs tracking-wider uppercase bg-red-50 text-red-700 border border-red-200 block';
-                            status.innerText = err.message || 'There was an issue sending your inquiry. Please contact studio@sbfloristry.co.uk directly.';
-                          }
-                          if (btn) {
-                            btn.disabled = false;
-                            btn.innerText = 'SEND INQUIRY';
-                          }
-                        }
-                      });
-                    });
-                  </script>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div class="space-y-2">
+                <label for="ct-name" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                  Your Name *
+                </label>
+                <input
+                  id="ct-name"
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="e.g. Sarah Mitchell"
+                  class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
+                />
               </div>
 
-              <!-- Right: Studio Details Card -->
-              <div class="w-full lg:w-2/5 reveal" style="transition-delay: 200ms;">
-                  <div class="bg-white p-10 md:p-12 border border-gray-100 shadow-[0_15px_50px_rgba(0,0,0,0.04)] relative h-full">
-                      <!-- Decorative Top Accent -->
-                      <div class="absolute top-0 left-10 right-10 h-[2px] bg-sb-gold/40"></div>
+              <div class="space-y-2">
+                <label for="ct-email" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                  Email Address *
+                </label>
+                <input
+                  id="ct-email"
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="e.g. sarah@example.co.uk"
+                  class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
+                />
+              </div>
+            </div>
 
-                      <h3 class="font-serif text-3xl text-sb-black mb-10 font-light">The Studio</h3>
-
-                      <div class="space-y-10">
-                          <!-- Direct Contact -->
-                          <div>
-                              <h4 class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold mb-4 block">Direct Contact</h4>
-                              <ul class="space-y-4">
-                                  <li class="flex items-center">
-                                      <i class="fas fa-phone w-8 text-gray-400"></i>
-                                      <a href="tel:07712707849" class="text-gray-600 hover:text-sb-gold transition-colors font-light text-lg">07712707849</a>
-                                  </li>
-                                  <li class="flex items-center">
-                                      <i class="fas fa-envelope w-8 text-gray-400"></i>
-                                      <a href="mailto:info@sbfloristry.co.uk" class="text-gray-600 hover:text-sb-gold transition-colors font-light text-lg break-all">info@sbfloristry.co.uk</a>
-                                  </li>
-                              </ul>
-                          </div>
-
-                          <!-- Location -->
-                          <div>
-                              <h4 class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold mb-4 block">Location</h4>
-                              <div class="flex items-start">
-                                  <i class="fas fa-map-marker-alt mt-1.5 w-8 text-gray-400"></i>
-                                  <p class="text-gray-600 font-light text-lg leading-relaxed">
-                                      Romford, Essex<br>
-                                      <span class="text-sm italic text-gray-400 mt-1 block">Delivering beautifully across Essex & London</span>
-                                  </p>
-                              </div>
-                          </div>
-
-                          <!-- Hours -->
-                          <div>
-                              <h4 class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold mb-4 block">Studio Hours</h4>
-                              <ul class="space-y-3 text-sm text-gray-600 font-light">
-                                  <li class="flex justify-between border-b border-gray-100 pb-3">
-                                      <span>Monday - Friday</span>
-                                      <span>9:00 am - 5:00 pm</span>
-                                  </li>
-                                  <li class="flex justify-between border-b border-gray-100 pb-3">
-                                      <span>Saturday</span>
-                                      <span>9:00 am - 2:00 pm</span>
-                                  </li>
-                                  <li class="flex justify-between">
-                                      <span>Sunday</span>
-                                      <span class="italic text-gray-400">Closed</span>
-                                  </li>
-                              </ul>
-                          </div>
-
-                      </div>
-                  </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div class="space-y-2">
+                <label for="ct-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                  Telephone Number *
+                </label>
+                <input
+                  id="ct-phone"
+                  type="tel"
+                  name="phone"
+                  required
+                  placeholder="e.g. 07700 900000"
+                  class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
+                />
               </div>
 
+              <div class="space-y-2">
+                <label for="ct-service" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                  What Are You Enquiring About? *
+                </label>
+                <select
+                  id="ct-service"
+                  name="interest"
+                  required
+                  class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+                >
+                  <option value="Weddings & Private Events (2027 & Beyond)">Weddings &amp; Private Events (2027 &amp; Beyond)</option>
+                  <option value="Custom Bespoke Bouquet (From £120)">Custom Bespoke Bouquet (From £120)</option>
+                  <option value="The Gothic Wing — Dark Botanical Commission">The Gothic Wing — Dark Botanical Commission</option>
+                  <option value="Funerals & Sympathy Tributes">Funerals &amp; Sympathy Tributes</option>
+                  <option value="Corporate: Hotels & Luxury Boutiques">Corporate: Hotels &amp; Luxury Boutiques</option>
+                  <option value="Corporate: Spas, Clinics & Wellness">Corporate: Spas, Clinics &amp; Wellness</option>
+                  <option value="Corporate: Events, PR & Luxury Stem Bars">Corporate: Events, PR &amp; Luxury Stem Bars</option>
+                  <option value="General Studio Enquiry">General Studio Enquiry</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div class="space-y-2">
+                <label for="ct-date" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                  Event, Service, or Delivery Date
+                </label>
+                <input
+                  id="ct-date"
+                  type="date"
+                  name="date"
+                  class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+                />
+                <p class="text-[11px] text-gray-500 font-light">5–7 days’ notice for bouquets; 1+ month ideal for events</p>
+              </div>
+
+              <div class="space-y-2">
+                <label for="ct-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                  Delivery Postcode or Venue Name *
+                </label>
+                <input
+                  id="ct-postcode"
+                  type="text"
+                  name="postcode"
+                  required
+                  placeholder="e.g. RM2, Brentwood, Maylands Golf Club, or Central London"
+                  class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label for="ct-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                Approximate Budget
+              </label>
+              <select
+                id="ct-budget"
+                name="budget"
+                class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+              >
+                <option value="£120 – £180 (Signature Bespoke / Gothic Bouquet)">£120 – £180 (Signature Bespoke / Gothic Bouquet)</option>
+                <option value="£180 – £250+ (Statement / Grand Bouquet)">£180 – £250+ (Statement / Grand Bouquet)</option>
+                <option value="£100+/week (Corporate Weekly Rotation)">£100+/week (Corporate Weekly Rotation)</option>
+                <option value="£1,500 – £2,500 (Intimate Wedding / Event)">£1,500 – £2,500 (Intimate Wedding / Event)</option>
+                <option value="£2,500 – £3,500+ (Full-Service Wedding / Installation)">£2,500 – £3,500+ (Full-Service Wedding / Installation)</option>
+                <option value="Sympathy Tribute (Flexible / Guided)">Sympathy Tribute (Flexible / Guided)</option>
+                <option value="Unsure — Please Advise">Unsure — Please Advise</option>
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <label for="ct-details" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                Colour Palette, Style &amp; Details *
+              </label>
+              <textarea
+                id="ct-details"
+                name="message"
+                rows="4"
+                required
+                placeholder="Share your preferred colours, venue mood, specific requests, or any flowers you love or prefer to avoid..."
+                class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400 resize-y"
+              ></textarea>
+            </div>
+
+            <div class="space-y-2">
+              <label for="ct-photos" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+                Upload Inspiration Photos (Optional)
+              </label>
+              <input
+                id="ct-photos"
+                type="file"
+                name="inspirationPhotos"
+                accept="image/*"
+                multiple
+                class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:border file:border-sb-charcoal/25 file:text-xs file:uppercase file:tracking-wider file:bg-white file:text-sb-charcoal hover:file:border-sb-gold-brushed cursor-pointer"
+              />
+              <p class="text-[11px] text-gray-500 font-light">Up to 3 images</p>
+              <p data-file-status class="hidden text-xs text-sb-gold-brushed font-medium"></p>
+            </div>
+
+            <div class="pt-4">
+              <button
+                type="submit"
+                class="w-full md:w-auto bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+              >
+                Send Your Enquiry
+              </button>
+            </div>
+
+            <p class="text-xs text-gray-600 font-light leading-relaxed border-t border-sb-charcoal/10 pt-5">
+              No payment is taken today. Once we confirm availability and your brief, we will send a tailored proposal or a private, secure payment link.
+            </p>
+          </form>
+        </div>
+
+        <!-- Right Column (35%): The Studio Card -->
+        <aside class="lg:col-span-4 reveal" style="transition-delay: 120ms;">
+          <div class="bg-sb-obsidian text-sb-alabaster p-8 md:p-10 border border-sb-gold-brushed/35">
+            <span class="text-sb-gold-brushed text-[10px] tracking-[0.3em] uppercase font-bold mb-3 block">
+              Direct Contact
+            </span>
+            <h3 class="font-serif text-3xl text-sb-alabaster font-light mb-8 pb-6 border-b border-sb-gold-brushed/30">
+              The Romford Studio
+            </h3>
+
+            <div class="space-y-8 text-sm font-light">
+              <div>
+                <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">Telephone</p>
+                <a href="tel:07712707849" class="text-lg text-sb-alabaster hover:text-sb-gold-brushed transition-colors">
+                  07712 707 849
+                </a>
+              </div>
+
+              <div class="border-t border-white/10 pt-6">
+                <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">Email</p>
+                <a href="mailto:info@sbfloristry.co.uk" class="text-base text-sb-alabaster hover:text-sb-gold-brushed transition-colors break-all">
+                  info@sbfloristry.co.uk
+                </a>
+              </div>
+
+              <div class="border-t border-white/10 pt-6">
+                <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">Location</p>
+                <p class="text-sb-alabaster font-normal mb-2">Private Design Studio — Romford, Essex</p>
+                <p class="text-gray-300 leading-relaxed mb-3">
+                  Hand-delivering bespoke bouquets within 12 miles of Romford, and styling weddings, events, corporate spaces, and sympathy tributes across Essex and Greater London.
+                </p>
+                <p class="text-xs text-gray-400 italic leading-relaxed">
+                  (Note: We are a private commission-only studio rather than a walk-in shop; studio collections and consultations are by appointment.)
+                </p>
+              </div>
+
+              <div class="border-t border-white/10 pt-6">
+                <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-3">Studio Hours</p>
+                <ul class="space-y-2.5 text-gray-300">
+                  <li class="flex justify-between gap-4 border-b border-white/10 pb-2">
+                    <span>Monday – Friday</span>
+                    <span class="text-sb-alabaster">9:00am – 5:00pm</span>
+                  </li>
+                  <li class="flex justify-between gap-4 border-b border-white/10 pb-2">
+                    <span>Saturday</span>
+                    <span class="text-sb-alabaster">9:00am – 2:00pm</span>
+                  </li>
+                  <li class="flex justify-between gap-4">
+                    <span>Sunday</span>
+                    <span class="text-gray-400">Closed (Private Event Styling Only)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="border-t border-sb-gold-brushed/30 pt-6 bg-white/[0.03] p-5">
+                <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">
+                  Sympathy Reassurance Note
+                </p>
+                <p class="text-gray-300 leading-relaxed mb-3">
+                  Arranging funeral flowers and prefer not to fill in a form? Call us directly on <a href="tel:07712707849" class="text-sb-gold-brushed font-bold hover:underline">07712 707 849</a> and we will talk everything through at your pace.
+                </p>
+                <a href="/funerals/" class="text-[11px] uppercase tracking-luxury text-sb-gold-brushed font-bold hover:underline">
+                  View Sympathy Tributes &rarr;
+                </a>
+              </div>
+            </div>
           </div>
+        </aside>
+
       </div>
+    </div>
   </section>
+
+  <!-- Section 3: Helpful Lead Times & Delivery Guide -->
+  <section class="py-24 bg-sb-alabaster text-sb-charcoal">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+          Before You Enquire
+        </span>
+        <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light">
+          Notice Periods &amp; Delivery Areas at a Glance
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal">
+          <div>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
+              01. Bespoke &amp; Gothic Bouquets
+            </h3>
+            <p class="text-gray-600 font-light leading-relaxed mb-6">
+              Starting from £120. Please allow 5 to 7 days’ notice so we can order fresh, luxury-grade stems specifically for your palette. Hand-delivered personally within 12 miles of Romford (Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Loughton, Epping, and Wanstead) or studio collection by appointment.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-4 text-[11px] uppercase tracking-luxury font-bold">
+            <a href="/bespoke-bouquets/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
+              Bespoke Bouquets &rarr;
+            </a>
+            <a href="/edits/gothic/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
+              The Gothic Wing &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-white border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal" style="transition-delay: 100ms;">
+          <div>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
+              02. Weddings, Events &amp; Corporate
+            </h3>
+            <p class="text-gray-600 font-light leading-relaxed mb-6">
+              Now welcoming 2027 wedding bookings across Essex and Greater London. For private events, staircase installations, and luxury stem bars, we ideally recommend at least one month’s notice, though we are always happy to check shorter dates. Weekly corporate accounts start from £100 per week.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-4 text-[11px] uppercase tracking-luxury font-bold">
+            <a href="/weddings-events/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
+              Weddings &amp; Events &rarr;
+            </a>
+            <a href="/corporate/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
+              Corporate &amp; Hospitality &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-white border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
+          <div>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
+              03. Funerals &amp; Sympathy
+            </h3>
+            <p class="text-gray-600 font-light leading-relaxed mb-6">
+              Direct delivery to funeral directors and homes across Romford, Brentwood, Chigwell, Chelmsford, Epping, and Greater London. While 5 to 7 days’ notice helps us source specialist stems, we understand funeral timings move quickly—please call us even at shorter notice.
+            </p>
+          </div>
+          <div class="text-[11px] uppercase tracking-luxury font-bold">
+            <a href="/funerals/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
+              View Sympathy Tributes &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.addEventListener('astro:page-load', () => {
+      const params = new URLSearchParams(window.location.search);
+      const serviceParam = (params.get('service') || '').toLowerCase();
+      const locationParam = (params.get('location') || '').toLowerCase();
+
+      const serviceMap = {
+        'weddings-events': 'Weddings & Private Events (2027 & Beyond)',
+        'bespoke-bouquets': 'Custom Bespoke Bouquet (From £120)',
+        'gothic': 'The Gothic Wing — Dark Botanical Commission',
+        'funerals': 'Funerals & Sympathy Tributes',
+        'hotels-boutiques': 'Corporate: Hotels & Luxury Boutiques',
+        'spas-wellness': 'Corporate: Spas, Clinics & Wellness',
+        'corporate-events': 'Corporate: Events, PR & Luxury Stem Bars',
+        'corporate': 'Corporate: Hotels & Luxury Boutiques',
+      };
+
+      const serviceSelect = document.getElementById('ct-service');
+      if (serviceSelect && serviceMap[serviceParam]) {
+        serviceSelect.value = serviceMap[serviceParam];
+      }
+
+      const locationInput = document.getElementById('ct-postcode');
+      if (locationInput && locationParam && !locationInput.value) {
+        const formattedTown = locationParam
+          .split('-')
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(' ');
+        locationInput.value = formattedTown;
+      }
+    });
+  </script>
 </Layout>

@@ -46,7 +46,7 @@ const { tag } = Astro.params;
 const displayTitle = tag.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 
 // Dark Theme logic
-const isDark = tag.includes('gothic') || tag.includes('dark') || tag.includes('halloween');
+const isDark = tag.includes('gothic') || tag.includes('dark');
 
 // 1. Dynamic Content Mapper for SEO and Aesthetics
 // Expanded with richer, distinct descriptions for various potential collections

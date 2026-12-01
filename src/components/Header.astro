@@ -1,249 +1,242 @@
 ---
-import { shopifyFetch } from '../utils/shopify.js';
-import { features } from '../config/features';
-
-let dynamicTags = [];
-
-if (features.shop) {
-  // 1. Fetch all unique tags from Shopify at build time
-  const tagsQuery = `
-    {
-      products(first: 250) {
-        edges {
-          node {
-            tags
-          }
-        }
-      }
-    }
-  `;
-  try {
-    const response = await shopifyFetch({ query: tagsQuery });
-    const products = response?.data?.products?.edges || [];
-
-    const allTags = new Set();
-    const ignoredTags = ['subscription', 'bespoke', 'add-on', 'upsell', 'white', 'red', 'pink', 'corporate', 'hotels', 'spas', 'wellness'];
-    products.forEach((edge) => {
-      edge.node.tags.forEach((tag) => {
-        const cleanTag = tag.trim();
-        if (!ignoredTags.includes(cleanTag.toLowerCase())) {
-          allTags.add(cleanTag);
-        }
-      });
-    });
-
-    dynamicTags = Array.from(allTags).sort();
-  } catch (e) {
-    console.warn("Shopify fetch bypassed or offline.");
-  }
+interface Props {
+  theme?: 'light' | 'dark';
 }
+
+const { theme = 'light' } = Astro.props;
+const isDark = theme === 'dark';
 ---
 
 <style>
-    .bg-gold-shimmer {
-        background: linear-gradient(90deg, #997b3a 0%, #b89546 25%, #D4AF37 50%, #b89546 75%, #997b3a 100%);
-        background-size: 200% auto; 
-        animation: subtleShimmer 8s linear infinite;
-    }
-    @keyframes subtleShimmer { 
-        0% { background-position: 0% 50%; } 
-        100% { background-position: 100% 50%; } 
-    }
-    .nav-dropdown {
-        opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease-in-out;
-    }
-    .group:hover .nav-dropdown {
-        opacity: 1; visibility: visible; transform: translateY(0);
-    }
-    .mobile-accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
-    .mobile-accordion-btn.active + .mobile-accordion-content { max-height: 500px; }
-    .mobile-accordion-btn.active i { transform: rotate(180deg); }
+  .nav-dropdown {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.25s ease-in-out;
+  }
+  .group:hover .nav-dropdown,
+  .group:focus-within .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .mobile-accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+  }
+  .mobile-accordion-btn.active + .mobile-accordion-content {
+    max-height: 400px;
+  }
+  .mobile-accordion-btn.active i {
+    transform: rotate(180deg);
+  }
 </style>
 
-<!-- Header -->
-<header class="sticky top-0 z-50 bg-sb-black/95 backdrop-blur-md border-b border-white/5" id="mainHeader">
-    <div class="container mx-auto px-6 lg:px-12">
-        <div class="grid grid-cols-[1fr_auto_1fr] items-center h-20 md:h-24">
-            
-            <!-- Left Side -->
-            <div class="flex items-center w-full h-full">
-                <button id="mobileMenuBtn" class="lg:hidden text-xl text-sb-cream p-2 -ml-2">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <nav class="hidden lg:flex items-center space-x-8 text-[11px] tracking-luxury text-gray-300 uppercase font-bold ml-auto lg:mr-16">
-                    <a href="/" class="hover:text-sb-gold transition-colors">Home</a>
-                    
-                    {features.shop && (
-                      <div class="relative group h-full flex items-center">
-                          <button class="uppercase tracking-luxury flex items-center gap-1.5 hover:text-sb-gold transition-colors">
-                              Shop <i class="fas fa-chevron-down text-[8px] opacity-50"></i>
-                          </button>
-                          <div class="nav-dropdown absolute top-full left-0 w-48 bg-sb-black border border-white/10 py-2 shadow-2xl">
-                              {dynamicTags.map((tag) => (
-                                  <a 
-                                      href={`/collections/${tag.toLowerCase().replace(/\s+/g, '-')}`} 
-                                      class="block px-6 py-3 hover:text-sb-gold text-[10px] transition-colors"
-                                  >
-                                      {tag}
-                                  </a>
-                              ))}
-                          </div>
-                      </div>
-                    )}
+<header
+  class={`sticky top-0 z-50 backdrop-blur-md border-b transition-colors duration-300 ${
+    isDark
+      ? 'bg-sb-obsidian/95 border-sb-gold-brushed/20'
+      : 'bg-sb-black/95 border-white/10'
+  }`}
+  id="mainHeader"
+>
+  <div class="container mx-auto px-4 lg:px-10 max-w-7xl">
+    <div class="flex items-center justify-between h-20 md:h-24 gap-4">
 
-                    <div class="relative group h-full flex items-center">
-                        <button class="uppercase tracking-luxury flex items-center gap-1.5 text-gray-300 hover:text-sb-gold transition-colors">
-                            Events <i class="fas fa-chevron-down text-[8px] opacity-50"></i>
-                        </button>
-                        <div class="nav-dropdown absolute top-full left-0 w-56 bg-sb-black border border-white/10 py-2 shadow-2xl text-white">
-                            <a href="/weddings" class="block px-6 py-3 text-gray-200 hover:text-sb-gold text-[10px] uppercase tracking-wider transition-colors border-b border-white/5">
-                                Weddings
-                            </a>
-                            
-                            <div class="bg-white/[0.02] py-1">
-                                <a href="/corporate" class="block px-6 py-2.5 text-sb-gold font-bold text-[10px] tracking-wider uppercase hover:text-white transition-colors">
-                                    Corporate & Hospitality
-                                </a>
-                                <a href="/corporate/hotels" class="block px-9 py-2 hover:text-sb-gold text-[10px] text-gray-300 transition-colors normal-case italic">
-                                    — Hotels & Boutiques
-                                </a>
-                                <a href="/corporate/spas-wellness" class="block px-9 py-2 hover:text-sb-gold text-[10px] text-gray-300 transition-colors normal-case italic">
-                                    — Spas & Wellness Retreats
-                                </a>
-                                <a href="/corporate/events" class="block px-9 py-2 hover:text-sb-gold text-[10px] text-gray-300 transition-colors normal-case italic">
-                                    — Brand Activations & PR
-                                </a>
-                            </div>
-                            
-                            <a href="/funerals" class="block px-6 py-3 text-gray-200 hover:text-sb-gold text-[10px] uppercase tracking-wider transition-colors border-t border-white/5">
-                                Funerals
-                            </a>
-                        </div>
-                    </div>
+      <!-- Mobile Menu Trigger & Logo -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open navigation menu"
+          class="xl:hidden text-xl text-sb-alabaster hover:text-sb-gold-brushed p-2 -ml-2 transition-colors"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
 
-                    {features.giftPicker && (
-                      <a href="/occasion-finder" class="hover:text-sb-gold transition-colors flex items-center gap-1.5">
-                          <i class="fas fa-magic text-sb-gold"></i> Gift Picker
-                      </a>
-                    )}
-                </nav>
-            </div>
+        <a href="/" class="block shrink-0" aria-label="SB Floristry Home">
+          <img
+            src="/images/logo.png"
+            alt="SB Floristry — Luxury Floral Design Studio, Essex & London"
+            class="h-11 md:h-14 w-auto object-contain"
+          />
+        </a>
+      </div>
 
-            <!-- Center Logo -->
-            <div class="flex justify-center px-4 w-[120px] md:w-[160px] mx-auto shrink-0">
-                <a href="/" class="block w-full">
-                    <img src="/images/logo.png" alt="SB Floristry" class="h-12 md:h-16 w-full object-contain">
-                </a>
-            </div>
+      <!-- Desktop Primary Navigation -->
+      <nav
+        aria-label="Primary Navigation"
+        class="hidden xl:flex items-center space-x-6 2xl:space-x-8 text-[11px] tracking-[0.18em] text-gray-200 uppercase font-bold"
+      >
+        <a href="/weddings-events/" class="hover:text-sb-gold-brushed transition-colors whitespace-nowrap">
+          Weddings &amp; Events
+        </a>
 
-            <!-- Right Side -->
-            <div class="flex items-center w-full h-full">
-                <nav class="hidden lg:flex items-center space-x-8 text-[11px] tracking-luxury text-gray-300 uppercase font-bold lg:ml-16">
-                    {features.subscriptions && (
-                      <a href="/subscriptions" class="hover:text-sb-gold transition-colors flex items-center gap-1.5">
-                          <i class="fas fa-calendar-alt text-sb-gold"></i> Subscriptions
-                      </a>
-                    )}
-                    <a href="/our-story" class="hover:text-sb-gold transition-colors">Our Story</a>
-                    <a href="/contact" class="hover:text-sb-gold transition-colors">Contact</a>
-                </nav>
-                
-                {features.shop && (
-                  <button id="cartBtn" class="relative text-sb-cream hover:text-sb-gold transition-colors p-1 ml-auto shrink-0">
-                      <i class="fas fa-shopping-bag text-sm"></i>
-                      <span id="cartCount" class="absolute -top-2 -right-2 bg-sb-black text-sb-gold text-[10px] border border-sb-gold rounded-full w-4 h-4 flex items-center justify-center hidden">0</span>
-                  </button>
-                )}
-            </div>
+        <a href="/bespoke-bouquets/" class="hover:text-sb-gold-brushed transition-colors whitespace-nowrap">
+          Bespoke Bouquets
+        </a>
+
+        <a href="/edits/gothic/" class="hover:text-sb-gold-brushed transition-colors whitespace-nowrap">
+          The Gothic Wing
+        </a>
+
+        <!-- Corporate Dropdown -->
+        <div class="relative group flex items-center py-4">
+          <a
+            href="/corporate/"
+            class="uppercase tracking-[0.18em] flex items-center gap-1.5 hover:text-sb-gold-brushed transition-colors whitespace-nowrap"
+          >
+            Corporate <i class="fas fa-chevron-down text-[8px] opacity-60"></i>
+          </a>
+          <div class="nav-dropdown absolute top-full left-0 w-64 bg-sb-black border border-sb-gold-brushed/25 py-2 shadow-2xl">
+            <a
+              href="/corporate/"
+              class="block px-6 py-3 text-sb-gold-brushed hover:text-white text-[10px] tracking-[0.18em] uppercase border-b border-white/10 transition-colors"
+            >
+              Commercial Overview
+            </a>
+            <a
+              href="/corporate/hotels-boutiques/"
+              class="block px-6 py-3 text-gray-200 hover:text-sb-gold-brushed text-[10px] tracking-[0.15em] uppercase transition-colors"
+            >
+              Hotels &amp; Boutiques
+            </a>
+            <a
+              href="/corporate/spas-wellness/"
+              class="block px-6 py-3 text-gray-200 hover:text-sb-gold-brushed text-[10px] tracking-[0.15em] uppercase transition-colors"
+            >
+              Spas &amp; Wellness
+            </a>
+            <a
+              href="/corporate/events/"
+              class="block px-6 py-3 text-gray-200 hover:text-sb-gold-brushed text-[10px] tracking-[0.15em] uppercase transition-colors"
+            >
+              Events, PR &amp; Stem Bars
+            </a>
+          </div>
         </div>
+
+        <a href="/funerals/" class="hover:text-sb-gold-brushed transition-colors whitespace-nowrap">
+          Funerals
+        </a>
+
+        <a href="/our-story/" class="hover:text-sb-gold-brushed transition-colors whitespace-nowrap">
+          Our Story
+        </a>
+      </nav>
+
+      <!-- Primary Header CTA -->
+      <div class="flex items-center shrink-0">
+        <a
+          href="/contact/"
+          class="border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-5 md:px-7 py-2.5 text-[10px] md:text-[11px] uppercase tracking-[0.22em] font-bold transition-colors duration-300 whitespace-nowrap"
+        >
+          Enquire
+        </a>
+      </div>
+
     </div>
+  </div>
 </header>
 
-<!-- Mobile Menu Drawer -->
-<div id="mobileMenu" class="fixed inset-0 bg-sb-black z-[100] transform -translate-x-full transition-transform duration-500 lg:hidden flex flex-col pt-20 px-8">
-    <button id="closeMenuBtn" class="absolute top-6 right-6 text-2xl text-sb-cream hover:text-sb-gold transition-colors"><i class="fas fa-times"></i></button>
-    <nav class="flex flex-col space-y-2 overflow-y-auto pb-10">
-        <a href="/" class="text-sb-gold text-sm tracking-widest uppercase py-4 border-b border-white/5 mobile-link">Home</a>
-        
-        {features.shop && (
-          <div>
-              <button class="mobile-accordion-btn w-full flex justify-between items-center text-sb-gold text-sm tracking-widest uppercase py-4 border-b border-white/5">
-                  Shop Collections <i class="fas fa-chevron-down text-xs transition-transform"></i>
-              </button>
-              <div class="mobile-accordion-content bg-white/5">
-                  {dynamicTags.map((tag) => (
-                      <a 
-                          href={`/collections/${tag.toLowerCase().replace(/\s+/g, '-')}`} 
-                          class="block py-4 pl-4 text-xs text-gray-300 mobile-link"
-                      >
-                          {tag}
-                      </a>
-                  ))}
-              </div>
-          </div>
-        )}
-        
-        <div>
-            <button class="mobile-accordion-btn w-full flex justify-between items-center text-sb-gold text-sm tracking-widest uppercase py-4 border-b border-white/5">
-                Events <i class="fas fa-chevron-down text-xs transition-transform"></i>
-            </button>
-            <div class="mobile-accordion-content bg-white/5">
-                <a href="/weddings" class="block py-4 pl-4 text-xs text-gray-300 mobile-link border-b border-white/5 font-bold">Weddings</a>
-                
-                <div class="border-b border-white/5 bg-white/[0.01] py-2">
-                    <a href="/corporate" class="block py-3 pl-4 text-xs text-sb-gold mobile-link uppercase font-bold">
-                        Corporate & Hospitality
-                    </a>
-                    <a href="/corporate/hotels" class="block py-2.5 pl-8 text-xs text-gray-400 mobile-link italic">
-                        Hotels & Boutique Stays
-                    </a>
-                    <a href="/corporate/spas-wellness" class="block py-2.5 pl-8 text-xs text-gray-400 mobile-link italic">
-                        Spas & Wellness Clinics
-                    </a>
-                    <a href="/corporate/events" class="block py-2.5 pl-8 text-xs text-gray-400 mobile-link italic">
-                        Brand Events & Launches
-                    </a>
-                </div>
-                
-                <a href="/funerals" class="block py-4 pl-4 text-xs text-gray-300 mobile-link">Funerals</a>
-            </div>
-        </div>
+<!-- Mobile Navigation Drawer -->
+<div
+  id="mobileMenu"
+  class="fixed inset-0 bg-sb-obsidian z-[100] transform -translate-x-full transition-transform duration-500 xl:hidden flex flex-col pt-20 px-8"
+>
+  <button
+    id="closeMenuBtn"
+    type="button"
+    aria-label="Close navigation menu"
+    class="absolute top-6 right-6 text-2xl text-sb-alabaster hover:text-sb-gold-brushed transition-colors p-2"
+  >
+    <i class="fas fa-times"></i>
+  </button>
 
-        {features.giftPicker && (
-          <a href="/occasion-finder" class="text-sb-gold text-sm tracking-widest uppercase py-4 border-b border-white/5 mobile-link flex items-center gap-3">
-              <i class="fas fa-magic w-4 text-center"></i> Gift Picker
-          </a>
-        )}
-        {features.subscriptions && (
-          <a href="/subscriptions" class="text-sb-gold text-sm tracking-widest uppercase py-4 border-b border-white/5 mobile-link flex items-center gap-3">
-              <i class="fas fa-calendar-alt w-4 text-center"></i> Subscriptions
-          </a>
-        )}
+  <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1 overflow-y-auto pb-12">
+    <a href="/weddings-events/" class="text-sb-alabaster hover:text-sb-gold-brushed text-xs tracking-luxury uppercase py-4 border-b border-white/10 mobile-link">
+      Weddings &amp; Events
+    </a>
 
-        <a href="/our-story" class="text-sb-gold text-sm tracking-widest uppercase py-4 border-b border-white/5 mobile-link">Our Story</a>
-        <a href="/contact" class="text-sb-gold text-sm tracking-widest uppercase py-4 border-b border-white/5 mobile-link">Contact</a>
-    </nav>
+    <a href="/bespoke-bouquets/" class="text-sb-alabaster hover:text-sb-gold-brushed text-xs tracking-luxury uppercase py-4 border-b border-white/10 mobile-link">
+      Bespoke Bouquets
+    </a>
+
+    <a href="/edits/gothic/" class="text-sb-gold-brushed hover:text-white text-xs tracking-luxury uppercase py-4 border-b border-white/10 mobile-link">
+      The Gothic Wing
+    </a>
+
+    <div>
+      <button
+        type="button"
+        class="mobile-accordion-btn w-full flex justify-between items-center text-sb-alabaster hover:text-sb-gold-brushed text-xs tracking-luxury uppercase py-4 border-b border-white/10"
+      >
+        <span>Corporate</span>
+        <i class="fas fa-chevron-down text-[10px] text-sb-gold-brushed transition-transform"></i>
+      </button>
+      <div class="mobile-accordion-content bg-white/[0.03]">
+        <a href="/corporate/" class="block py-3.5 pl-4 text-[11px] tracking-wider uppercase text-sb-gold-brushed mobile-link border-b border-white/5">
+          Commercial Overview
+        </a>
+        <a href="/corporate/hotels-boutiques/" class="block py-3.5 pl-4 text-[11px] tracking-wider uppercase text-gray-300 mobile-link border-b border-white/5">
+          Hotels &amp; Boutiques
+        </a>
+        <a href="/corporate/spas-wellness/" class="block py-3.5 pl-4 text-[11px] tracking-wider uppercase text-gray-300 mobile-link border-b border-white/5">
+          Spas &amp; Wellness
+        </a>
+        <a href="/corporate/events/" class="block py-3.5 pl-4 text-[11px] tracking-wider uppercase text-gray-300 mobile-link">
+          Events, PR &amp; Stem Bars
+        </a>
+      </div>
+    </div>
+
+    <a href="/funerals/" class="text-sb-alabaster hover:text-sb-gold-brushed text-xs tracking-luxury uppercase py-4 border-b border-white/10 mobile-link">
+      Funerals
+    </a>
+
+    <a href="/our-story/" class="text-sb-alabaster hover:text-sb-gold-brushed text-xs tracking-luxury uppercase py-4 border-b border-white/10 mobile-link">
+      Our Story
+    </a>
+
+    <div class="pt-6">
+      <a
+        href="/contact/"
+        class="block w-full text-center bg-sb-gold-brushed text-sb-obsidian py-4 text-xs tracking-luxury uppercase font-bold mobile-link"
+      >
+        Enquire
+      </a>
+    </div>
+  </nav>
 </div>
 
 <script is:inline>
-    document.addEventListener('astro:page-load', () => {
-        const btn = document.getElementById('mobileMenuBtn');
-        const close = document.getElementById('closeMenuBtn');
-        const menu = document.getElementById('mobileMenu');
-        const accs = document.querySelectorAll('.mobile-accordion-btn');
-        const links = document.querySelectorAll('.mobile-link');
+  document.addEventListener('astro:page-load', () => {
+    const btn = document.getElementById('mobileMenuBtn');
+    const close = document.getElementById('closeMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    const accs = document.querySelectorAll('.mobile-accordion-btn');
+    const links = document.querySelectorAll('.mobile-link');
 
-        const toggle = () => {
-            menu.classList.toggle('-translate-x-full');
-            document.body.style.overflow = menu.classList.contains('-translate-x-full') ? '' : 'hidden';
-        };
+    const closeDrawer = () => {
+      if (!menu) return;
+      menu.classList.add('-translate-x-full');
+      document.body.style.overflow = '';
+    };
 
-        btn?.addEventListener('click', toggle);
-        close?.addEventListener('click', toggle);
-        links.forEach(l => l.addEventListener('click', () => {
-            menu.classList.add('-translate-x-full');
-            document.body.style.overflow = '';
-        }));
-        accs.forEach(a => a.addEventListener('click', function() { this.classList.toggle('active'); }));
-    });
+    const toggleDrawer = () => {
+      if (!menu) return;
+      menu.classList.toggle('-translate-x-full');
+      document.body.style.overflow = menu.classList.contains('-translate-x-full') ? '' : 'hidden';
+    };
+
+    btn?.addEventListener('click', toggleDrawer);
+    close?.addEventListener('click', closeDrawer);
+    links.forEach((l) => l.addEventListener('click', closeDrawer));
+    accs.forEach((a) =>
+      a.addEventListener('click', function () {
+        this.classList.toggle('active');
+      })
+    );
+  });
 </script>

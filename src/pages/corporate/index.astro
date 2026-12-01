@@ -1,159 +1,482 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { Image } from 'astro:assets';
-
-// Reusing the signature image or substituting a corporate-focused entry image if needed.
-// For continuity with existing assets, we point to the signature asset or a dedicated hero placeholder.
-import corporateHeroImg from '../../../public/images/collection-signature.jpg';
-
-const corporateSectors = [
-  {
-    title: "Hotels & Hospitality",
-    description: "Grand lobby installations, reception styling, and seasonal atmospheric enhancements curated for elite boutique and luxury hotels.",
-    link: "/corporate/hotels",
-    icon: "fa-hotel",
-    cta: "Explore Hotel Styling"
-  },
-  {
-    title: "Spas & Wellness",
-    description: "Tranquil, minimalist floral art and calming botanical installations designed to heighten sensory relaxation in premium wellness retreats.",
-    link: "/corporate/spas-wellness",
-    icon: "fa-spa",
-    cta: "Explore Wellness Styling"
-  },
-  {
-    title: "Corporate Events",
-    description: "Bespoke tablescapes, stage arrangements, and branded launch installations tailored to translate corporate identity into living art.",
-    link: "/corporate/events",
-    icon: "fa-handshake",
-    cta: "Explore Event Floristry"
-  }
-];
 ---
 
-<Layout 
-  title="Luxury Corporate Floristry & Installations" 
-  description="SB Floristry: Elite corporate floral contracts, weekly office rotations, and bespoke high-end installation styling across Essex and London."
+<Layout
+  title="Luxury Corporate Florist Essex & London | SB Floristry"
+  description="Bespoke corporate floristry across Essex & London. Weekly reception flowers for hotels, boutiques & spas, plus PR launches and luxury stem bars."
 >
-  <section class="relative h-[75vh] overflow-hidden">
-      <div class="absolute inset-0">
-          <Image 
-            src={corporateHeroImg} 
-            alt="SB Floristry Luxury Corporate Floral Installation" 
-            class="w-full h-full object-cover hero-zoom opacity-40" 
-            loading="eager"
-            quality="high"
-            style="object-position: center 40%;"
-          />
-          <div class="absolute inset-0 bg-black/70"></div>
-          <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-sb-black to-transparent"></div>
-      </div>
-      <div class="relative z-10 container mx-auto px-6 h-full flex flex-col justify-center items-center text-center text-sb-cream pt-20">
-          <span class="text-xs md:text-sm tracking-[0.3em] uppercase mb-6 font-medium text-sb-gold animate-fade-in">Corporate Accounts & Spatial Design</span>
-          <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-8 leading-none animate-fade-in-up font-normal">
-              Elevate Your <br><span class="italic font-light text-gold-metallic">Brand Space</span>
-          </h1>
-          <p class="max-w-xl text-gray-300 font-light text-base md:text-lg mb-10 animate-fade-in delay-200">
-              Bespoke commercial contracts, permanent botanical architecture, and weekly residential corporate rotations tailored to London & Essex venues.
-          </p>
-          <a href="#sectors-section" class="animate-fade-in btn-luxury border border-sb-cream/30 text-sb-cream px-10 py-3 uppercase tracking-luxury text-xs font-bold hover:border-sb-gold">
-              Explore Sectors
-          </a>
-      </div>
-  </section>
+  <!-- Section 1: Hero -->
+  <!-- Studio Image Slot: Clean architectural photograph of a sculptural reception arrangement in a matte stoneware vessel on a marble hotel desk or boutique plinth -->
+  <section class="relative min-h-[75vh] flex items-center overflow-hidden bg-sb-obsidian text-sb-alabaster">
+    <div class="absolute inset-0">
+      <img
+        src="/images/gallery-3.jpg"
+        alt="Sculptural corporate and hospitality reception florals by SB Floristry"
+        class="w-full h-full object-cover hero-zoom opacity-70"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian via-black/60 to-black/45"></div>
+    </div>
 
-  <section class="py-24 bg-sb-black text-sb-cream relative border-t border-white/5">
-      <div class="container mx-auto px-6 text-center max-w-3xl">
-          <span class="text-gold-metallic text-2xl mb-6 block reveal"><i class="fas fa-building"></i></span>
-          <h2 class="font-serif text-4xl md:text-5xl text-sb-cream mb-8 reveal font-light text-shadow-sm">Botanical Identity</h2>
-          <p class="text-gray-400 leading-relaxed text-lg md:text-xl font-light mb-12 reveal">
-              At SB Floristry, we recognize that flowers form a vital element of your brand's physical language. Guided by our mother-and-daughter creative vision, we partner alongside luxury brands, asset management groups, and heritage hoteliers to transform corporate spaces into unforgettable botanical landmarks.
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs font-bold tracking-luxury text-sb-cream uppercase reveal pt-6 border-t border-white/5">
-              <div class="flex items-center justify-center py-2"><i class="fas fa-calendar-alt mr-3 text-sb-gold"></i> Weekly Office Rotations</div>
-              <div class="flex items-center justify-center py-2"><i class="fas fa-eye mr-3 text-sb-gold"></i> Site Consultation</div>
-              <div class="flex items-center justify-center py-2"><i class="fas fa-shield-alt mr-3 text-sb-gold"></i> Dedicated Account Lead</div>
-          </div>
+    <div class="relative z-10 container mx-auto px-6 py-24 max-w-5xl text-center">
+      <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-5 block">
+        Commercial Floral Design &bull; Essex &amp; Greater London
+      </span>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8">
+        Corporate &amp; Hospitality Floristry, Styled With Quiet Authority
+      </h1>
+      <p class="text-base md:text-xl text-gray-200 font-light leading-relaxed max-w-3xl mx-auto mb-10">
+        Weekly floral rotations for hotels, boutiques, spas, and executive receptions—alongside statement installations and luxury stem bars for London and Essex brand launches.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+        <a
+          href="#corporate-enquiry"
+          class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-10 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+        >
+          Request a Site Visit or Proposal
+        </a>
+        <a
+          href="#commercial-sectors"
+          class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/60 pb-1 hover:text-sb-gold-brushed transition-colors"
+        >
+          Explore Commercial Sectors &darr;
+        </a>
       </div>
-  </section>
-
-  <section id="sectors-section" class="py-24 bg-sb-cream">
-    <div class="container mx-auto px-6">
-        <div class="text-center mb-20 reveal">
-            <h3 class="font-serif text-5xl text-sb-black mb-4 font-light">Commercial Expertise</h3>
-            <p class="text-xs text-gray-500 tracking-luxury uppercase">Tailored solutions for luxury industries</p>
-            <div class="w-16 h-px bg-sb-gold mx-auto mt-6"></div>
-        </div>
-        
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="corporate-sectors-grid">
-            {corporateSectors.map((sector) => (
-                <div class="bg-white border border-gray-100 p-10 flex flex-col justify-between items-center text-center shadow-sm hover:shadow-xl transition-all duration-500 reveal group">
-                    <div class="flex flex-col items-center">
-                        <div class="w-16 h-16 bg-sb-black rounded-full flex items-center justify-center text-sb-gold mb-8 group-hover:bg-sb-gold group-hover:text-sb-black transition-colors duration-500">
-                            <i class={`fas ${sector.icon} text-xl`}></i>
-                        </div>
-                        <h4 class="font-serif text-3xl text-sb-black mb-4 font-light">{sector.title}</h4>
-                        <p class="text-gray-500 font-light text-sm leading-relaxed mb-8 max-w-sm">
-                            {sector.description}
-                        </p>
-                    </div>
-                    
-                    <a 
-                      href={sector.link} 
-                      class="inline-block w-full border border-sb-black text-sb-black py-3 px-6 text-[10px] font-bold uppercase tracking-luxury hover:bg-sb-black hover:text-sb-cream transition-all duration-500"
-                    >
-                      {sector.cta}
-                    </a>
-                </div>
-            ))}
-        </div>
     </div>
   </section>
 
-  <section class="py-24 bg-sb-black text-sb-cream border-t border-white/5" id="corporate-contact-section">
-      <div class="container mx-auto px-6 max-w-4xl">
-          <div class="text-center mb-16 reveal">
-              <span class="text-sb-gold text-[10px] tracking-luxury uppercase font-bold mb-4 block"><i class="fas fa-paper-plane mr-2"></i> Corporate Enquiries</span>
-              <h3 class="font-serif text-5xl md:text-6xl text-sb-cream mb-4 font-light">Initiate A Contract</h3>
-              <p class="font-light text-gray-400 text-lg">Arrange a visual site inspection or custom installation proposal.</p>
-          </div>
-          
-          <form id="home-contact-form" class="space-y-8 reveal">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div class="space-y-1">
-                      <label class="text-xs font-bold tracking-luxury uppercase text-sb-gold" for="contact-name">Company Name</label>
-                      <input type="text" id="contact-name" name="company-name" required class="w-full bg-transparent border-b border-gray-700 focus:border-sb-gold outline-none py-2 transition-colors text-sb-cream placeholder-gray-600 text-base">
-                  </div>
-                  <div class="space-y-1">
-                      <label class="text-xs font-bold tracking-luxury uppercase text-sb-gold" for="contact-email">Corporate Email</label>
-                      <input type="email" id="contact-email" name="email" required class="w-full bg-transparent border-b border-gray-700 focus:border-sb-gold outline-none py-2 transition-colors text-sb-cream placeholder-gray-600 text-base">
-                  </div>
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div class="space-y-1">
-                      <label class="text-xs font-bold tracking-luxury uppercase text-sb-gold" for="contact-phone">Direct Phone</label>
-                      <input type="tel" id="contact-phone" name="phone" required class="w-full bg-transparent border-b border-gray-700 focus:border-sb-gold outline-none py-2 transition-colors text-sb-cream text-base">
-                  </div>
-                  <div class="space-y-1">
-                      <label class="text-xs font-bold tracking-luxury uppercase text-sb-gold" for="contact-interest">Primary Sector</label>
-                      <select id="contact-interest" name="interest" class="w-full bg-transparent border-b border-gray-700 focus:border-sb-gold outline-none py-2 transition-colors text-sb-cream text-base">
-                          <option value="Hotels" class="bg-sb-black text-white">Hotels & Hospitality</option>
-                          <option value="Spas" class="bg-sb-black text-white">Spas & Wellness</option>
-                          <option value="Events" class="bg-sb-black text-white">Corporate Events</option>
-                          <option value="Weekly Accounts" class="bg-sb-black text-white">Weekly Office Contracts</option>
-                      </select>
-                  </div>
-              </div>
-              <div class="space-y-1">
-                  <label class="text-xs font-bold tracking-luxury uppercase text-sb-gold" for="contact-message">Design Brief / Spatial Scope</label>
-                  <textarea id="contact-message" name="message" rows="4" required placeholder="Outline your spatial dimensions, frequency needs, or installation dates..." class="w-full bg-transparent border-b border-gray-700 focus:border-sb-gold outline-none py-2 transition-colors text-sb-cream placeholder-gray-600 text-base"></textarea>
-              </div>
-              <div class="text-center pt-8">
-                  <button type="submit" class="btn-luxury border border-sb-cream text-sb-cream px-16 py-4 uppercase tracking-luxury text-xs font-bold inline-block">
-                      Submit Corporate Brief
-                  </button>
-              </div>
-          </form>
+  <!-- Section 2: Commercial Standards Bar (Trust Signals) -->
+  <section class="bg-sb-alabaster text-sb-charcoal border-y border-sb-charcoal/15">
+    <div class="container mx-auto px-6 max-w-7xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-sb-charcoal/15">
+        <div class="py-10 md:px-8 first:md:pl-0 last:md:pr-0 reveal">
+          <p class="text-[11px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-2">
+            01. Punctual Weekly Swaps
+          </p>
+          <p class="text-sm text-gray-700 font-light leading-relaxed">
+            Scheduled around your quietest hours so fresh designs arrive before your guests or clients walk through the door.
+          </p>
+        </div>
+
+        <div class="py-10 md:px-8 reveal" style="transition-delay: 80ms;">
+          <p class="text-[11px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-2">
+            02. Vessel Loan Included
+          </p>
+          <p class="text-sm text-gray-700 font-light leading-relaxed">
+            We supply ceramic, stone, or glass vessels tailored to your interior and swap them cleanly each week.
+          </p>
+        </div>
+
+        <div class="py-10 md:px-8 reveal" style="transition-delay: 160ms;">
+          <p class="text-[11px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-2">
+            03. Luxury Stems Only
+          </p>
+          <p class="text-sm text-gray-700 font-light leading-relaxed">
+            Long-lasting, architectural blooms conditioned properly at our Romford studio—never tired supermarket stems or cheap fillers.
+          </p>
+        </div>
+
+        <div class="py-10 md:px-8 last:md:pr-0 reveal" style="transition-delay: 240ms;">
+          <p class="text-[11px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-2">
+            04. Direct Studio Contact
+          </p>
+          <p class="text-sm text-gray-700 font-light leading-relaxed">
+            Work directly with founders Biljana and Sonja from initial site walkthrough to ongoing account care.
+          </p>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Commercial Sectors We Serve -->
+  <section id="commercial-sectors" class="py-24 bg-white text-sb-charcoal">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+          Sectors &amp; Services
+        </span>
+        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
+          Tailored to How Your Space Works
+        </h2>
+        <p class="text-gray-600 font-light text-base md:text-lg leading-relaxed">
+          A quiet wellness clinic needs a completely different floral mood from a bustling hotel lobby or a press launch. We design around your lighting, footfall, colour palette, and brand tone.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden flex flex-col reveal">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img
+              src="/images/gallery-2.jpg"
+              alt="Hotel lobby and luxury boutique floral styling"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
+                01. Hotels &amp; Luxury Boutiques
+              </h3>
+              <p class="text-gray-600 font-light leading-relaxed mb-6">
+                Statement reception pieces, entrance and staircase styling, dining room accents, and weekly floral rotations that keep lobbies, showrooms, and retail counters looking sharp all year round.
+              </p>
+            </div>
+            <a
+              href="/corporate/hotels-boutiques/"
+              class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
+            >
+              Explore Hotels &amp; Boutiques &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden flex flex-col reveal" style="transition-delay: 100ms;">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img
+              src="/images/collection-signature.jpg"
+              alt="Calm minimalist florals for spas, clinics, and wellness retreats"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
+                02. Spas, Clinics &amp; Wellness
+              </h3>
+              <p class="text-gray-600 font-light leading-relaxed mb-6">
+                Calm, pared-back botanical styling built for high-humidity spaces and serene treatment suites—using clean-lined orchids, scented eucalyptus, and sculptural foliage with reliable weekly maintenance.
+              </p>
+            </div>
+            <a
+              href="/corporate/spas-wellness/"
+              class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
+            >
+              Explore Spas &amp; Wellness &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden flex flex-col reveal" style="transition-delay: 200ms;">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img
+              src="/images/gallery-5.jpg"
+              alt="Corporate events, PR launches, and luxury stem bars"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
+                03. Corporate Events, PR &amp; Stem Bars
+              </h3>
+              <p class="text-gray-600 font-light leading-relaxed mb-6">
+                One-off floral installations for brand launches, press previews, gala dinners, and executive hosting—plus interactive luxury stem bar activations and bespoke VIP client gifting.
+              </p>
+            </div>
+            <a
+              href="/corporate/events/"
+              class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
+            >
+              Explore Events, PR &amp; Stem Bars &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Weekly Contracts vs. One-Off Projects -->
+  <!-- Pre-Launch Note: Indicative weekly starting rate reflects 2026/27 Essex & London benchmarks -->
+  <section class="py-24 bg-sb-linen text-sb-charcoal border-y border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+          How We Partner
+        </span>
+        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
+          Built for Consistency, Scale, and Zero Fuss
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal">
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-2">
+            Ongoing Weekly &amp; Fortnightly Rotations
+          </h3>
+          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-5">
+            Guide: From £100 per week
+          </p>
+          <p class="text-gray-600 font-light leading-relaxed">
+            Ideal for hotel receptions, boutique retailers, luxury salons, aesthetic clinics, and private offices across Essex and London. We agree on a seasonal brief and vessel style during your initial walkthrough, then handle delivery, conditioning, and clean changeovers like clockwork—with simple monthly invoicing.
+          </p>
+        </div>
+
+        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 100ms;">
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-2">
+            One-Off Installations, Launches &amp; VIP Gifting
+          </h3>
+          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-5">
+            Guide: Tailored by Proposal
+          </p>
+          <p class="text-gray-600 font-light leading-relaxed">
+            Ideal for PR agencies, brand teams, and venue managers planning product launches, seasonal staircase installations, gala tablescapes, or luxury stem bars. We manage full design, on-site installation, and discreet post-event clear-down.
+          </p>
+        </div>
+      </div>
+
+      <!-- Subtle Dark-Charcoal Inset Strip -->
+      <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/40 px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4 reveal">
+        <p class="text-sm md:text-base font-light text-gray-200">
+          <strong class="text-sb-gold-brushed font-bold uppercase tracking-wider text-xs mr-2">Editorial Note:</strong> Planning a moody autumn/winter installation, fashion preview, or dark-botanical brand launch?
+        </p>
+        <a
+          href="/edits/gothic/"
+          class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed border-b border-sb-gold-brushed pb-0.5 hover:text-white transition-colors shrink-0"
+        >
+          Explore The Gothic Wing &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Why Commercial Clients Choose SB Floristry -->
+  <section class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-4xl text-center reveal">
+      <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+        The Studio Difference
+      </span>
+      <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-8">
+        Boutique Creativity Backed by Commercial Discipline
+      </h2>
+      <div class="space-y-5 text-gray-700 font-light text-base md:text-lg leading-relaxed mb-8">
+        <p>
+          Large commercial flower factories often send out repetitive, formulaic arrangements assembled on a production line. Conversely, smaller studios can sometimes struggle with timing and reliability.
+        </p>
+        <p>
+          At SB Floristry, you get both sides done properly. Mother-and-daughter founders <a href="/our-story/" class="text-sb-charcoal underline decoration-sb-gold-brushed underline-offset-4 hover:text-sb-gold-brushed transition-colors">Sonja Rajnovic and Biljana Stevens</a> bring complementary design eyes—classic, abundant elegance alongside crisp modern and dark-editorial structure—paired with the organisation and punctual follow-through Biljana honed over years as a legal secretary. Every stem is conditioned to last the full week, and every invoice, schedule, and site requirement is handled cleanly.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: How a Commercial Account Starts -->
+  <section class="py-24 bg-white text-sb-charcoal border-b border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="text-center mb-16 reveal">
+        <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+          Simple Onboarding
+        </span>
+        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
+          From Site Walkthrough to First Delivery
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="border-t border-sb-gold-brushed pt-6 reveal">
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
+            01. Brief &amp; Site Walkthrough
+          </h3>
+          <p class="text-gray-600 font-light leading-relaxed">
+            Share your location, spaces to style, and approximate budget below. For weekly contracts and large installations, we arrange a brief on-site visit to measure plinths, check lighting, and match your interior finishes.
+          </p>
+        </div>
+
+        <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 100ms;">
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
+            02. Tailored Proposal &amp; Vessels
+          </h3>
+          <p class="text-gray-600 font-light leading-relaxed">
+            We send a clear proposal outlining stem styles, vessel options, rotation days, and transparent monthly or project pricing.
+          </p>
+        </div>
+
+        <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 200ms;">
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
+            03. Punctual Delivery &amp; Care
+          </h3>
+          <p class="text-gray-600 font-light leading-relaxed">
+            Your fresh arrangements arrive on your agreed schedule—conditioned for longevity, styled in place, and refreshed without disrupting your staff or guests.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Inline Commercial Brief Form (#corporate-enquiry) -->
+  <section id="corporate-enquiry" class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-3xl">
+      <div class="text-center mb-12 reveal">
+        <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+          Start a Conversation
+        </span>
+        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
+          Request a Site Visit or Commercial Proposal
+        </h2>
+        <p class="text-gray-600 font-light leading-relaxed">
+          Tell us a little about your venue, brand, or upcoming event. Biljana and Sonja review every commercial enquiry personally and reply within 24 to 48 hours.
+        </p>
+      </div>
+
+      <form
+        id="corporate-enquiry-form"
+        data-enquire-form
+        data-success-heading="Thank You — Your Commercial Proposal Request Is With Us"
+        data-success-body="Biljana and Sonja have received your commercial brief and will reply within 24 to 48 hours to arrange your site visit or proposal."
+        class="space-y-8 bg-white border border-sb-charcoal/15 p-8 md:p-12 reveal"
+      >
+        <input type="hidden" name="sourcePage" value="/corporate" />
+        <div data-form-status class="hidden"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-2">
+            <label for="corp-name" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+              Your Name &amp; Role *
+            </label>
+            <input
+              id="corp-name"
+              type="text"
+              name="name"
+              required
+              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+            />
+          </div>
+
+          <div class="space-y-2">
+            <label for="corp-company" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+              Company or Venue Name *
+            </label>
+            <input
+              id="corp-company"
+              type="text"
+              name="company"
+              required
+              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-2">
+            <label for="corp-email" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+              Work Email *
+            </label>
+            <input
+              id="corp-email"
+              type="email"
+              name="email"
+              required
+              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+            />
+          </div>
+
+          <div class="space-y-2">
+            <label for="corp-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+              Direct Telephone *
+            </label>
+            <input
+              id="corp-phone"
+              type="tel"
+              name="phone"
+              required
+              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-2">
+            <label for="corp-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+              Venue Postcode / Area *
+            </label>
+            <input
+              id="corp-postcode"
+              type="text"
+              name="postcode"
+              required
+              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+            />
+            <p class="text-[11px] text-gray-500 font-light">Serving Essex—Romford, Brentwood, Chigwell, Chelmsford, Epping—and Greater London</p>
+          </div>
+
+          <div class="space-y-2">
+            <label for="corp-type" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+              What Are You Looking For? *
+            </label>
+            <select
+              id="corp-type"
+              name="interest"
+              required
+              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+            >
+              <option value="Weekly / Fortnightly Floral Contract">Weekly / Fortnightly Floral Contract</option>
+              <option value="Hotel or Boutique Styling">Hotel or Boutique Styling</option>
+              <option value="Spa, Salon or Clinic Florals">Spa, Salon or Clinic Florals</option>
+              <option value="Corporate Event or Gala">Corporate Event or Gala</option>
+              <option value="Brand Activation / Luxury Stem Bar">Brand Activation / Luxury Stem Bar</option>
+              <option value="VIP Corporate Gifting">VIP Corporate Gifting</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="corp-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+            Approximate Budget or Number of Arrangements (Optional)
+          </label>
+          <input
+            id="corp-budget"
+            type="text"
+            name="budget"
+            placeholder="e.g. 2 reception pieces weekly from £150/wk, or one-off launch event"
+            class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label for="corp-brief" class="block text-[10px] font-bold tracking-luxury uppercase text-gray-600">
+            Project Brief, Spaces &amp; Key Dates *
+          </label>
+          <textarea
+            id="corp-brief"
+            name="message"
+            rows="4"
+            required
+            placeholder="Tell us about your interior style, target start date, or event date..."
+            class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400 resize-y"
+          ></textarea>
+        </div>
+
+        <div class="pt-4">
+          <button
+            type="submit"
+            class="w-full md:w-auto bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          >
+            Request a Proposal
+          </button>
+        </div>
+
+        <p class="text-sm text-gray-600 font-light border-t border-sb-charcoal/10 pt-5">
+          Prefer to arrange a quick call first? Reach our studio on <a href="tel:07712707849" class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4">07712 707 849</a> or email <a href="mailto:info@sbfloristry.co.uk" class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4">info@sbfloristry.co.uk</a>.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Section 8: Commercial Coverage Area -->
+  <section class="py-20 bg-white text-sb-charcoal">
+    <div class="container mx-auto px-6 max-w-4xl text-center reveal">
+      <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+        Essex &amp; Greater London
+      </span>
+      <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-5">
+        Local Reliability Across Essex &amp; the Capital
+      </h2>
+      <p class="text-gray-600 font-light text-base md:text-lg leading-relaxed">
+        From our Romford design studio, we deliver weekly commercial accounts and style corporate events across Romford, Brentwood, Chigwell, Chelmsford, Epping, Loughton, Canary Wharf, the City of London, and Central London.
+      </p>
+    </div>
   </section>
 </Layout>
