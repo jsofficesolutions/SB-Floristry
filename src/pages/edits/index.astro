@@ -9,13 +9,13 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Section 1: Hero -->
   <section class="py-24 md:py-32 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-4xl text-center">
-      <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-5 block">
+      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
         Romford Design Studio &bull; Curated Aesthetics
       </span>
       <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-charcoal leading-[1.08] mb-6">
         The Atelier Edits
       </h1>
-      <p class="text-base md:text-xl text-gray-700 font-light leading-relaxed max-w-3xl mx-auto">
+      <p class="text-base md:text-xl text-[#2A2A2A] font-normal leading-relaxed max-w-3xl mx-auto">
         Distinct visual worlds created by Sonja and Biljana—exploring bold floral directions from dark botanicals to sculptural modern form, crafted strictly to commission.
       </p>
     </div>
@@ -28,7 +28,7 @@ import Layout from '../../layouts/Layout.astro';
         <div class="lg:col-span-5 h-full min-h-[360px] bg-black">
           <!-- Studio Image Slot: High-contrast studio photograph of velvety black roses and black calla lilies in matte-black wrap -->
           <img
-            src="/images/gallery-1.jpg"
+            src="/images/editorial/gothic-bouquet-portrait.jpg"
             alt="The Gothic Wing — Luxury Dark Botanical and Noir Floristry"
             class="w-full h-full object-cover opacity-85"
             loading="eager"
@@ -36,24 +36,38 @@ import Layout from '../../layouts/Layout.astro';
         </div>
 
         <div class="lg:col-span-7 p-10 md:p-14">
-          <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
-            Flagship Edit &bull; Now Open for Commissions
+          <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
+            The Gothic Wing &bull; Signature Dark Collection
           </span>
           <h2 class="font-serif text-4xl md:text-5xl text-sb-alabaster font-light mb-3">
-            The Gothic Wing
+            Black Rose &amp; Gothic Floristry
           </h2>
           <p class="font-serif italic text-xl text-sb-gold-brushed mb-6">
-            Luxury Dark Botanical &amp; Noir Floristry
+            Bouquets, Dark-Romantic Weddings, Installations &amp; Tributes
           </p>
-          <p class="text-gray-300 font-light leading-relaxed text-base md:text-lg mb-8">
-            Led by co-founder Biljana, The Gothic Wing is dedicated to rich shadow, sculptural texture, and unapologetic drama. Built around velvety black roses, sleek black calla lilies, deep plum tones, and dark seasonal foliage—wrapped in matte black and sealed in gold. Available for bespoke bouquets from £120, dark-romantic 2027 weddings, and editorial installations.
+          <p class="text-[#E8E4DC] font-light leading-relaxed text-base md:text-lg mb-8">
+            Led by co-founder Biljana, The Gothic Wing is dedicated to rich shadow, velvety black roses, sleek black calla lilies, and deep oxblood textures—wrapped in matte black and sealed in gold. Available for bespoke bouquets from £120, dark-romantic 2027 weddings, commercial installations, and dignified non-pastel tributes.
           </p>
-          <a
-            href="/edits/gothic/"
-            class="inline-block border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-9 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
-          >
-            Step Inside The Gothic Wing
-          </a>
+          <div class="flex flex-wrap items-center gap-6">
+            <a
+              href="/edits/gothic/"
+              class="inline-block border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-9 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+            >
+              Explore Gothic Florals &rarr;
+            </a>
+            <a
+              href="/edits/gothic/bouquets/"
+              class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/60 pb-1 hover:text-sb-gold-brushed transition-colors"
+            >
+              Gothic Bouquets &rarr;
+            </a>
+            <a
+              href="/edits/gothic/weddings/"
+              class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/60 pb-1 hover:text-sb-gold-brushed transition-colors"
+            >
+              Gothic Weddings &rarr;
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -63,76 +77,105 @@ import Layout from '../../layouts/Layout.astro';
   <section class="py-24 bg-sb-linen text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
           Available to Commission Now &bull; Dedicated Edits Coming Soon
         </span>
         <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
           Further Studio Directions
         </h2>
-        <p class="text-gray-600 font-light text-base md:text-lg leading-relaxed">
+        <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
           While The Gothic Wing is our first dedicated collection page, our studio works across a wide creative spectrum every week. Each direction below is available to commission now—and will expand into its own dedicated Edit as our seasonal archive grows.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <article class="bg-white border border-sb-charcoal/10 p-8 md:p-10 flex flex-col justify-between reveal">
-          <div>
-            <p class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-4">
-              Led by Sonja &bull; Available by Commission
-            </p>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-              01. Heirloom Garden &amp; Soft Romance
-            </h3>
-            <p class="text-gray-600 font-light leading-relaxed mb-8">
-              Abundant, overflowing silhouettes built with heavy-headed garden roses, seasonal peonies, hydrangeas, and trailing greenery. Soft blushes, warm ivories, and timeless romantic movement for weddings and classic bouquets.
-            </p>
+        <article class="bg-white border border-sb-charcoal/10 overflow-hidden flex flex-col reveal">
+          <div class="aspect-[4/5] overflow-hidden reveal-image">
+            <img
+              src="/images/editorial/services-bouquets-romantic.jpg"
+              alt="Heirloom garden roses, peonies, and soft romantic florals"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
           </div>
-          <a
-            href="/weddings-events/"
-            class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
-          >
-            Explore Weddings &amp; Bouquets &rarr;
-          </a>
+          <div class="p-8 md:p-10 flex flex-col flex-grow justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-4">
+                Led by Sonja &bull; Available by Commission
+              </p>
+              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Heirloom Garden &amp; Soft Romance</h3>
+              <p class="text-[#2A2A2A] font-normal leading-relaxed mb-8">
+                Abundant, overflowing silhouettes built with heavy-headed garden roses, seasonal peonies, hydrangeas, and trailing greenery. Soft blushes, warm ivories, and timeless romantic movement for weddings and classic bouquets.
+              </p>
+            </div>
+            <a
+              href="/weddings-events/"
+              class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
+            >
+              Explore Weddings &amp; Bouquets &rarr;
+            </a>
+          </div>
         </article>
 
-        <article class="bg-white border border-sb-charcoal/10 p-8 md:p-10 flex flex-col justify-between reveal" style="transition-delay: 100ms;">
-          <div>
-            <p class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-4">
-              Studio Direction &bull; Available by Commission
-            </p>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-              02. Sculptural &amp; Modern Minimalist
-            </h3>
-            <p class="text-gray-600 font-light leading-relaxed mb-8">
-              Architectural stems, deliberate negative space, and striking single-variety studies—designed for contemporary homes, design-led venues, and clients who prefer clean gallery lines over traditional posies.
-            </p>
+        <article class="bg-white border border-sb-charcoal/10 overflow-hidden flex flex-col reveal" style="transition-delay: 100ms;">
+          <!-- Studio Image Slot: Sculptural minimalist single-variety floral arrangement -->
+          <div class="aspect-[4/5] overflow-hidden reveal-image">
+            <img
+              src="/images/product-pure-elegance.jpg"
+              alt="Sculptural minimalist white calla lily and Phalaenopsis orchid arrangement"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
           </div>
-          <a
-            href="/bespoke-bouquets/"
-            class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
-          >
-            Brief a Sculptural Bouquet &rarr;
-          </a>
+          <div class="p-8 md:p-10 flex flex-col flex-grow justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-4">
+                Studio Direction &bull; Available by Commission
+              </p>
+              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Sculptural &amp; Modern Minimalist</h3>
+              <p class="text-[#2A2A2A] font-normal leading-relaxed mb-8">
+                Architectural stems, deliberate negative space, and striking single-variety studies—designed for contemporary homes, design-led venues, and clients who prefer clean gallery lines over traditional posies.
+              </p>
+            </div>
+            <a
+              href="/bespoke-bouquets/"
+              class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
+            >
+              Brief a Sculptural Bouquet &rarr;
+            </a>
+          </div>
         </article>
 
-        <article class="bg-white border border-sb-charcoal/10 p-8 md:p-10 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
-          <div>
-            <p class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-4">
-              Seasonal Direction &bull; Available by Commission
-            </p>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-              03. Autumn &amp; Winter Statement Installations
-            </h3>
-            <p class="text-gray-600 font-light leading-relaxed mb-8">
-              Rich berries, deep foliage, twisted branches, and warm candlelit textures crafted for sweeping venue staircases, boutique entrances, and private seasonal gatherings across Essex and London.
-            </p>
+        <article class="bg-white border border-sb-charcoal/10 overflow-hidden flex flex-col reveal" style="transition-delay: 200ms;">
+          <!-- Studio Image Slot: Autumn and winter statement staircase or seasonal installation -->
+          <div class="aspect-[4/5] overflow-hidden reveal-image">
+            <img
+              src="/images/editorial/services-weddings-gala.jpg"
+              alt="Autumn and winter statement floral installation with rich candlelit tones"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
           </div>
-          <a
-            href="/contact/"
-            class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
-          >
-            Discuss a Seasonal Installation &rarr;
-          </a>
+          <div class="p-8 md:p-10 flex flex-col flex-grow justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-4">
+                Seasonal Direction &bull; Available by Commission
+              </p>
+              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Autumn &amp; Winter Statement Installations</h3>
+              <p class="text-[#2A2A2A] font-normal leading-relaxed mb-8">
+                Rich berries, deep foliage, twisted branches, and warm candlelit textures crafted for sweeping venue staircases, boutique entrances, and private seasonal gatherings across Essex and London.
+              </p>
+            </div>
+            <a
+              href="/contact/"
+              class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
+            >
+              Discuss a Seasonal Installation &rarr;
+            </a>
+          </div>
         </article>
       </div>
     </div>
@@ -141,13 +184,13 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Section 4: Closing Consultation Band -->
   <section class="py-24 bg-sb-obsidian text-sb-alabaster">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
+      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
         Bespoke by Nature
       </span>
       <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6">
         Have a Mood All Your Own?
       </h2>
-      <p class="text-gray-300 font-light text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+      <p class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
         You never have to fit into a fixed style. Share your colour palette, a few saved inspiration images, and your budget—and we will design something built strictly around your brief.
       </p>
       <a

@@ -7,307 +7,477 @@ import Layout from '../layouts/Layout.astro';
   description="Commission a florist-designed luxury bouquet from £120. Zero cheap fillers, matte-black & gold wrapping, hand-delivered within 12 miles of Romford."
 >
   <!-- Section 1: Hero -->
-  <!-- Studio Image Slot: Crisp editorial photograph of an abundant hand-tied bouquet wrapped in matte-black paper inside a structured black SB Floristry bag with gold seal -->
-  <section class="relative min-h-[75vh] flex items-center overflow-hidden bg-sb-obsidian text-sb-alabaster">
+  <section class="relative min-h-[76vh] flex items-center overflow-hidden bg-sb-obsidian text-sb-alabaster">
     <div class="absolute inset-0">
       <img
-        src="/images/collection-signature.jpg"
+        src="/images/editorial/services-bouquets-hero.jpg"
         alt="Custom bespoke luxury hand-tied bouquet wrapped in matte black and gold"
-        class="w-full h-full object-cover hero-zoom opacity-75"
+        class="w-full h-full object-cover hero-zoom opacity-85"
         loading="eager"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian via-black/60 to-black/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian/90 via-black/45 to-black/25"></div>
     </div>
 
-    <div class="relative z-10 container mx-auto px-6 py-24 max-w-5xl text-center">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
-        Commission-Only &bull; Hand-Delivered Within 12 Miles of Romford
+    <div class="relative z-10 container mx-auto px-6 py-24 max-w-4xl text-center">
+      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block animate-fade-in">
+        Bespoke Atelier Commissions &bull; Romford &amp; Essex
       </span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8">
-        Custom Bespoke Bouquets, Designed Strictly to Order
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-7 animate-fade-in-up">
+        One-of-a-Kind Bouquets, Crafted Strictly to Order
       </h1>
-      <p class="text-base md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-3xl mx-auto mb-10">
-        We do not keep pre-made bouquets in a chilled cabinet or copy from a fixed catalogue. Share your colour palette, style references, and budget—and our mother-and-daughter studio will source rare, heavy-headed seasonal stems to create a one-of-a-kind bouquet from £120.
+      <p class="text-[17px] md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-2xl mx-auto mb-10 animate-fade-in">
+        Never pulled from a chilled cabinet or copied from a catalogue. Share the mood—Sonja and Biljana will personally source rare seasonal stems and look after every detail.
       </p>
-      <a
-        href="#commission-brief"
-        class="inline-block bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-10 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 mb-10"
-      >
-        Submit a Bouquet Brief
-      </a>
-      <p class="text-[11px] uppercase tracking-[0.2em] text-sb-gold-brushed font-bold">
-        From £120 &nbsp;&bull;&nbsp; 5–7 Days Notice &nbsp;&bull;&nbsp; Zero Filler Flowers &nbsp;&bull;&nbsp; Black &amp; Gold Studio Presentation
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-12 animate-fade-in">
+        <a
+          href="#step-style"
+          class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-10 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+        >
+          Begin Your Commission
+        </a>
+        <a
+          href="#the-journey"
+          class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/60 pb-1 hover:text-sb-gold-brushed transition-colors"
+        >
+          How It Works &darr;
+        </a>
+      </div>
+
+      <p class="text-[11px] uppercase tracking-[0.2em] text-[#C9A962] font-bold">
+        From £120 &nbsp;&bull;&nbsp; Sourced Fresh (5–7 Days) &nbsp;&bull;&nbsp; Zero Filler Stems &nbsp;&bull;&nbsp; Black &amp; Gold Presentation
       </p>
     </div>
   </section>
 
-  <!-- Section 2: Why We Work Strictly to Commission -->
-  <section class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
-    <div class="container mx-auto px-6 max-w-6xl">
-      <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Florist-Led Design
-        </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6">
-          Better Stems, Generous Scale, Zero Filler
-        </h2>
-        <div class="space-y-5 text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed">
-          <p>
-            Standard online flower shops build bouquets to fit a rigid recipe and a flat cardboard box—often bulking them out with inexpensive carnations, gypsophila, or tired wholesale stock.
-          </p>
-          <p>
-            At SB Floristry, every bouquet starts with a blank worktable. Because we ask for 5 to 7 days’ notice, we order your stems directly from our trusted growers specifically for your piece. We work best when you share a colour scheme, a few inspiration photos, and the mood you want to capture—then give Sonja and Biljana the creative freedom to choose the finest blooms on the market that week.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-            Luxury-Grade Stems Only
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Garden roses, peonies, hydrangeas, calla lilies, ranunculus, and sculptural seasonal foliage—never padded with cheap fillers unless specifically requested.
+  <!-- Section 2: 4-Step White-Glove Process Ribbon -->
+  <section id="the-journey" class="bg-sb-alabaster text-sb-charcoal border-y border-sb-charcoal/15">
+    <div class="container mx-auto px-6 max-w-7xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-sb-charcoal/15">
+        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal">
+          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">01</span>
+          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Share the Mood</p>
+          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
+            Choose a style and scale below—no flower knowledge needed.
           </p>
         </div>
 
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 100ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-            Generous, Statement Proportions
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Our bouquets are built to make an entrance when carried through the door—full, layered, and richly textured from every angle.
+        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 80ms;">
+          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">02</span>
+          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Personal Review</p>
+          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
+            Sonja &amp; Biljana confirm availability within 24–48 hrs. No payment today.
           </p>
         </div>
 
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 200ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-            Signature Black &amp; Gold Wrapping
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Every commission is conditioned in water, wrapped in matte-black paper, and presented in a structured black studio bag finished with our gold logo seal.
+        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 160ms;">
+          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">03</span>
+          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Sourced for You</p>
+          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
+            Over 5–7 days, we reserve rare, heavy-headed stems directly from our growers.
+          </p>
+        </div>
+
+        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 240ms;">
+          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">04</span>
+          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Hand-Delivered</p>
+          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
+            Conditioned in water, wrapped in black &amp; gold, and brought personally to the door.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 3: Aesthetic Directions (Inspiration, Never a Catalogue) -->
-  <section class="py-24 bg-white text-sb-charcoal">
+  <!-- Section 3: The Bespoke Difference (Atelier Quality & Warmth) -->
+  <section class="py-20 md:py-28 bg-sb-linen text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-5 reveal">
+          <div class="aspect-[4/5] overflow-hidden bg-white reveal-image">
+            <img
+              src="/images/editorial/home-lookbook-conditioning.jpg"
+              alt="Florist hand-conditioning champagne garden roses and luxury stems in the Romford studio"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <p class="mt-3 text-[10px] uppercase tracking-[0.22em] italic text-[#8A6B2F]">
+            Hand-Conditioned to Order in Our Romford Studio
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 reveal" style="transition-delay: 100ms;">
+          <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
+            The Bespoke Standard
+          </span>
+          <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5 leading-tight">
+            Every Bouquet Starts With a Blank Worktable.
+          </h2>
+          <p class="text-[#2A2A2A] font-normal text-[17px] leading-relaxed mb-8">
+            Unlike retail florists working from fixed recipes and chilled wholesale stock, every stem in your bouquet is procured specifically for your commission.
+          </p>
+
+          <div class="space-y-6 mb-9">
+            <div class="border-t border-sb-charcoal/15 pt-5">
+              <h3 class="font-serif text-xl text-sb-charcoal font-light mb-1.5">
+                Rare Luxury-Grade Stems, Zero Fillers
+              </h3>
+              <p class="text-[#2A2A2A] text-[15px] font-normal leading-relaxed">
+                Heavy-headed garden roses, peonies, orchids, calla lilies, and ranunculus—never padded with carnations or gypsophila.
+              </p>
+            </div>
+
+            <div class="border-t border-sb-charcoal/15 pt-5">
+              <h3 class="font-serif text-xl text-sb-charcoal font-light mb-1.5">
+                Generous, Statement Proportions
+              </h3>
+              <p class="text-[#2A2A2A] text-[15px] font-normal leading-relaxed">
+                Abundant, sculptural silhouettes built to make an unforgettable entrance the moment they are carried in.
+              </p>
+            </div>
+
+            <div class="border-t border-sb-charcoal/15 pt-5">
+              <h3 class="font-serif text-xl text-sb-charcoal font-light mb-1.5">
+                Water-Conditioned Black &amp; Gold Presentation
+              </h3>
+              <p class="text-[#2A2A2A] text-[15px] font-normal leading-relaxed">
+                Hydrated in water inside our structured matte-black studio bag with gold seal and a handwritten luxury gift card.
+              </p>
+            </div>
+          </div>
+
+          <blockquote class="border-l-2 border-[#8A6B2F] pl-5 py-1">
+            <p class="font-serif italic text-lg text-sb-charcoal leading-relaxed mb-2">
+              &ldquo;You never need to know flower names—simply share the colours they love or the occasion, and we will guide and look after every detail for you.&rdquo;
+            </p>
+            <footer class="text-[11px] uppercase tracking-[0.2em] font-bold text-[#8A6B2F]">
+              Sonja &amp; Biljana &bull; Mother &amp; Daughter Founders
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Step 01 — Choose a Style Direction -->
+  <section id="step-style" class="py-24 bg-white text-sb-charcoal">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
         <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Style Direction
+          Step 01 of 03 &bull; Aesthetic Direction
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
-          A Starting Point for Your Brief
+        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-4">
+          Choose a Mood to Inspire Your Brief
         </h2>
-        <p class="text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed">
-          No two bouquets leave our Romford studio looking identical, as every design follows the best stems of the week. To help shape your brief, clients are often drawn to one of these directions:
+        <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
+          Select a direction below to guide your brief, or skip ahead to describe your own custom palette.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
-        <article class="border border-sb-charcoal/10 bg-sb-alabaster overflow-hidden reveal">
-          <div class="aspect-[4/5] overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <article
+          data-style-card
+          class="group border border-sb-charcoal/10 bg-sb-alabaster overflow-hidden flex flex-col transition-all duration-300 reveal"
+        >
+          <div class="aspect-[4/5] overflow-hidden reveal-image">
             <img
-              src="/images/product-essex-rose.jpg"
+              src="/images/editorial/services-bouquets-romantic.jpg"
               alt="Abundant and romantic bespoke bouquet with garden roses"
               class="w-full h-full object-cover"
               loading="lazy"
             />
           </div>
-          <div class="p-8">
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-              01. Abundant &amp; Romantic
-            </h3>
-            <p class="text-[#2A2A2A] font-light leading-relaxed">
-              Led by Sonja’s classic eye—soft blushes, creams, champagne tones, and layered garden roses with airy, trailing foliage for an effortless, overflowing silhouette.
-            </p>
+          <div class="p-8 flex flex-col flex-grow justify-between">
+            <div>
+              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-2">01</span>
+              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Abundant &amp; Romantic</h3>
+              <p class="text-[#2A2A2A] text-[15px] font-normal leading-relaxed mb-6">
+                Soft blushes, warm ivories, champagne garden roses, and airy trailing foliage.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-select-style="Abundant & Romantic — soft blushes, warm ivories & champagne garden roses"
+              data-style-label="Abundant & Romantic"
+              class="w-fit text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-[#8A6B2F] transition-colors cursor-pointer"
+            >
+              Select This Mood &rarr;
+            </button>
           </div>
         </article>
 
-        <article class="border border-sb-charcoal/10 bg-sb-alabaster overflow-hidden reveal" style="transition-delay: 100ms;">
-          <div class="aspect-[4/5] overflow-hidden">
+        <article
+          data-style-card
+          class="group border border-sb-charcoal/10 bg-sb-alabaster overflow-hidden flex flex-col transition-all duration-300 reveal"
+          style="transition-delay: 100ms;"
+        >
+          <div class="aspect-[4/5] overflow-hidden reveal-image">
             <img
-              src="/images/product-chelsea.jpg"
+              src="/images/editorial/services-bouquets-jewel.jpg"
               alt="Rich jewel and plum luxury bespoke bouquet"
               class="w-full h-full object-cover"
               loading="lazy"
             />
           </div>
-          <div class="p-8">
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-              02. Rich Jewel &amp; Plum Palettes
-            </h3>
-            <p class="text-[#2A2A2A] font-light leading-relaxed">
-              Deep amethyst, burgundy, plum, and velvety berry tones combined at generous scale—creating an opulent, tactile statement piece that commands the room.
-            </p>
+          <div class="p-8 flex flex-col flex-grow justify-between">
+            <div>
+              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-2">02</span>
+              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Rich Jewel &amp; Plum</h3>
+              <p class="text-[#2A2A2A] text-[15px] font-normal leading-relaxed mb-6">
+                Deep amethyst, velvety burgundy, and opulent berry blooms layered at generous scale.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-select-style="Rich Jewel & Plum — deep amethyst, velvety burgundy & berry tones"
+              data-style-label="Rich Jewel & Plum"
+              class="w-fit text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-[#8A6B2F] transition-colors cursor-pointer"
+            >
+              Select This Mood &rarr;
+            </button>
           </div>
         </article>
 
-        <article class="border border-sb-charcoal/10 bg-sb-alabaster overflow-hidden reveal" style="transition-delay: 200ms;">
-          <div class="aspect-[4/5] overflow-hidden">
+        <article
+          data-style-card
+          class="group border border-sb-charcoal/10 bg-sb-alabaster overflow-hidden flex flex-col transition-all duration-300 reveal"
+          style="transition-delay: 200ms;"
+        >
+          <div class="aspect-[4/5] overflow-hidden reveal-image">
             <img
-              src="/images/product-wild-meadow.jpg"
-              alt="Sculptural and modern gallery-style bouquet"
+              src="/images/editorial/services-bouquets-sculptural.jpg"
+              alt="Sculptural bespoke bouquet with architectural leucadendron spires, dark calla lilies, crimson roses, and trailing amaranthus in matte-black wrap"
               class="w-full h-full object-cover"
               loading="lazy"
             />
           </div>
-          <div class="p-8">
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-              03. Sculptural &amp; Modern
-            </h3>
-            <p class="text-[#2A2A2A] font-light leading-relaxed">
-              Clean architectural lines, unusual seasonal stems, and deliberate contrast—crafted for recipients who appreciate contemporary, gallery-style floristry over traditional posies.
-            </p>
+          <div class="p-8 flex flex-col flex-grow justify-between">
+            <div>
+              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-2">03</span>
+              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Sculptural &amp; Modern</h3>
+              <p class="text-[#2A2A2A] text-[15px] font-normal leading-relaxed mb-6">
+                Clean architectural spires, sculptural calla lilies, trailing amaranthus, and bold gallery-style contrast.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-select-style="Sculptural & Modern — architectural spires, sculptural calla lilies & bold gallery contrast"
+              data-style-label="Sculptural & Modern"
+              class="w-fit text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-[#8A6B2F] transition-colors cursor-pointer"
+            >
+              Select This Mood &rarr;
+            </button>
           </div>
         </article>
       </div>
 
-      <!-- Inset Dark-Charcoal Editorial Callout -->
-      <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/50 p-10 md:p-12 text-center reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-3 block">
-          Drawn to Darker Palettes?
-        </span>
-        <h3 class="font-serif text-3xl text-sb-alabaster font-light mb-4">
-          Explore The Gothic Wing
-        </h3>
-        <p class="text-[#E8E4DC] font-light leading-relaxed max-w-2xl mx-auto mb-7">
-          Looking for velvety black roses, sleek black calla lilies, and moody dark-botanical textures? Visit our dedicated Gothic Wing for noir bouquets and dark-romantic commissions.
-        </p>
-        <a
-          href="/edits/gothic/"
-          class="inline-block border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-8 py-3 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
-        >
-          Step Inside The Gothic Wing &rarr;
-        </a>
+      <!-- Contextual Visual Gothic Bouquets Banner -->
+      <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/50 grid grid-cols-1 md:grid-cols-12 items-center overflow-hidden reveal">
+        <div class="md:col-span-3 h-52 md:h-full min-h-[190px] bg-black">
+          <img
+            src="/images/editorial/gothic-bouquet-portrait.jpg"
+            alt="Luxury black rose and black calla lily gothic bouquet wrapped in matte black"
+            class="w-full h-full object-cover opacity-90"
+            loading="lazy"
+          />
+        </div>
+        <div class="md:col-span-9 p-7 md:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <span class="text-[#C9A962] text-[10px] tracking-[0.28em] uppercase font-bold block mb-1.5">
+              The Gothic Wing &bull; Bespoke Dark Bouquets
+            </span>
+            <h3 class="font-serif text-2xl md:text-3xl text-sb-alabaster font-light mb-2">
+              Looking for Black Roses &amp; Gothic Bouquets?
+            </h3>
+            <p class="text-sm md:text-base font-light text-[#E8E4DC]/90 leading-relaxed">
+              Real velvety black roses, sleek black calla lilies, and deep oxblood blooms in matte black &amp; gold—crafted to order from £120.
+            </p>
+          </div>
+          <a
+            href="/edits/gothic/bouquets/"
+            class="shrink-0 w-fit border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-7 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          >
+            View Gothic Bouquets &rarr;
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 4: Commission Tiers -->
-  <section class="py-24 bg-sb-linen text-sb-charcoal border-y border-sb-charcoal/10">
+  <!-- Section 5: Step 02 — Choose Your Scale -->
+  <section id="step-scale" class="py-24 bg-sb-linen text-sb-charcoal border-y border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
         <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Investment Guide
+          Step 02 of 03 &bull; Proportions &amp; Investment
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
-          Tailored to Your Chosen Scale
+        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-4">
+          Select Your Commission Scale
         </h2>
-        <p class="text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed">
-          Every commission reflects the cost of specialist stem procurement, studio conditioning, design time, and personal presentation. Our bespoke bouquets start at £120.
+        <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
+          Every scale includes bespoke grower sourcing, water-conditioned studio presentation, and a handwritten card.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-2">
-            The Signature Commission
-          </h3>
-          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-6">
-            Investment: From £120
-          </p>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            A generous, florist-designed luxury hand-tied bouquet crafted with premium seasonal stems, presented in our signature matte-black and gold studio packaging.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-gold-brushed p-8 md:p-10 shadow-sm reveal" style="transition-delay: 100ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-2">
-            The Statement Commission
-          </h3>
-          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-6">
-            Investment: From £180
-          </p>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Expanded stem count, rarer focal varieties, and dramatic volume—designed for milestone gestures, anniversaries, or creating a commanding focal point at home.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 200ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-2">
-            The Grand Commission
-          </h3>
-          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-6">
-            Investment: £250+
-          </p>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            An extraordinary, oversized studio creation built with our rarest market blooms of the week. Optional ceramic or stoneware vessel styling available on request.
-          </p>
-        </div>
-      </div>
-
-      <div class="text-center reveal">
-        <a
-          href="#commission-brief"
-          class="inline-block border border-sb-charcoal text-sb-charcoal hover:bg-sb-charcoal hover:text-sb-alabaster px-9 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Tier 1 -->
+        <article
+          data-tier-card
+          class="bg-white border border-sb-charcoal/15 p-8 md:p-10 flex flex-col justify-between transition-all duration-300 reveal"
         >
-          Ready to choose your scale? Complete Your Bouquet Brief &darr;
-        </a>
+          <div>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-2">
+              The Signature Commission
+            </h3>
+            <p class="font-serif text-3xl md:text-4xl text-[#8A6B2F] font-normal mb-4">
+              From £120
+            </p>
+            <p class="text-[#2A2A2A] text-[15px] font-normal leading-relaxed mb-6">
+              A generous luxury hand-tied bouquet crafted with seasonal focal blooms.
+            </p>
+            <ul class="space-y-2.5 text-sm text-[#2A2A2A] mb-8 border-t border-sb-charcoal/10 pt-5">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#8A6B2F] font-bold">&#10003;</span>
+                <span>Specialist-grade seasonal stems</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#8A6B2F] font-bold">&#10003;</span>
+                <span>Matte-black &amp; gold water-conditioned bag</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#8A6B2F] font-bold">&#10003;</span>
+                <span>Handwritten luxury studio card</span>
+              </li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-select-tier="The Signature Commission (£120 – £175)"
+            data-tier-label="The Signature Commission (From £120)"
+            class="w-full border border-sb-charcoal text-sb-charcoal hover:bg-sb-charcoal hover:text-sb-alabaster px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
+          >
+            Choose Signature Scale &darr;
+          </button>
+        </article>
+
+        <!-- Tier 2 (Most Requested) -->
+        <article
+          data-tier-card
+          class="bg-white border border-sb-gold-brushed p-8 md:p-10 shadow-sm relative flex flex-col justify-between transition-all duration-300 reveal"
+          style="transition-delay: 100ms;"
+        >
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-sb-gold-brushed text-sb-obsidian text-[10px] uppercase tracking-[0.22em] font-bold px-4 py-1 whitespace-nowrap">
+            Most Requested
+          </span>
+          <div>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-2">
+              The Statement Commission
+            </h3>
+            <p class="font-serif text-3xl md:text-4xl text-[#8A6B2F] font-normal mb-4">
+              From £180
+            </p>
+            <p class="text-[#2A2A2A] text-[15px] font-normal leading-relaxed mb-6">
+              Expanded stem count, rarer varieties, and room-commanding volume for milestone gifts.
+            </p>
+            <ul class="space-y-2.5 text-sm text-[#2A2A2A] mb-8 border-t border-sb-charcoal/10 pt-5">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#8A6B2F] font-bold">&#10003;</span>
+                <span>Higher stem density &amp; rarer varieties</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#8A6B2F] font-bold">&#10003;</span>
+                <span>Dramatic proportions for milestones</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#8A6B2F] font-bold">&#10003;</span>
+                <span>Matte-black &amp; gold water-conditioned bag</span>
+              </li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-select-tier="The Statement Commission (£180 – £245)"
+            data-tier-label="The Statement Commission (From £180)"
+            class="w-full bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
+          >
+            Choose Statement Scale &darr;
+          </button>
+        </article>
+
+        <!-- Tier 3 -->
+        <article
+          data-tier-card
+          class="bg-white border border-sb-charcoal/15 p-8 md:p-10 flex flex-col justify-between transition-all duration-300 reveal"
+          style="transition-delay: 200ms;"
+        >
+          <div>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-2">
+              The Grand Commission
+            </h3>
+            <p class="font-serif text-3xl md:text-4xl text-[#8A6B2F] font-normal mb-4">
+              £250+
+            </p>
+            <p class="text-[#2A2A2A] text-[15px] font-normal leading-relaxed mb-6">
+              An extraordinary, oversized studio creation built from our rarest weekly stems.
+            </p>
+            <ul class="space-y-2.5 text-sm text-[#2A2A2A] mb-8 border-t border-sb-charcoal/10 pt-5">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#8A6B2F] font-bold">&#10003;</span>
+                <span>Showstopping gallery-scale volume</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#8A6B2F] font-bold">&#10003;</span>
+                <span>Priority rare weekly grower blooms</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#8A6B2F] font-bold">&#10003;</span>
+                <span>Optional stoneware vessel styling</span>
+              </li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-select-tier="The Grand Commission (£250+)"
+            data-tier-label="The Grand Commission (£250+)"
+            class="w-full border border-sb-charcoal text-sb-charcoal hover:bg-sb-charcoal hover:text-sb-alabaster px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
+          >
+            Choose Grand Scale &darr;
+          </button>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Section 5: Notice Periods & 12-Mile Delivery Area -->
-  <section class="py-24 bg-sb-alabaster text-sb-charcoal">
-    <div class="container mx-auto px-6 max-w-5xl">
-      <div class="text-center mb-14 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Practical Details
-        </span>
-        <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light">
-          Sourcing Lead Time &amp; Personal Delivery
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-10">
-        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            5–7 Days Notice Required
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            To guarantee fresh, specialist-grade stems sourced specifically for your colour palette, we require 5 to 7 days’ notice for all custom bouquets. Because we do not hold generic retail stock, we are unable to offer same-day or next-day courier delivery.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 100ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            Hand-Delivered Within 12 Miles of Romford
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed mb-4">
-            To ensure every stem arrives upright, hydrated, and pristine—never shaken inside a postal courier van—we hand-deliver bespoke bouquets personally within a 12-mile radius of our Romford studio.
-          </p>
-          <p class="text-sm text-[#2A2A2A] font-light mb-2">
-            <strong class="font-bold text-sb-charcoal">Areas Covered:</strong> Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Loughton, Epping, and Wanstead.
-          </p>
-          <p class="text-sm text-[#2A2A2A] font-light">
-            <strong class="font-bold text-sb-charcoal">Studio Collection:</strong> Collection by appointment from our Romford studio is also welcome.
-          </p>
-        </div>
-      </div>
-
-      <p class="text-center text-sm text-[#2A2A2A] font-light reveal">
-        <strong class="font-bold text-sb-charcoal">Further Afield:</strong> Planning a larger private event, wedding, or corporate commission in Central London or wider Essex? <a href="/weddings-events/" class="text-sb-charcoal font-bold border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">Explore Weddings &amp; Events &rarr;</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- Section 6: Inline Commission Form (#commission-brief) -->
-  <section id="commission-brief" class="py-24 bg-white text-sb-charcoal border-t border-sb-charcoal/10">
+  <!-- Section 6: Step 03 — White-Glove Commission Brief (#commission-brief) -->
+  <section id="commission-brief" class="py-24 bg-white text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-3xl">
-      <div class="text-center mb-12 reveal">
+      <div class="text-center mb-10 reveal">
         <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Commission Your Bouquet
+          Step 03 of 03 &bull; Your Personal Brief
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
-          Submit a Bouquet Brief
+        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-4">
+          Complete Your Bouquet Brief
         </h2>
-        <p class="text-[#2A2A2A] font-light leading-relaxed">
-          Tell us the essentials below—including your colour palette, budget, and any saved inspiration images. Biljana and Sonja review every brief personally and reply within 24 to 48 hours to confirm availability and send your private payment link.
+        <p class="text-[#2A2A2A] font-normal leading-relaxed">
+          Tell us as much or as little as you like—we will look after the rest and reply within 24–48 hours.
         </p>
+      </div>
+
+      <!-- Compact 3-Pillar Concierge Assurance Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-sb-linen/80 border border-sb-charcoal/10 p-5 mb-8 text-center sm:text-left reveal">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] font-bold text-[#8A6B2F]">5–7 Days’ Notice</p>
+          <p class="text-xs text-[#2A2A2A] mt-0.5">Sourced fresh to order</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] font-bold text-[#8A6B2F]">12-Mile Hand-Delivery</p>
+          <p class="text-xs text-[#2A2A2A] mt-0.5">Romford &amp; surrounds, or Collection</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] font-bold text-[#8A6B2F]">Zero Upfront Payment</p>
+          <p class="text-xs text-[#2A2A2A] mt-0.5">Private link sent once confirmed</p>
+        </div>
       </div>
 
       <form
@@ -322,81 +492,33 @@ import Layout from '../layouts/Layout.astro';
 
         <div data-form-status class="hidden"></div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="space-y-2">
-            <label for="bq-name" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Your Name *
-            </label>
-            <input
-              id="bq-name"
-              type="text"
-              name="name"
-              required
-              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
-            />
+        <!-- Dynamic Selection Summary Pill -->
+        <div
+          id="brief-selection-summary"
+          class="hidden border border-sb-gold-brushed/60 bg-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
+        >
+          <div class="text-xs text-sb-charcoal">
+            <span class="uppercase tracking-[0.18em] font-bold text-[#8A6B2F] mr-2">Your Selection:</span>
+            <span id="brief-selection-text" class="font-medium"></span>
           </div>
-
-          <div class="space-y-2">
-            <label for="bq-email" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Email Address *
-            </label>
-            <input
-              id="bq-email"
-              type="email"
-              name="email"
-              required
-              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
-            />
-          </div>
+          <button
+            type="button"
+            id="brief-selection-clear"
+            class="text-[10px] uppercase tracking-[0.18em] text-[#8A6B2F] underline hover:text-sb-charcoal cursor-pointer"
+          >
+            Clear
+          </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="space-y-2">
-            <label for="bq-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Mobile Number *
-            </label>
-            <input
-              id="bq-phone"
-              type="tel"
-              name="phone"
-              required
-              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
-            />
-          </div>
-
-          <div class="space-y-2">
-            <label for="bq-date" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Preferred Delivery or Collection Date *
-            </label>
-            <input
-              id="bq-date"
-              type="date"
-              name="date"
-              required
-              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
-            />
-            <p class="text-[11px] text-gray-500 font-light">Please allow 5–7 days’ notice</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="space-y-2">
-            <label for="bq-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Delivery Postcode (or write &ldquo;Studio Collection&rdquo;) *
-            </label>
-            <input
-              id="bq-postcode"
-              type="text"
-              name="postcode"
-              required
-              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
-            />
-            <p class="text-[11px] text-gray-500 font-light">Hand-delivery within 12 miles of Romford</p>
-          </div>
+        <!-- Part 1: Scale & Mood -->
+        <div class="space-y-6">
+          <p class="text-[10px] uppercase tracking-[0.25em] font-bold text-[#8A6B2F] border-b border-sb-charcoal/10 pb-2">
+            01 &bull; Scale &amp; Aesthetic
+          </p>
 
           <div class="space-y-2">
             <label for="bq-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Preferred Budget *
+              Preferred Scale *
             </label>
             <select
               id="bq-budget"
@@ -404,126 +526,342 @@ import Layout from '../layouts/Layout.astro';
               required
               class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
             >
-              <option value="£120 – £150">£120 – £150</option>
-              <option value="£150 – £200">£150 – £200</option>
-              <option value="£200 – £250">£200 – £250</option>
-              <option value="£250+ Grand Commission">£250+ Grand Commission</option>
+              <option value="The Signature Commission (£120 – £175)">The Signature Commission (£120 – £175)</option>
+              <option value="The Statement Commission (£180 – £245)">The Statement Commission (£180 – £245)</option>
+              <option value="The Grand Commission (£250+)">The Grand Commission (£250+)</option>
             </select>
+          </div>
+
+          <div class="space-y-2">
+            <label for="bq-palette" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+              Colour Palette &amp; Mood *
+            </label>
+            <textarea
+              id="bq-palette"
+              name="palette"
+              rows="2"
+              required
+              placeholder="e.g. Soft ivory & champagne, rich plum tones, or 'I trust your eye for a milestone birthday'..."
+              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400 resize-y"
+            ></textarea>
+          </div>
+
+          <div class="space-y-2">
+            <label for="bq-photos" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+              Inspiration Photos (Optional)
+            </label>
+            <input
+              id="bq-photos"
+              type="file"
+              name="inspirationPhotos"
+              accept="image/*"
+              multiple
+              class="w-full text-sm text-[#2A2A2A] file:mr-4 file:py-2 file:px-4 file:border file:border-sb-charcoal/25 file:text-xs file:uppercase file:tracking-wider file:bg-white file:text-sb-charcoal hover:file:border-sb-gold-brushed cursor-pointer"
+            />
+            <p class="text-[11px] text-gray-500 font-light">Up to 3 images (5MB each)</p>
+            <p data-file-status class="hidden text-xs text-sb-gold-brushed font-medium"></p>
           </div>
         </div>
 
-        <div class="space-y-2">
-          <label for="bq-palette" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-            Colour Palette &amp; Style Direction *
-          </label>
-          <textarea
-            id="bq-palette"
-            name="palette"
-            rows="3"
-            required
-            placeholder="e.g. Deep purples and plum tones, soft ivory and blush, or modern sculptural greens..."
-            class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400 resize-y"
-          ></textarea>
+        <!-- Part 2: Delivery & Card Note -->
+        <div class="space-y-6 pt-2">
+          <p class="text-[10px] uppercase tracking-[0.25em] font-bold text-[#8A6B2F] border-b border-sb-charcoal/10 pb-2">
+            02 &bull; Delivery &amp; Personal Touch
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-2">
+              <label for="bq-date" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+                Preferred Delivery or Collection Date *
+              </label>
+              <input
+                id="bq-date"
+                type="date"
+                name="date"
+                required
+                class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+              />
+              <p class="text-[11px] text-gray-500 font-light">Please allow 5–7 days’ notice</p>
+            </div>
+
+            <div class="space-y-2">
+              <label for="bq-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+                Delivery Postcode (or &ldquo;Studio Collection&rdquo;) *
+              </label>
+              <input
+                id="bq-postcode"
+                type="text"
+                name="postcode"
+                required
+                class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+              />
+              <p class="text-[11px] text-gray-500 font-light">Hand-delivery within 12 miles of Romford</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="bq-notes" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+              Handwritten Card Note or Stem Preferences (Optional)
+            </label>
+            <textarea
+              id="bq-notes"
+              name="message"
+              rows="2"
+              placeholder="Your handwritten card message, favourite blooms, or anything to avoid..."
+              class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400 resize-y"
+            ></textarea>
+          </div>
         </div>
 
-        <div class="space-y-2">
-          <label for="bq-photos" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-            Upload Inspiration Photos (Optional)
-          </label>
-          <input
-            id="bq-photos"
-            type="file"
-            name="inspirationPhotos"
-            accept="image/*"
-            multiple
-            class="w-full text-sm text-[#2A2A2A] file:mr-4 file:py-2 file:px-4 file:border file:border-sb-charcoal/25 file:text-xs file:uppercase file:tracking-wider file:bg-white file:text-sb-charcoal hover:file:border-sb-gold-brushed cursor-pointer"
-          />
-          <p class="text-[11px] text-gray-500 font-light">Up to 3 images</p>
-          <p data-file-status class="hidden text-xs text-sb-gold-brushed font-medium"></p>
+        <!-- Part 3: Contact Details -->
+        <div class="space-y-6 pt-2">
+          <p class="text-[10px] uppercase tracking-[0.25em] font-bold text-[#8A6B2F] border-b border-sb-charcoal/10 pb-2">
+            03 &bull; Your Contact Details
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-2">
+              <label for="bq-name" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+                Your Name *
+              </label>
+              <input
+                id="bq-name"
+                type="text"
+                name="name"
+                required
+                class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+              />
+            </div>
+
+            <div class="space-y-2">
+              <label for="bq-email" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+                Email Address *
+              </label>
+              <input
+                id="bq-email"
+                type="email"
+                name="email"
+                required
+                class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+              />
+            </div>
+
+            <div class="space-y-2">
+              <label for="bq-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+                Mobile Number *
+              </label>
+              <input
+                id="bq-phone"
+                type="tel"
+                name="phone"
+                required
+                class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
+              />
+            </div>
+          </div>
         </div>
 
-        <div class="space-y-2">
-          <label for="bq-notes" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-            Specific Requests or Card Message (Optional)
-          </label>
-          <textarea
-            id="bq-notes"
-            name="message"
-            rows="3"
-            placeholder="Any favourite blooms, stems to avoid, or handwritten card note..."
-            class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400 resize-y"
-          ></textarea>
-        </div>
-
-        <div class="pt-4">
+        <div class="pt-2">
           <button
             type="submit"
-            class="w-full md:w-auto bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+            class="w-full md:w-auto bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
           >
-            Send My Bouquet Brief
+            Send My Commission Brief
           </button>
         </div>
 
-        <p class="text-xs text-[#2A2A2A] font-light leading-relaxed border-t border-sb-charcoal/10 pt-5">
-          No payment is taken today. Once we confirm your date and brief, we will send a private, secure checkout link (supporting Apple Pay, Shop Pay, and all major cards) to lock in your commission.
+        <p class="text-xs text-[#2A2A2A] font-normal leading-relaxed border-t border-sb-charcoal/10 pt-5">
+          You are in safe hands—no payment is taken today. Once Sonja &amp; Biljana confirm stem availability, we email your private payment link (Apple Pay, Shop Pay &amp; card). Prefer to speak with us first? Call <a href="tel:+447712707849" class="font-bold text-sb-charcoal border-b border-sb-gold-brushed hover:text-[#8A6B2F] transition-colors">07712 707 849</a>.
         </p>
       </form>
     </div>
   </section>
 
-  <!-- Section 7: Common Questions -->
-  <section class="py-24 bg-sb-alabaster text-sb-charcoal border-t border-sb-charcoal/10">
-    <div class="container mx-auto px-6 max-w-4xl">
-      <div class="text-center mb-14 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
+  <!-- Section 7: Collapsible Questions & Delivery Details -->
+  <section class="py-20 bg-sb-alabaster text-sb-charcoal border-t border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-3xl">
+      <div class="text-center mb-12 reveal">
+        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-3 block">
           Good to Know
         </span>
         <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light">
-          Frequently Asked Questions
+          Questions &amp; Delivery Details
         </h2>
       </div>
 
-      <div class="space-y-8">
-        <div class="border-b border-sb-charcoal/15 pb-6 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            Why do you ask for 5–7 days’ notice?
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            We do not keep leftover retail flowers on standby. Ordering 5 to 7 days ahead allows us to reserve specific luxury varieties directly from our growers so every stem arrives at peak freshness and lasts properly in the vase.
+      <div class="border-t border-sb-charcoal/15 reveal">
+        <details class="group border-b border-sb-charcoal/15">
+          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="font-serif text-xl text-sb-charcoal font-light group-hover:text-[#8A6B2F] transition-colors">
+              What if I don&rsquo;t know which flowers to ask for?
+            </span>
+            <span class="text-2xl font-light text-[#8A6B2F] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+          </summary>
+          <p class="pb-6 pr-8 text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
+            That is the beauty of commissioning a floral studio. Simply tell us the occasion, a mood, or colours the recipient loves—or leave the palette to us. You can also mention any favourite blooms or flowers to avoid, and Sonja and Biljana will curate the finest stems of the week around your brief.
           </p>
-        </div>
+        </details>
 
-        <div class="border-b border-sb-charcoal/15 pb-6 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            Can I ask for specific flowers?
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            You are always welcome to note favourite blooms or flowers to avoid in your brief. Because we work with seasonal, luxury-grade stems, we ask clients to trust our studio on the exact varieties while we honour your colour palette and overall aesthetic.
+        <details class="group border-b border-sb-charcoal/15">
+          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="font-serif text-xl text-sb-charcoal font-light group-hover:text-[#8A6B2F] transition-colors">
+              Why do bespoke bouquets require 5–7 days&rsquo; notice?
+            </span>
+            <span class="text-2xl font-light text-[#8A6B2F] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+          </summary>
+          <p class="pb-6 pr-8 text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
+            We never keep leftover retail stock in a chiller cabinet. Ordering 5 to 7 days ahead lets us reserve rare, heavy-headed varieties directly from our trusted growers specifically for your bouquet—ensuring peak freshness and longer vase life.
           </p>
-        </div>
+        </details>
 
-        <div class="border-b border-sb-charcoal/15 pb-6 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            How does payment work?
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Once Biljana and Sonja review your brief and confirm your delivery slot, we email you a private, secure SB Floristry payment link where you can check out smoothly via Apple Pay, Shop Pay, or card.
-          </p>
-        </div>
+        <details class="group border-b border-sb-charcoal/15">
+          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="font-serif text-xl text-sb-charcoal font-light group-hover:text-[#8A6B2F] transition-colors">
+              Which towns do you hand-deliver to (and can I collect)?
+            </span>
+            <span class="text-2xl font-light text-[#8A6B2F] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+          </summary>
+          <div class="pb-6 pr-8 text-[15px] text-[#2A2A2A] font-normal leading-relaxed space-y-2">
+            <p>
+              To guarantee every bouquet arrives upright, hydrated, and pristine—never shaken inside a postal courier van—we hand-deliver personally within 12 miles of our Romford studio, covering <strong>Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Loughton, Epping, and Wanstead</strong>. Collection by appointment from our Romford studio is also welcome.
+            </p>
+            <p class="text-sm">
+              Planning a wedding, private celebration, or installation in Central London or wider Essex? <a href="/weddings-events/" class="font-bold text-sb-charcoal border-b border-sb-gold-brushed hover:text-[#8A6B2F] transition-colors">Explore Weddings &amp; Events &rarr;</a>
+            </p>
+          </div>
+        </details>
 
-        <div class="pb-2 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            Do you deliver bespoke bouquets into Central London?
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Our hand-delivered bouquet radius is strictly within 12 miles of Romford to protect stem quality and keep delivery personal. For weddings, private events, corporate installations, and funeral tributes, we travel across wider Essex and Greater London.
+        <details class="group border-b border-sb-charcoal/15">
+          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="font-serif text-xl text-sb-charcoal font-light group-hover:text-[#8A6B2F] transition-colors">
+              How does confirmation and payment work?
+            </span>
+            <span class="text-2xl font-light text-[#8A6B2F] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+          </summary>
+          <p class="pb-6 pr-8 text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
+            Submitting a brief takes no payment upfront. Biljana and Sonja review every enquiry within 24 to 48 hours, confirm your date and stem direction, and email you a private, secure SB Floristry checkout link supporting Apple Pay, Shop Pay, and all major cards.
           </p>
-        </div>
+        </details>
+
+        <details class="group border-b border-sb-charcoal/15">
+          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="font-serif text-xl text-sb-charcoal font-light group-hover:text-[#8A6B2F] transition-colors">
+              Are black-and-gold wrapping and a handwritten card included?
+            </span>
+            <span class="text-2xl font-light text-[#8A6B2F] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+          </summary>
+          <p class="pb-6 pr-8 text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
+            Yes. Every bespoke bouquet leaves our studio conditioned in water, wrapped in signature matte-black paper, seated in a structured black SB Floristry presentation bag with our gold seal, and accompanied by a handwritten luxury gift card.
+          </p>
+        </details>
       </div>
 
-      <div class="mt-12 pt-8 border-t border-sb-charcoal/10 text-center text-sm text-[#2A2A2A] font-light">
-        Want to meet the mother-and-daughter florists behind every bouquet? <a href="/our-story/" class="text-sb-charcoal font-bold border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">Read Our Story &rarr;</a>
+      <div class="mt-10 text-center text-sm text-[#2A2A2A] font-normal reveal">
+        Meet the mother-and-daughter studio looking after your bouquet &rarr; <a href="/our-story/" class="text-sb-charcoal font-bold border-b border-sb-gold-brushed pb-0.5 hover:text-[#8A6B2F] transition-colors">Read Our Story</a>
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    document.addEventListener('astro:page-load', () => {
+      const styleButtons = document.querySelectorAll('[data-select-style]');
+      const tierButtons = document.querySelectorAll('[data-select-tier]');
+      const styleCards = document.querySelectorAll('[data-style-card]');
+      const tierCards = document.querySelectorAll('[data-tier-card]');
+      const paletteInput = document.getElementById('bq-palette');
+      const budgetSelect = document.getElementById('bq-budget');
+      const summaryBox = document.getElementById('brief-selection-summary');
+      const summaryText = document.getElementById('brief-selection-text');
+      const clearBtn = document.getElementById('brief-selection-clear');
+      const scaleSection = document.getElementById('step-scale');
+      const briefSection = document.getElementById('commission-brief');
+
+      if (!styleButtons.length && !tierButtons.length) return;
+
+      let chosenMood = '';
+      let chosenScale = '';
+      const presetValues = Array.from(styleButtons).map((b) => b.dataset.selectStyle);
+
+      function updateSummary() {
+        if (!summaryBox || !summaryText) return;
+        const parts = [];
+        if (chosenMood) parts.push(chosenMood);
+        if (chosenScale) parts.push(chosenScale);
+        if (parts.length > 0) {
+          summaryText.textContent = parts.join('  •  ');
+          summaryBox.classList.remove('hidden');
+        } else {
+          summaryText.textContent = '';
+          summaryBox.classList.add('hidden');
+        }
+      }
+
+      styleButtons.forEach((btn) => {
+        if (btn.dataset.stepBound === 'true') return;
+        btn.dataset.stepBound = 'true';
+
+        btn.addEventListener('click', () => {
+          const card = btn.closest('[data-style-card]');
+          styleCards.forEach((c) => c.classList.remove('ring-1', 'ring-sb-gold-brushed', 'border-sb-gold-brushed'));
+          styleButtons.forEach((b) => {
+            b.textContent = 'Select This Mood →';
+          });
+
+          if (card) card.classList.add('ring-1', 'ring-sb-gold-brushed', 'border-sb-gold-brushed');
+          btn.textContent = '✓ Mood Selected';
+          chosenMood = btn.dataset.styleLabel || '';
+
+          if (paletteInput) {
+            const current = paletteInput.value.trim();
+            if (!current || presetValues.includes(current)) {
+              paletteInput.value = btn.dataset.selectStyle || '';
+            }
+          }
+
+          updateSummary();
+          if (scaleSection) {
+            scaleSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      tierButtons.forEach((btn) => {
+        if (btn.dataset.stepBound === 'true') return;
+        btn.dataset.stepBound = 'true';
+
+        btn.addEventListener('click', () => {
+          const card = btn.closest('[data-tier-card]');
+          tierCards.forEach((c) => c.classList.remove('ring-1', 'ring-sb-gold-brushed'));
+          if (card) card.classList.add('ring-1', 'ring-sb-gold-brushed');
+
+          chosenScale = btn.dataset.tierLabel || '';
+          if (budgetSelect && btn.dataset.selectTier) {
+            budgetSelect.value = btn.dataset.selectTier;
+          }
+
+          updateSummary();
+          if (briefSection) {
+            briefSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      if (clearBtn && clearBtn.dataset.stepBound !== 'true') {
+        clearBtn.dataset.stepBound = 'true';
+        clearBtn.addEventListener('click', () => {
+          chosenMood = '';
+          chosenScale = '';
+          styleCards.forEach((c) => c.classList.remove('ring-1', 'ring-sb-gold-brushed', 'border-sb-gold-brushed'));
+          styleButtons.forEach((b) => {
+            b.textContent = 'Select This Mood →';
+          });
+          tierCards.forEach((c) => c.classList.remove('ring-1', 'ring-sb-gold-brushed'));
+          if (paletteInput && presetValues.includes(paletteInput.value.trim())) {
+            paletteInput.value = '';
+          }
+          updateSummary();
+        });
+      }
+    });
+  </script>
 </Layout>

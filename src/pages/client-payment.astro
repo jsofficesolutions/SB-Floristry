@@ -1,49 +1,171 @@
 ---
+export const prerender = false;
+
 import Layout from '../layouts/Layout.astro';
 import { shopifyFetch } from '../utils/shopify.js';
+import {
+  getPaymentSecret,
+  getRuntimeEnv,
+  isAllowedCheckoutUrl,
+  verifyDraftOrderLink,
+  verifyPaymentToken,
+} from '../utils/paymentToken.js';
+import { getShopifyDraftOrder } from '../utils/shopifyAdmin.js';
 
-const shopifyDomain = import.meta.env.PUBLIC_SHOPIFY_DOMAIN || 'sb-floristry.myshopify.com';
-const storefrontToken = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_TOKEN || '35527e42586bf1abcce2dda69206eec9';
+const runtimeEnv = getRuntimeEnv(Astro.locals);
+const shopifyDomain = runtimeEnv.PUBLIC_SHOPIFY_DOMAIN || 'sb-floristry.myshopify.com';
+const storefrontToken = runtimeEnv.PUBLIC_SHOPIFY_STOREFRONT_TOKEN || '35527e42586bf1abcce2dda69206eec9';
+const adminDomain = runtimeEnv.SHOPIFY_STORE_DOMAIN || shopifyDomain;
+const adminToken = runtimeEnv.SHOPIFY_ADMIN_TOKEN || runtimeEnv.SHOPIFY_ADMIN_ACCESS_TOKEN || '';
+const apiVersion = runtimeEnv.SHOPIFY_ADMIN_API_VERSION || '2025-01';
 
-// Resolve configured variant IDs from environment or build-time Shopify Storefront lookup
-const commissionHandles = {
-  signature: 'signature-commission',
-  statement: 'statement-commission',
-  grand: 'grand-commission',
-  eventDeposit: 'event-deposit',
-  weddingDeposit: 'wedding-deposit',
-  customUnit: 'custom-quote-unit',
-};
+const draftId = Astro.url.searchParams.get('d') || '';
+const draftExp = Astro.url.searchParams.get('e') || '';
+const draftSig = Astro.url.searchParams.get('s') || '';
+const token = Astro.url.searchParams.get('q') || '';
+const { secret: paymentSecret } = getPaymentSecret(Astro.locals);
 
-const resolvedVariants: Record<string, string> = {
-  signature: import.meta.env.PUBLIC_SHOPIFY_VARIANT_SIGNATURE || '',
-  statement: import.meta.env.PUBLIC_SHOPIFY_VARIANT_STATEMENT || '',
-  grand: import.meta.env.PUBLIC_SHOPIFY_VARIANT_GRAND || '',
-  eventDeposit: import.meta.env.PUBLIC_SHOPIFY_VARIANT_EVENT_DEPOSIT || '',
-  weddingDeposit: import.meta.env.PUBLIC_SHOPIFY_VARIANT_WEDDING_DEPOSIT || '',
-  customUnit: import.meta.env.PUBLIC_SHOPIFY_VARIANT_CUSTOM_UNIT || '',
-};
+let viewState: 'valid' | 'paid' | 'expired' | 'invalid' = 'invalid';
+let payload: any = null;
 
-try {
-  const handlesQuery = `{
-    signature: product(handle: "${commissionHandles.signature}") { variants(first: 1) { edges { node { id } } } }
-    statement: product(handle: "${commissionHandles.statement}") { variants(first: 1) { edges { node { id } } } }
-    grand: product(handle: "${commissionHandles.grand}") { variants(first: 1) { edges { node { id } } } }
-    eventDeposit: product(handle: "${commissionHandles.eventDeposit}") { variants(first: 1) { edges { node { id } } } }
-    weddingDeposit: product(handle: "${commissionHandles.weddingDeposit}") { variants(first: 1) { edges { node { id } } } }
-    customUnit: product(handle: "${commissionHandles.customUnit}") { variants(first: 1) { edges { node { id } } } }
-  }`;
-  const res = await shopifyFetch({ query: handlesQuery });
-  const data = res?.data || {};
-  for (const key of Object.keys(commissionHandles)) {
-    if (!resolvedVariants[key]) {
-      const id = data?.[key]?.variants?.edges?.[0]?.node?.id;
-      if (id) resolvedVariants[key] = id;
+if (draftId && draftSig && paymentSecret) {
+  const draftVerify = await verifyDraftOrderLink(
+    { id: draftId, exp: draftExp || null, sig: draftSig },
+    paymentSecret
+  );
+
+  if (draftVerify.reason !== 'invalid' && adminToken) {
+    try {
+      const draftOrder = await getShopifyDraftOrder({
+        domain: adminDomain,
+        adminToken,
+        apiVersion,
+        numericId: draftVerify.id,
+      });
+
+      if (draftOrder) {
+        if (draftOrder.isPaid) {
+          viewState = 'paid';
+          payload = draftOrder;
+        } else if (draftVerify.reason === 'expired') {
+          viewState = 'expired';
+          payload = draftOrder;
+        } else {
+          viewState = 'valid';
+          payload = { ...draftOrder, checkoutUrl: draftOrder.invoiceUrl };
+        }
+      }
+    } catch (err) {
+      console.warn('Unable to fetch Shopify Draft Order:', err);
     }
   }
-} catch (err) {
-  console.warn('Shopify Storefront lookup skipped or unavailable during build:', err);
+} else if (token && paymentSecret) {
+  const verification = await verifyPaymentToken(token, paymentSecret);
+  if (verification.valid) {
+    viewState = 'valid';
+    payload = verification.payload;
+  } else if (verification.reason === 'expired') {
+    viewState = 'expired';
+    payload = verification.payload;
+  }
 }
+
+const showInvoice = viewState === 'valid' || viewState === 'paid';
+const hasValidDirectCheckout = Boolean(
+  viewState === 'valid' && payload?.checkoutUrl && isAllowedCheckoutUrl(payload.checkoutUrl)
+);
+
+const commissionConfig: Record<string, { handle: string; envKey: string }> = {
+  signature: { handle: 'signature-commission', envKey: 'PUBLIC_SHOPIFY_VARIANT_SIGNATURE' },
+  statement: { handle: 'statement-commission', envKey: 'PUBLIC_SHOPIFY_VARIANT_STATEMENT' },
+  grand: { handle: 'grand-commission', envKey: 'PUBLIC_SHOPIFY_VARIANT_GRAND' },
+  eventDeposit: { handle: 'event-deposit', envKey: 'PUBLIC_SHOPIFY_VARIANT_EVENT_DEPOSIT' },
+  weddingDeposit: { handle: 'wedding-deposit', envKey: 'PUBLIC_SHOPIFY_VARIANT_WEDDING_DEPOSIT' },
+  customUnit: { handle: 'custom-quote-unit', envKey: 'PUBLIC_SHOPIFY_VARIANT_CUSTOM_UNIT' },
+};
+
+let resolvedVariantId = '';
+if (viewState === 'valid' && !hasValidDirectCheckout) {
+  const key = commissionConfig[payload?.commissionKey] ? payload.commissionKey : 'customUnit';
+  const cfg = commissionConfig[key];
+  resolvedVariantId = runtimeEnv[cfg.envKey] || '';
+
+  if (!resolvedVariantId) {
+    try {
+      const query = `{
+        product(handle: "${cfg.handle}") {
+          variants(first: 1) {
+            edges {
+              node { id }
+            }
+          }
+        }
+      }`;
+      const res = await shopifyFetch({ query });
+      const id = res?.data?.product?.variants?.edges?.[0]?.node?.id;
+      if (id) resolvedVariantId = id;
+    } catch (err) {
+      console.warn('Shopify Storefront lookup unavailable:', err);
+    }
+  }
+}
+
+function formatGbp(value: number | string) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return '£0.00';
+  return `£${num.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+function formatUkDate(dateStr: string) {
+  if (!dateStr) return '';
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+  if (match) {
+    const dt = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+    if (!Number.isNaN(dt.getTime())) {
+      return dt.toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      });
+    }
+  }
+  return dateStr;
+}
+
+function formatUnixDate(unixSeconds: number) {
+  const dt = new Date(unixSeconds * 1000);
+  if (Number.isNaN(dt.getTime())) return '';
+  return dt.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+}
+
+const formattedTotal = showInvoice ? formatGbp(payload.amount) : '';
+const formattedDate = showInvoice ? formatUkDate(payload.date) : '';
+const formattedExpiry =
+  showInvoice && typeof payload?.exp === 'number' ? formatUnixDate(payload.exp) : '';
+const lineItems =
+  showInvoice && Array.isArray(payload?.items) ? payload.items : [];
+
+const paymentType = showInvoice ? payload?.paymentType || 'full' : 'full';
+const paymentTypeLabel =
+  paymentType === 'deposit'
+    ? 'Booking Deposit'
+    : paymentType === 'balance'
+      ? 'Remaining Balance'
+      : 'Full Payment';
+const fullQuoteTotal =
+  showInvoice && Number(payload?.totalQuoteAmount) > Number(payload?.amount)
+    ? Number(payload.totalQuoteAmount)
+    : 0;
+const remainingBalance = fullQuoteTotal
+  ? Math.max(0, Math.round((fullQuoteTotal - Number(payload.amount)) * 100) / 100)
+  : 0;
+const formattedBalanceDueDate =
+  showInvoice && payload?.balanceDueDate ? formatUkDate(payload.balanceDueDate) : '';
 ---
 
 <Layout
@@ -52,8 +174,18 @@ try {
   robots="noindex, nofollow"
   minimalChrome={true}
 >
+  <style is:inline>
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #ffffff !important; color: #1C1C1C !important; }
+      .print\:hidden { display: none !important; }
+      .print-no-break { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+
   <!-- Section 1: Minimal Studio Header -->
-  <header class="bg-sb-charcoal text-sb-alabaster border-b border-sb-gold-brushed py-5 px-6">
+  <header class="bg-sb-charcoal text-sb-alabaster border-b border-sb-gold-brushed py-5 px-6 print:hidden">
     <div class="container mx-auto max-w-5xl grid grid-cols-1 sm:grid-cols-3 items-center gap-4">
       <div class="hidden sm:block"></div>
       <div class="flex justify-center">
@@ -61,7 +193,7 @@ try {
           <img
             src="/images/logo.png"
             alt="SB Floristry — Luxury Floral Design Studio, Essex & London"
-            class="h-12 w-auto object-contain"
+            class="h-16 md:h-20 w-auto object-contain drop-shadow-sm"
           />
         </a>
       </div>
@@ -76,283 +208,383 @@ try {
     </div>
   </header>
 
-  <!-- Section 2: Portal Welcome -->
-  <section class="py-16 md:py-20 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
-    <div class="container mx-auto px-6 max-w-3xl text-center">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        Private Client Checkout &bull; By Invitation
-      </span>
-      <h1 class="font-serif text-4xl md:text-6xl text-sb-charcoal font-light mb-6">
-        Confirm Your Floral Commission
-      </h1>
-      <p class="text-base md:text-lg text-[#2A2A2A] font-light leading-relaxed mb-10">
-        Thank you for commissioning SB Floristry. Once Sonja and Biljana have confirmed your date and quote, select your agreed commission or deposit below to complete payment securely.
-      </p>
-
-      <!-- Subtle Reassurance Box -->
-      <div class="bg-white border border-sb-gold-brushed/40 p-6 text-sm text-[#2A2A2A] font-light leading-relaxed">
-        <strong class="font-bold text-sb-charcoal">Note:</strong> Not yet spoken with our studio? Because every piece is crafted strictly to order, please submit an enquiry first so we can confirm availability for your date.{' '}
-        <a
-          href="/contact/"
-          class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4 hover:text-sb-gold-brushed transition-colors"
-        >
-          Submit an Enquiry &rarr;
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: Select Your Confirmed Commission (Shopify-Lite Module) -->
-  <section class="py-16 md:py-24 bg-white text-sb-charcoal border-b border-sb-charcoal/10">
-    <div class="container mx-auto px-6 max-w-4xl">
-      <form
-        id="client-payment-form"
-        data-shopify-domain={shopifyDomain}
-        data-storefront-token={storefrontToken}
-        data-variants={JSON.stringify(resolvedVariants)}
-        class="bg-sb-alabaster border border-sb-charcoal/15 p-8 md:p-12 space-y-10"
-      >
-        <div id="portal-status" class="hidden p-4 text-sm"></div>
-
-        <!-- Step 1: Choose Your Payment Type -->
-        <div>
-          <h2 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
-            Step 1: Choose Your Payment Type
-          </h2>
-          <p class="text-sm text-[#2A2A2A] font-light mb-6">
-            Select the option confirmed by Sonja or Biljana.
+  {showInvoice ? (
+    <>
+      <!-- Section 2: Personalised Portal Welcome -->
+      <section class="py-14 md:py-20 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10 print:hidden">
+        <div class="container mx-auto px-6 max-w-3xl text-center">
+          <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
+            {viewState === 'paid'
+              ? 'Payment Confirmed • Thank You'
+              : 'Private Client Invoice • Prepared Exclusively for You'}
+          </span>
+          <h1 class="font-serif text-4xl md:text-6xl text-sb-charcoal font-light mb-5">
+            {viewState === 'paid' ? `Thank You, ${payload.client}` : `Prepared for ${payload.client}`}
+          </h1>
+          <p class="text-lg md:text-xl text-[#2A2A2A] font-normal leading-relaxed">
+            {viewState === 'paid'
+              ? `Your payment for ${payload.title} has been received.`
+              : payload.title}
           </p>
+        </div>
+      </section>
 
-          <!-- 3 Tab Selectors -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-8" role="tablist" aria-label="Payment Categories">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="true"
-              data-tab-target="bouquets"
-              class="payment-tab px-4 py-4 text-left border border-sb-charcoal bg-sb-charcoal text-sb-alabaster transition-colors"
-            >
-              <span class="block text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-1">Option A</span>
-              <span class="font-serif text-lg">Bespoke &amp; Gothic Bouquets</span>
-            </button>
+      <!-- Section 3: Locked Quote Summary & Checkout -->
+      <section class="py-14 md:py-20 bg-white text-sb-charcoal border-b border-sb-charcoal/10 print:py-0 print:border-0">
+        <div class="container mx-auto px-6 max-w-3xl print:max-w-none print:px-0">
+          <div class="bg-sb-alabaster border border-sb-charcoal/15 p-8 md:p-12 space-y-8 print:bg-white print:p-6 print:space-y-5 print:border-sb-gold-brushed/60">
+            <div id="portal-status" class="hidden p-4 text-sm"></div>
 
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-tab-target="deposits"
-              class="payment-tab px-4 py-4 text-left border border-sb-charcoal/20 bg-white text-sb-charcoal hover:border-sb-gold-brushed transition-colors"
-            >
-              <span class="block text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-1">Option B</span>
-              <span class="font-serif text-lg">Wedding &amp; Event Booking Deposit</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-tab-target="custom"
-              class="payment-tab px-4 py-4 text-left border border-sb-charcoal/20 bg-white text-sb-charcoal hover:border-sb-gold-brushed transition-colors"
-            >
-              <span class="block text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-1">Option C</span>
-              <span class="font-serif text-lg">Custom Quoted Amount / Remaining Balance</span>
-            </button>
-          </div>
-
-          <!-- Panel A: Bespoke & Gothic Bouquets -->
-          <div data-tab-panel="bouquets" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <label class="commission-option cursor-pointer bg-white border-2 border-sb-gold-brushed p-6 flex flex-col justify-between transition-all">
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <input type="radio" name="commissionKey" value="signature" data-label="The Signature Commission — £120" data-amount="120" checked class="accent-sb-gold-brushed mt-1" />
-                <span class="font-serif text-xl text-sb-charcoal">£120</span>
-              </div>
-              <span class="font-serif text-lg text-sb-charcoal">The Signature Commission — £120</span>
-            </label>
-
-            <label class="commission-option cursor-pointer bg-white border border-sb-charcoal/15 p-6 flex flex-col justify-between transition-all hover:border-sb-gold-brushed">
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <input type="radio" name="commissionKey" value="statement" data-label="The Statement Commission — £180" data-amount="180" class="accent-sb-gold-brushed mt-1" />
-                <span class="font-serif text-xl text-sb-charcoal">£180</span>
-              </div>
-              <span class="font-serif text-lg text-sb-charcoal">The Statement Commission — £180</span>
-            </label>
-
-            <label class="commission-option cursor-pointer bg-white border border-sb-charcoal/15 p-6 flex flex-col justify-between transition-all hover:border-sb-gold-brushed">
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <input type="radio" name="commissionKey" value="grand" data-label="The Grand Commission — £250" data-amount="250" class="accent-sb-gold-brushed mt-1" />
-                <span class="font-serif text-xl text-sb-charcoal">£250</span>
-              </div>
-              <span class="font-serif text-lg text-sb-charcoal">The Grand Commission — £250</span>
-            </label>
-          </div>
-
-          <!-- Panel B: Wedding & Event Booking Deposit -->
-          <div data-tab-panel="deposits" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
-            <label class="commission-option cursor-pointer bg-white border border-sb-charcoal/15 p-6 flex flex-col justify-between transition-all hover:border-sb-gold-brushed">
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <input type="radio" name="commissionKey" value="eventDeposit" data-label="Event / Installation Date Deposit — £250" data-amount="250" class="accent-sb-gold-brushed mt-1" />
-                <span class="font-serif text-xl text-sb-charcoal">£250</span>
-              </div>
-              <span class="font-serif text-lg text-sb-charcoal">Event / Installation Date Deposit — £250</span>
-            </label>
-
-            <label class="commission-option cursor-pointer bg-white border border-sb-charcoal/15 p-6 flex flex-col justify-between transition-all hover:border-sb-gold-brushed">
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <input type="radio" name="commissionKey" value="weddingDeposit" data-label="Full-Service Wedding Date Deposit — £500" data-amount="500" class="accent-sb-gold-brushed mt-1" />
-                <span class="font-serif text-xl text-sb-charcoal">£500</span>
-              </div>
-              <span class="font-serif text-lg text-sb-charcoal">Full-Service Wedding Date Deposit — £500</span>
-            </label>
-          </div>
-
-          <!-- Panel C: Custom Quoted Amount / Remaining Balance -->
-          <div data-tab-panel="custom" class="hidden bg-white border border-sb-charcoal/15 p-6 md:p-8 space-y-4">
-            <label class="flex items-center gap-3 cursor-pointer">
-              <input type="radio" name="commissionKey" value="customUnit" data-label="Pay Agreed Studio Quote" class="accent-sb-gold-brushed" />
-              <span class="font-serif text-xl text-sb-charcoal">Pay Agreed Studio Quote</span>
-            </label>
-            <p class="text-sm text-[#2A2A2A] font-light">
-              Enter your agreed quote total (in £10 increments) or open the direct Shopify draft-order link provided by Biljana or Sonja.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-              <div class="space-y-2">
-                <label for="custom-amount" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                  Agreed Amount (£ GBP)
-                </label>
-                <input
-                  id="custom-amount"
-                  type="number"
-                  min="10"
-                  step="10"
-                  value="150"
-                  class="w-full bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-2.5 text-sb-charcoal text-base"
+            <!-- Invoice Letterhead Banner & Print Action -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-sb-gold-brushed/40 pb-6 print:flex-row print:items-center print:pb-4">
+              <div class="flex items-center gap-5">
+                <img
+                  src="/images/logo.png"
+                  alt="SB Floristry Crest"
+                  class="h-24 w-24 md:h-28 md:w-28 object-contain drop-shadow-md shrink-0 print:h-20 print:w-20"
                 />
+                <div class="space-y-1">
+                  <span class="font-serif text-2xl md:text-3xl text-sb-charcoal block">
+                    SB Floristry
+                  </span>
+                  <span class="block text-xs text-[#555]">
+                    Luxury Floral Design Studio &bull; Romford, Essex
+                  </span>
+                  <span class="block text-xs text-[#8A6B2F] font-medium">
+                    07712 707 849 &bull; info@sbfloristry.co.uk
+                  </span>
+                </div>
               </div>
-              <div class="space-y-2">
-                <label for="invoice-link" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                  Or Direct Shopify Quote Link (Optional)
-                </label>
-                <input
-                  id="invoice-link"
-                  type="url"
-                  placeholder="https://sb-floristry.myshopify.com/..."
-                  class="w-full bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-2.5 text-sb-charcoal text-sm placeholder-gray-400"
-                />
+              <div class="hidden print:block text-right">
+                <span class="block text-[10px] font-bold tracking-[0.25em] uppercase text-[#8A6B2F]">
+                  {viewState === 'paid' ? 'Receipt \u2014 Paid' : 'Private Client Invoice'}
+                </span>
+                <p class="font-serif text-xl text-sb-charcoal mt-1">
+                  Prepared for {payload.client}
+                </p>
+                <p class="text-xs text-[#555] mt-0.5">{payload.title}</p>
               </div>
+              <button
+                type="button"
+                onclick="window.print()"
+                class="self-start sm:self-center inline-flex items-center gap-2 border border-sb-charcoal/25 bg-white hover:border-sb-gold-brushed px-4 py-2 text-[11px] uppercase tracking-luxury font-bold text-sb-charcoal transition-colors print:hidden"
+              >
+                Print / Save PDF Invoice
+              </button>
+            </div>
+
+            <!-- Metadata Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 border-b border-sb-charcoal/15 pb-8 print:grid-cols-2 print:gap-4 print:pb-4">
+              <div>
+                <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F] mb-1">
+                  Commission Reference
+                </span>
+                <p class="font-serif text-xl text-sb-charcoal">{payload.ref}</p>
+              </div>
+
+              <div>
+                <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F] mb-1">
+                  Payment Type
+                </span>
+                <p class="font-serif text-xl text-sb-charcoal">{paymentTypeLabel}</p>
+              </div>
+
+              {formattedDate && (
+                <div>
+                  <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F] mb-1">
+                    Confirmed Date
+                  </span>
+                  <p class="font-serif text-xl text-sb-charcoal">{formattedDate}</p>
+                </div>
+              )}
+
+              {payload.location && (
+                <div>
+                  <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F] mb-1">
+                    Venue / Delivery
+                  </span>
+                  <p class="text-base text-[#2A2A2A]">{payload.location}</p>
+                </div>
+              )}
+
+              {viewState === 'paid' && (
+                <div>
+                  <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F] mb-1">
+                    Payment Status
+                  </span>
+                  <p class="font-serif text-xl text-emerald-800">
+                    Paid{payload.orderName ? ` (${payload.orderName})` : ''}
+                  </p>
+                </div>
+              )}
+
+              {viewState !== 'paid' && formattedExpiry && (
+                <div>
+                  <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F] mb-1">
+                    Quote Valid Until
+                  </span>
+                  <p class="text-base text-[#2A2A2A]">{formattedExpiry}</p>
+                </div>
+              )}
+            </div>
+
+            <!-- Itemised Breakdown -->
+            {lineItems.length > 0 && (
+              <div class="space-y-4">
+                <h2 class="text-[11px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+                  Agreed Quote Breakdown
+                </h2>
+                <div class="bg-white border border-sb-charcoal/10 divide-y divide-sb-charcoal/10">
+                  {lineItems.map((item: { desc: string; qty?: number; unitPrice?: number; amount: number }) => {
+                    const qty = Math.max(1, Number(item.qty || 1));
+                    const unitPrice = Number.isFinite(Number(item.unitPrice))
+                      ? Number(item.unitPrice)
+                      : Number(item.amount) / qty;
+                    return (
+                      <div class="flex items-start justify-between gap-4 px-5 py-4 print:py-3 print-no-break">
+                        <div>
+                          <span class="text-sm md:text-base text-[#2A2A2A] leading-relaxed block">
+                            {qty > 1 ? `${qty} × ${item.desc}` : item.desc}
+                          </span>
+                          {qty > 1 && (
+                            <span class="text-xs text-[#666]">
+                              {formatGbp(unitPrice)} each
+                            </span>
+                          )}
+                        </div>
+                        <span class="font-serif text-lg text-sb-charcoal whitespace-nowrap">
+                          {formatGbp(item.amount)}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <!-- Locked Total -->
+            <div class="bg-white border-2 border-sb-gold-brushed px-6 py-5 flex items-center justify-between gap-4 print:py-4 print-no-break">
+              <div>
+                <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F]">
+                  {viewState === 'paid' ? 'Total Paid' : paymentType === 'deposit' ? 'Deposit Due Today' : 'Total Due'}
+                </span>
+                <span class="text-xs text-[#555]">Agreed studio quote (GBP)</span>
+              </div>
+              <span class="font-serif text-3xl md:text-4xl text-sb-charcoal">
+                {formattedTotal}
+              </span>
+            </div>
+
+            {fullQuoteTotal > 0 && (
+              <div class="bg-white border border-sb-charcoal/15 px-6 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm print-no-break">
+                <div>
+                  <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F]">
+                    Full Commission Total
+                  </span>
+                  <span class="font-serif text-lg text-sb-charcoal">{formatGbp(fullQuoteTotal)}</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F]">
+                    Remaining Balance
+                  </span>
+                  <span class="font-serif text-lg text-sb-charcoal">{formatGbp(remainingBalance)}</span>
+                </div>
+                {formattedBalanceDueDate && (
+                  <div>
+                    <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F]">
+                      Balance Due By
+                    </span>
+                    <span class="text-[#2A2A2A]">{formattedBalanceDueDate}</span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <!-- Personal Studio Note -->
+            {payload.notes && (
+              <div class="bg-white border-l-2 border-sb-gold-brushed p-5 text-sm text-[#2A2A2A] leading-relaxed print-no-break">
+                <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F] mb-2">
+                  Note from Sonja &amp; Biljana
+                </span>
+                <p class="whitespace-pre-line">{payload.notes}</p>
+              </div>
+            )}
+
+            <!-- Single Payment Action or Paid Confirmation -->
+            {viewState === 'paid' ? (
+              <div class="bg-emerald-50 border border-emerald-200 p-6 text-center space-y-2 print-no-break">
+                <span class="block text-[11px] uppercase tracking-luxury font-bold text-emerald-800">
+                  Payment Received &bull; Commission Confirmed
+                </span>
+                <p class="text-sm text-emerald-900 leading-relaxed">
+                  Your booking is locked into our Romford studio calendar. If you need any updates ahead of your date, call Sonja &amp; Biljana on{' '}
+                  <a href="tel:07712707849" class="underline font-bold">07712 707 849</a>.
+                </p>
+              </div>
+            ) : (
+              <div class="pt-2 space-y-5 print:hidden">
+                <div class="bg-white border border-sb-charcoal/15 p-4 text-left">
+                  <label class="flex items-start gap-3 cursor-pointer text-sm text-[#2A2A2A] leading-relaxed">
+                    <input
+                      type="checkbox"
+                      id="cp-terms-agree"
+                      class="mt-1 accent-sb-gold-brushed h-4 w-4 shrink-0"
+                    />
+                    <span>
+                      I have reviewed my quote details and agree to SB Floristry&rsquo;s{' '}
+                      <a href="/terms/" target="_blank" rel="noopener" class="underline font-bold text-sb-charcoal hover:text-sb-gold-brushed">
+                        Commission Terms &amp; Cancellation Policy
+                      </a>.
+                    </span>
+                  </label>
+                  <p id="cp-terms-error" class="hidden mt-2 text-xs text-red-700 font-bold">
+                    Please tick the box above to confirm our Commission Terms &amp; Cancellation Policy before proceeding.
+                  </p>
+                </div>
+
+                <div class="text-center">
+                  {hasValidDirectCheckout ? (
+                    <a
+                      id="direct-checkout-link"
+                      href={payload.checkoutUrl}
+                      class="block w-full bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-charcoal hover:text-sb-alabaster py-4 px-10 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+                    >
+                      Proceed to Secure Payment &mdash; {formattedTotal}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      id="locked-checkout-btn"
+                      data-shopify-domain={shopifyDomain}
+                      data-storefront-token={storefrontToken}
+                      data-variant-id={resolvedVariantId}
+                      data-client={payload.client}
+                      data-date={payload.date || ''}
+                      data-ref={payload.ref}
+                      data-title={payload.title}
+                      data-amount={String(payload.amount)}
+                      data-commission-key={payload.commissionKey || 'customUnit'}
+                      class="w-full bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-charcoal hover:text-sb-alabaster py-4 px-10 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+                    >
+                      Proceed to Secure Payment &mdash; {formattedTotal}
+                    </button>
+                  )}
+                  <p class="text-xs text-gray-500 font-light mt-4 tracking-wide">
+                    Powered by Shopify Secure Checkout &bull; Apple Pay &bull; Shop Pay &bull; Visa &bull; Mastercard &bull; Amex
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: What Happens Next -->
+      <section class="py-20 bg-sb-linen text-sb-charcoal border-b border-sb-charcoal/10 print:hidden">
+        <div class="container mx-auto px-6 max-w-5xl">
+          <div class="text-center mb-12">
+            <span class="text-sb-gold-brushed text-[10px] tracking-[0.3em] uppercase font-bold mb-3 block">
+              Post-Payment Clarity
+            </span>
+            <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light">
+              What Happens Next
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white border border-sb-charcoal/10 p-7">
+              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+              <h3 class="font-serif text-xl text-sb-charcoal mb-3">Instant Payment Receipt</h3>
+              <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
+                You will receive an automatic confirmation receipt by email the moment your payment completes.
+              </p>
+            </div>
+
+            <div class="bg-white border border-sb-charcoal/10 p-7">
+              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+              <h3 class="font-serif text-xl text-sb-charcoal mb-3">Date &amp; Stems Locked In</h3>
+              <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
+                Your delivery slot or event date is reserved in our Romford studio calendar, and Biljana and Sonja will confirm receipt personally within 24 hours.
+              </p>
+            </div>
+
+            <div class="bg-white border border-sb-charcoal/10 p-7">
+              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+              <h3 class="font-serif text-xl text-sb-charcoal mb-3">Personal Delivery or Styling</h3>
+              <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
+                Bespoke bouquets are hand-delivered in our matte-black and gold studio presentation; weddings, events, and tributes proceed exactly to your agreed schedule.
+              </p>
             </div>
           </div>
         </div>
-
-        <!-- Step 2: Add Your Commission Reference -->
-        <div class="border-t border-sb-charcoal/15 pt-8">
-          <h2 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
-            Step 2: Add Your Commission Reference
-          </h2>
-          <p class="text-sm text-[#2A2A2A] font-light mb-6">
-            These details are attached directly to your Shopify order notes so our studio matches your payment immediately.
+      </section>
+    </>
+  ) : viewState === 'expired' ? (
+    <!-- Expired Quote State -->
+    <section class="py-20 md:py-28 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
+      <div class="container mx-auto px-6 max-w-2xl text-center">
+        <div class="bg-white border border-sb-gold-brushed/50 p-10 md:p-14 space-y-6">
+          <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium block">
+            Quote Link Expired
+          </span>
+          <h1 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
+            This Payment Link Has Expired
+          </h1>
+          <p class="text-base text-[#2A2A2A] leading-relaxed">
+            {payload?.ref ? `Quote reference ${payload.ref} has passed its validity window` : 'This quote link has passed its validity window'} so that we can reconfirm stem availability and studio capacity for your date. Please get in touch and Sonja or Biljana will send a fresh link right away.
           </p>
-
-          <div class="space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div class="space-y-2">
-                <label for="cp-name" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                  Client Full Name *
-                </label>
-                <input
-                  id="cp-name"
-                  type="text"
-                  name="clientName"
-                  required
-                  placeholder="Same name used on your enquiry"
-                  class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-base placeholder-gray-400"
-                />
-              </div>
-
-              <div class="space-y-2">
-                <label for="cp-date" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                  Confirmed Delivery, Event, or Service Date *
-                </label>
-                <input
-                  id="cp-date"
-                  type="date"
-                  name="confirmedDate"
-                  required
-                  class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-base"
-                />
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              <label for="cp-ref" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                Brief Reference or Postcode *
-              </label>
-              <input
-                id="cp-ref"
-                type="text"
-                name="briefReference"
-                required
-                placeholder="e.g. Gothic Bouquet — RM2, or Maylands Golf Club Deposit"
-                class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-base placeholder-gray-400"
-              />
-            </div>
+          <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+            <a
+              href="tel:07712707849"
+              class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-charcoal hover:text-sb-alabaster px-8 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors"
+            >
+              Call 07712 707 849
+            </a>
+            <a
+              href="mailto:info@sbfloristry.co.uk"
+              class="border border-sb-charcoal text-sb-charcoal hover:bg-sb-charcoal hover:text-sb-alabaster px-8 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors"
+            >
+              Email Studio
+            </a>
           </div>
         </div>
-
-        <div class="pt-4 text-center">
-          <button
-            type="submit"
-            id="portal-checkout-btn"
-            class="w-full bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-charcoal hover:text-sb-alabaster py-4 px-10 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
-          >
-            Proceed to Secure Checkout
-          </button>
-          <p class="text-xs text-gray-500 font-light mt-4 tracking-wide">
-            Powered by Shopify Secure Checkout &bull; Apple Pay &bull; Shop Pay &bull; Visa &bull; Mastercard &bull; Amex
-          </p>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- Section 4: What Happens Next -->
-  <section class="py-20 bg-sb-linen text-sb-charcoal border-b border-sb-charcoal/10">
-    <div class="container mx-auto px-6 max-w-5xl">
-      <div class="text-center mb-12">
-        <span class="text-sb-gold-brushed text-[10px] tracking-[0.3em] uppercase font-bold mb-3 block">
-          Post-Payment Clarity
-        </span>
-        <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light">
-          What Happens Next
-        </h2>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white border border-sb-charcoal/10 p-7">
-          <h3 class="font-serif text-xl text-sb-charcoal mb-3">01. Instant Payment Receipt</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
-            You will receive an automatic confirmation receipt by email the moment your payment completes.
+    </section>
+  ) : (
+    <!-- Missing or Invalid Token State -->
+    <section class="py-20 md:py-28 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
+      <div class="container mx-auto px-6 max-w-2xl text-center">
+        <div class="bg-white border border-sb-charcoal/15 p-10 md:p-14 space-y-6">
+          <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium block">
+            Private Client Checkout &bull; By Invitation
+          </span>
+          <h1 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
+            Personalised Payment Link Required
+          </h1>
+          <p class="text-base text-[#2A2A2A] leading-relaxed">
+            Every SB Floristry piece is crafted strictly to order. Rather than an open checkout, Sonja and Biljana prepare an individual payment link once your date, stems, and quote have been confirmed.
           </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-7">
-          <h3 class="font-serif text-xl text-sb-charcoal mb-3">02. Date &amp; Stems Locked In</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
-            Your delivery slot or event date is reserved in our Romford studio calendar, and Biljana and Sonja will confirm receipt personally within 24 hours.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-7">
-          <h3 class="font-serif text-xl text-sb-charcoal mb-3">03. Personal Delivery or Styling</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
-            Bespoke bouquets are hand-delivered in our matte-black and gold studio presentation; weddings, events, and tributes proceed exactly to your agreed schedule.
-          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+            <a
+              href="/contact/"
+              class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-charcoal hover:text-sb-alabaster px-8 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors"
+            >
+              Submit an Enquiry &rarr;
+            </a>
+            <a
+              href="tel:07712707849"
+              class="border border-sb-charcoal text-sb-charcoal hover:bg-sb-charcoal hover:text-sb-alabaster px-8 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors"
+            >
+              Call 07712 707 849
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <!-- Section 5: Minimal Footer -->
-  <footer class="bg-sb-charcoal text-[#E8E4DC] py-10 px-6 text-center text-xs font-light space-y-4">
+  <footer class="bg-sb-charcoal text-[#E8E4DC] py-10 px-6 text-center text-xs font-light space-y-4 print:hidden">
     <p>
       Questions about your quote or payment? Call Sonja and Biljana on{' '}
       <a href="tel:07712707849" class="text-sb-gold-brushed hover:underline">07712 707 849</a> or email{' '}
@@ -368,67 +600,36 @@ try {
 
   <script is:inline>
     document.addEventListener('astro:page-load', () => {
-      const form = document.getElementById('client-payment-form');
-      if (!form) return;
+      const termsCheckbox = document.getElementById('cp-terms-agree');
+      const termsError = document.getElementById('cp-terms-error');
+      const directLink = document.getElementById('direct-checkout-link');
 
-      const tabs = form.querySelectorAll('.payment-tab');
-      const panels = form.querySelectorAll('[data-tab-panel]');
-      const radios = form.querySelectorAll('input[name="commissionKey"]');
-      const invoiceInput = document.getElementById('invoice-link');
-      const customAmountInput = document.getElementById('custom-amount');
-      const statusEl = document.getElementById('portal-status');
-      const checkoutBtn = document.getElementById('portal-checkout-btn');
-
-      // Pre-fill ?invoice= if present in URL
-      const params = new URLSearchParams(window.location.search);
-      const invoiceUrlParam = params.get('invoice');
-      if (invoiceUrlParam && invoiceInput) {
-        invoiceInput.value = invoiceUrlParam;
-        const customTab = form.querySelector('[data-tab-target="custom"]');
-        customTab?.click();
-      }
-
-      const highlightSelectedCard = () => {
-        form.querySelectorAll('.commission-option').forEach((card) => {
-          const radio = card.querySelector('input[type="radio"]');
-          if (radio && radio.checked) {
-            card.classList.remove('border', 'border-sb-charcoal/15');
-            card.classList.add('border-2', 'border-sb-gold-brushed');
-          } else {
-            card.classList.remove('border-2', 'border-sb-gold-brushed');
-            card.classList.add('border', 'border-sb-charcoal/15');
-          }
-        });
+      const ensureTermsAccepted = () => {
+        if (!termsCheckbox || termsCheckbox.checked) {
+          termsError?.classList.add('hidden');
+          return true;
+        }
+        termsError?.classList.remove('hidden');
+        termsCheckbox.focus();
+        return false;
       };
 
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const target = tab.dataset.tabTarget;
-          tabs.forEach((t) => {
-            const active = t === tab;
-            t.setAttribute('aria-selected', String(active));
-            t.classList.toggle('bg-sb-charcoal', active);
-            t.classList.toggle('text-sb-alabaster', active);
-            t.classList.toggle('border-sb-charcoal', active);
-            t.classList.toggle('bg-white', !active);
-            t.classList.toggle('text-sb-charcoal', !active);
-            t.classList.toggle('border-sb-charcoal/20', !active);
-          });
-          panels.forEach((panel) => {
-            const match = panel.dataset.tabPanel === target;
-            panel.classList.toggle('hidden', !match);
-            if (match) {
-              const firstRadio = panel.querySelector('input[name="commissionKey"]');
-              if (firstRadio) {
-                firstRadio.checked = true;
-                highlightSelectedCard();
-              }
-            }
-          });
-        });
+      termsCheckbox?.addEventListener('change', () => {
+        if (termsCheckbox.checked) termsError?.classList.add('hidden');
       });
 
-      radios.forEach((r) => r.addEventListener('change', highlightSelectedCard));
+      if (directLink && directLink.dataset.initialized !== 'true') {
+        directLink.dataset.initialized = 'true';
+        directLink.addEventListener('click', (e) => {
+          if (!ensureTermsAccepted()) e.preventDefault();
+        });
+      }
+
+      const btn = document.getElementById('locked-checkout-btn');
+      if (!btn || btn.dataset.initialized === 'true') return;
+      btn.dataset.initialized = 'true';
+
+      const statusEl = document.getElementById('portal-status');
 
       const toNumericVariantId = (gid) => {
         if (!gid) return '';
@@ -444,66 +645,39 @@ try {
         return gid;
       };
 
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
+      btn.addEventListener('click', async () => {
+        if (!ensureTermsAccepted()) return;
         if (statusEl) {
           statusEl.className = 'hidden';
           statusEl.textContent = '';
         }
 
-        const clientName = (document.getElementById('cp-name')?.value || '').trim();
-        const confirmedDate = (document.getElementById('cp-date')?.value || '').trim();
-        const briefReference = (document.getElementById('cp-ref')?.value || '').trim();
-        const selectedRadio = form.querySelector('input[name="commissionKey"]:checked');
-        const commissionKey = selectedRadio?.value || 'signature';
-        const commissionLabel = selectedRadio?.dataset?.label || 'SB Floristry Commission';
-
-        if (!clientName || !confirmedDate || !briefReference) {
-          if (statusEl) {
-            statusEl.className = 'p-4 text-sm bg-red-50 text-red-800 border border-red-200 block';
-            statusEl.textContent = 'Please complete your Client Full Name, Confirmed Date, and Brief Reference before proceeding.';
-          }
-          return;
-        }
-
-        // Direct Shopify draft-order invoice link takes priority when provided on Option C
-        const directInvoiceUrl = (invoiceInput?.value || '').trim();
-        if (commissionKey === 'customUnit' && directInvoiceUrl) {
-          try {
-            const urlObj = new URL(directInvoiceUrl);
-            if (urlObj.hostname.endsWith('myshopify.com') || urlObj.hostname.endsWith('sbfloristry.co.uk')) {
-              window.location.href = urlObj.toString();
-              return;
-            }
-          } catch (err) {}
-        }
-
-        const variants = JSON.parse(form.dataset.variants || '{}');
-        const variantId = variants[commissionKey];
-        const shopifyDomain = form.dataset.shopifyDomain || 'sb-floristry.myshopify.com';
-        const storefrontToken = form.dataset.storefrontToken || '';
-
-        let quantity = 1;
-        if (commissionKey === 'customUnit') {
-          const rawAmount = parseFloat(customAmountInput?.value || '0');
-          quantity = Math.max(1, Math.round(rawAmount / 10));
-        }
-
-        const orderNote = `Client Name: ${clientName} | Confirmed Date: ${confirmedDate} | Brief Reference: ${briefReference} | Selection: ${commissionLabel}`;
+        const shopifyDomain = btn.dataset.shopifyDomain || 'sb-floristry.myshopify.com';
+        const storefrontToken = btn.dataset.storefrontToken || '';
+        const variantId = btn.dataset.variantId || '';
+        const clientName = btn.dataset.client || '';
+        const confirmedDate = btn.dataset.date || '';
+        const ref = btn.dataset.ref || '';
+        const title = btn.dataset.title || 'SB Floristry Commission';
+        const amount = parseFloat(btn.dataset.amount || '0');
+        const commissionKey = btn.dataset.commissionKey || 'customUnit';
 
         if (!variantId) {
           if (statusEl) {
-            statusEl.className = 'p-5 text-sm bg-sb-linen text-sb-charcoal border border-sb-gold-brushed block leading-relaxed';
+            statusEl.className = 'p-5 text-sm bg-white text-sb-charcoal border border-sb-gold-brushed block leading-relaxed';
             statusEl.innerHTML =
-              `<strong>Checkout Link Pending:</strong> Online checkout for <em>${commissionLabel}</em> is being connected to your studio invoice. Please use your direct Shopify payment link emailed by Biljana or Sonja, or call <a href="tel:07712707849" class="underline font-bold">07712 707 849</a> / email <a href="mailto:info@sbfloristry.co.uk" class="underline font-bold">info@sbfloristry.co.uk</a> with reference <strong>${briefReference}</strong>.`;
+              `<strong>Checkout Link Pending:</strong> Online checkout for <em>${title}</em> (${ref}) is being connected to your studio invoice. Please call <a href="tel:07712707849" class="underline font-bold">07712 707 849</a> or email <a href="mailto:info@sbfloristry.co.uk" class="underline font-bold">info@sbfloristry.co.uk</a> with reference <strong>${ref}</strong>.`;
           }
           return;
         }
 
-        if (checkoutBtn) {
-          checkoutBtn.disabled = true;
-          checkoutBtn.textContent = 'CONNECTING TO SECURE CHECKOUT...';
-        }
+        const quantity =
+          commissionKey === 'customUnit' ? Math.max(1, Math.round(amount / 10)) : 1;
+
+        const orderNote = `Ref: ${ref} | Client Name: ${clientName} | Confirmed Date: ${confirmedDate} | Commission: ${title} | Agreed Total: £${amount.toFixed(2)}`;
+
+        btn.disabled = true;
+        btn.textContent = 'CONNECTING TO SECURE CHECKOUT...';
 
         try {
           const fullGid = variantId.startsWith('gid://')
@@ -532,9 +706,10 @@ try {
                   lines: [{ merchandiseId: fullGid, quantity }],
                   note: orderNote,
                   attributes: [
+                    { key: 'Reference', value: ref },
                     { key: 'Client Name', value: clientName },
                     { key: 'Confirmed Date', value: confirmedDate },
-                    { key: 'Brief Reference', value: briefReference },
+                    { key: 'Commission', value: title },
                   ],
                 },
               },
@@ -551,13 +726,13 @@ try {
           console.warn('Storefront cartCreate fallback to direct cart permalink:', err);
         }
 
-        // Permalink fallback passing order note and attributes
         const numericId = toNumericVariantId(variantId);
         const query = [
           `note=${encodeURIComponent(orderNote)}`,
+          `attributes[Reference]=${encodeURIComponent(ref)}`,
           `attributes[Client-Name]=${encodeURIComponent(clientName)}`,
           `attributes[Confirmed-Date]=${encodeURIComponent(confirmedDate)}`,
-          `attributes[Brief-Reference]=${encodeURIComponent(briefReference)}`,
+          `attributes[Commission]=${encodeURIComponent(title)}`,
         ].join('&');
 
         window.location.href = `https://${shopifyDomain}/cart/${numericId}:${quantity}?${query}`;

@@ -32,7 +32,7 @@ import Layout from '../../layouts/Layout.astro';
       <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-charcoal leading-[1.08] mb-8">
         Calm, Minimalist Floral Design for Spas and Wellness Spaces
       </h1>
-      <p class="text-base md:text-xl text-[#2A2A2A] font-light leading-relaxed max-w-3xl mx-auto mb-10">
+      <p class="text-base md:text-xl text-[#2A2A2A] font-normal leading-relaxed max-w-3xl mx-auto mb-10">
         Pared-back, humidity-resilient weekly flowers and botanical styling for luxury spas, wellness retreats, aesthetic clinics, and salons across Essex and London—delivered quietly before your first appointment.
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
@@ -62,7 +62,7 @@ import Layout from '../../layouts/Layout.astro';
         <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6">
           Built for Humidity, Clean Lines, and Sensitive Spaces
         </h2>
-        <div class="space-y-5 text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed">
+        <div class="space-y-5 text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
           <p>
             Wellness spaces place completely different demands on cut flowers than a standard reception or retail shop. Heavy, overly perfumed stems can clash with treatment oils, dusty pollen creates mess on pale stone counters, and delicate blooms wilt rapidly near heated pools or warm treatment rooms.
           </p>
@@ -75,28 +75,28 @@ import Layout from '../../layouts/Layout.astro';
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Humidity-Resilient Stems</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             Varieties selected to hold their crisp structure in warm reception lounges and thermal suites.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 80ms;">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Scent- &amp; Pollen-Conscious</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             Clean, low-pollen blooms that never overpower your chosen essential oils or treatment rooms.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 160ms;">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Quiet Pre-Opening Swaps</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             Fresh arrangements delivered and changed over before your first client walks in.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 240ms;">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Vessel Loan &amp; Simple Billing</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             Tactile stone, ceramic, or glass vessels included on rotation with clear monthly invoicing.
           </p>
         </div>
@@ -117,40 +117,80 @@ import Layout from '../../layouts/Layout.astro';
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            01. Reception Desks &amp; Waiting Lounges
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Welcoming, architectural focal pieces for spa receptions, aesthetic clinics in Chigwell and Brentwood, and luxury hair or beauty salons. Designed to calm the eye the moment clients arrive without crowding your desk space.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
+          <!-- Studio Image Slot: Calm minimalist spa reception floral arrangement -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/collection-signature.jpg"
+              alt="Calm minimalist floral display on a spa reception desk"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Reception Desks &amp; Waiting Lounges</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Welcoming, architectural focal pieces for spa receptions, aesthetic clinics in Chigwell and Brentwood, and luxury hair or beauty salons. Designed to calm the eye the moment clients arrive without crowding your desk space.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            02. Treatment Suites &amp; Consultation Rooms
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Quiet, low-profile bud vases and minimalist single-stem studies—such as a single arching orchid or crisp eucalyptus sprig—that soften clinical surfaces while keeping rooms serene and completely uncluttered.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
+          <!-- Studio Image Slot: Single-stem orchid or eucalyptus bud vase in a serene treatment suite -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/product-pure-elegance.jpg"
+              alt="Minimalist white blooms and botanical accents for treatment suites"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Treatment Suites &amp; Consultation Rooms</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Quiet, low-profile bud vases and minimalist single-stem studies—such as a single arching orchid or crisp eucalyptus sprig—that soften clinical surfaces while keeping rooms serene and completely uncluttered.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            03. Poolside, Hydrotherapy &amp; Relaxation Lounges
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Moisture-tolerant botanical displays, glossy structural foliage, and stone-vessel arrangements selected to thrive in warm, humid air without drooping mid-week.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
+          <!-- Studio Image Slot: Humidity-resilient foliage and stone-vessel arrangement for thermal lounge -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/product-wild-meadow.jpg"
+              alt="Humidity-resilient botanical foliage for thermal and relaxation lounges"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Poolside, Hydrotherapy &amp; Relaxation Lounges</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Moisture-tolerant botanical displays, glossy structural foliage, and stone-vessel arrangements selected to thrive in warm, humid air without drooping mid-week.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            04. Clinic Launches, Press Previews &amp; Wellness Evenings
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Opening a new treatment wing, hosting a skincare brand preview, or welcoming VIP members for an evening event? We provide one-off botanical installations, table accents, and luxury gifting tailored to your brand palette.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
+          <!-- Studio Image Slot: Botanical installation for a wellness clinic launch or press preview -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/gallery-4.jpg"
+              alt="Botanical floral installation for a wellness clinic launch or press preview"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">04</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Clinic Launches, Press Previews &amp; Wellness Evenings</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Opening a new treatment wing, hosting a skincare brand preview, or welcoming VIP members for an evening event? We provide one-off botanical installations, table accents, and luxury gifting tailored to your brand palette.
+            </p>
+          </div>
         </article>
       </div>
     </div>
@@ -171,22 +211,25 @@ import Layout from '../../layouts/Layout.astro';
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
         <div class="bg-white border border-sb-charcoal/10 p-8 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">01. On-Site Walkthrough</h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">On-Site Walkthrough</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             We visit your spa, clinic, or salon to check room temperatures, natural light, and surface finishes—discussing whether you prefer purely unscented minimalism or subtle natural herbs like rosemary and eucalyptus.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 100ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">02. Tailored Weekly Proposal</h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Tailored Weekly Proposal</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             We send a clear proposal covering vessel finishes, stem styles, placement points, and monthly pricing (weekly accounts start from £100 per week).
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 200ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">03. Quiet Weekly Rotations</h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Quiet Weekly Rotations</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Each week, we arrive at your agreed quiet window, swap your vessels cleanly, and leave zero petals or water marks behind.
           </p>
         </div>
@@ -203,11 +246,11 @@ import Layout from '../../layouts/Layout.astro';
       <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-5">
         Serving Local Clinics, Salons &amp; London Retreats
       </h2>
-      <p class="text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed mb-10">
+      <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed mb-10">
         From our Romford design studio, we care for weekly wellness accounts across Romford, Brentwood, Chigwell, Chelmsford, Epping, Loughton, Canary Wharf, and Central London.
       </p>
 
-      <div class="space-y-3 text-sm text-[#2A2A2A] font-light">
+      <div class="space-y-3 text-sm text-[#2A2A2A] font-normal">
         <p>
           Managing a hotel spa alongside guest lobbies and dining rooms? <a href="/corporate/hotels-boutiques/" class="text-sb-charcoal font-bold border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">Explore Hotels &amp; Boutiques &rarr;</a>
         </p>
@@ -221,7 +264,7 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Section 6: Closing Consultation Band -->
   <section class="py-24 bg-sb-obsidian text-sb-alabaster border-t border-sb-gold-brushed/25">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
+      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
         Begin Your Account
       </span>
       <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6">

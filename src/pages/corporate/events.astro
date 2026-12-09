@@ -13,10 +13,10 @@ import Layout from '../../layouts/Layout.astro';
       <img
         src="/images/gallery-5.jpg"
         alt="Corporate gala tablescapes, brand launches, and luxury stem bars"
-        class="w-full h-full object-cover hero-zoom opacity-70"
+        class="w-full h-full object-cover hero-zoom opacity-85"
         loading="eager"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian via-black/60 to-black/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian/90 via-black/40 to-black/25"></div>
     </div>
 
     <div class="relative z-10 container mx-auto px-6 py-24 max-w-5xl text-center">
@@ -26,7 +26,7 @@ import Layout from '../../layouts/Layout.astro';
         <span class="text-sb-gold-brushed">Events, PR &amp; Stem Bars</span>
       </nav>
 
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
+      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
         Brand Activations, Galas &amp; Launches &bull; Essex &amp; London
       </span>
       <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8">
@@ -62,7 +62,7 @@ import Layout from '../../layouts/Layout.astro';
         <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6">
           Designed to Match Your Brand—and Hold Up Under Event Lighting
         </h2>
-        <div class="space-y-5 text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed">
+        <div class="space-y-5 text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
           <p>
             Corporate events and press launches leave no margin for guesswork. Load-in windows are tight, venue access is strict, and every petal is photographed up close by guests, press, and brand teams.
           </p>
@@ -75,28 +75,28 @@ import Layout from '../../layouts/Layout.astro';
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Brand-True Palettes</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             Stems sourced to order to echo your exact campaign colours and campaign mood.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 80ms;">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Camera-Ready Quality</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             Heavy-headed luxury blooms and sculptural foliage—zero cheap fillers or bruised petals.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 160ms;">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Punctual Load-In &amp; Clear-Down</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             Built cleanly within tight London and Essex venue access windows, then cleared without trace.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 240ms;">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Direct Studio Lead</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             Clear timelines, itemised proposals, and direct communication with Biljana and Sonja.
           </p>
         </div>
@@ -117,40 +117,80 @@ import Layout from '../../layouts/Layout.astro';
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            01. Brand Activations, Press Previews &amp; Staircase Installations
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Create a focal point guests immediately want to photograph. From sweeping staircase installations and architectural entrance displays to product-plinth styling for beauty, fashion, and lifestyle launches across London and Essex.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
+          <!-- Studio Image Slot: Brand activation staircase or architectural press preview installation -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/editorial/services-weddings-ceremony.jpg"
+              alt="Architectural brand launch and press preview floral installation"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Brand Activations, Press Previews &amp; Staircase Installations</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Create a focal point guests immediately want to photograph. From sweeping staircase installations and architectural entrance displays to product-plinth styling for beauty, fashion, and lifestyle launches across London and Essex.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            02. Luxury Stem Bar Activations
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Give press guests, VIP shoppers, or launch attendees a memorable, hands-on moment. We style and staff a curated luxury stem bar filled with generous seasonal blooms—allowing guests to select their stems while we hand-tie and wrap each bouquet on-site in matte-black or brand-matched paper.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
+          <!-- Studio Image Slot: Curated luxury interactive floral stem bar at a brand event -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/story-arranging.jpg"
+              alt="Curated seasonal stems prepared for a luxury stem bar activation"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Luxury Stem Bar Activations</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Give press guests, VIP shoppers, or launch attendees a memorable, hands-on moment. We style and staff a curated luxury stem bar filled with generous seasonal blooms—allowing guests to select their stems while we hand-tie and wrap each bouquet on-site in matte-black or brand-matched paper.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            03. Gala Dinners, Awards &amp; Executive Tablescapes
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Refined low centrepieces that keep sightlines clear across the table, statement stage and podium florals, and candlelit meadow runners for awards evenings, annual dinners, and private client hosting.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
+          <!-- Studio Image Slot: Candlelit corporate gala dinner tablescape and focal florals -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/editorial/services-weddings-gala.jpg"
+              alt="Candlelit corporate gala dinner tablescape and executive florals"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Gala Dinners, Awards &amp; Executive Tablescapes</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Refined low centrepieces that keep sightlines clear across the table, statement stage and podium florals, and candlelit meadow runners for awards evenings, annual dinners, and private client hosting.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            04. VIP Client &amp; Speaker Floral Gifting
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Send speakers, key stakeholders, or press lists home with something genuinely memorable. Hand-tied luxury bouquets crafted with zero cheap fillers and presented in our signature matte-black wrap and black-and-gold studio bags (or tailored to your brand ribbon).
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
+          <!-- Studio Image Slot: VIP corporate gift bouquets in matte-black and gold studio packaging -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/editorial/services-bouquets-hero.jpg"
+              alt="VIP client and speaker bouquets wrapped in matte black and gold"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">04</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">VIP Client &amp; Speaker Floral Gifting</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Send speakers, key stakeholders, or press lists home with something genuinely memorable. Hand-tied luxury bouquets crafted with zero cheap fillers and presented in our signature matte-black wrap and black-and-gold studio bags (or tailored to your brand ribbon).
+            </p>
+          </div>
         </article>
       </div>
     </div>
@@ -159,22 +199,34 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Section 4: Editorial Callout — Dark-Botanical Brand Launches -->
   <section class="py-16 bg-sb-alabaster">
     <div class="container mx-auto px-6 max-w-5xl reveal">
-      <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/50 p-10 md:p-14 text-center">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Fashion, Fragrance &amp; After-Dark Events
-        </span>
-        <h3 class="font-serif text-3xl md:text-4xl font-light text-sb-alabaster mb-5">
-          Moody &amp; Dark-Botanical Activations
-        </h3>
-        <p class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8">
-          Launching an evening fragrance, luxury spirit, or autumn/winter collection? Explore The Gothic Wing for velvety black roses, sleek black calla lilies, dark sculptural foliage, and matte-black styling built for high-contrast editorial impact.
-        </p>
-        <a
-          href="/edits/gothic/"
-          class="inline-block border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-8 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
-        >
-          Step Inside The Gothic Wing &rarr;
-        </a>
+      <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/50 grid grid-cols-1 md:grid-cols-12 items-center overflow-hidden">
+        <div class="md:col-span-4 h-56 md:h-full min-h-[210px] bg-black">
+          <img
+            src="/images/editorial/gothic-installations-venue.jpg"
+            alt="High-contrast dark botanical event installation for brand launches"
+            class="w-full h-full object-cover opacity-90"
+            loading="lazy"
+          />
+        </div>
+        <div class="md:col-span-8 p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <span class="text-[#C9A962] text-[10px] tracking-[0.28em] uppercase font-bold mb-2 block">
+              The Gothic Wing &bull; Brand Launches &amp; PR
+            </span>
+            <h3 class="font-serif text-2xl md:text-3xl font-light text-sb-alabaster mb-2.5">
+              Black-Rose &amp; Dark-Botanical Event Styling
+            </h3>
+            <p class="text-[#E8E4DC] font-light text-sm md:text-base leading-relaxed">
+              Launching an evening fragrance, luxury spirit, or autumn/winter collection? High-contrast matte-black styling built for editorial impact.
+            </p>
+          </div>
+          <a
+            href="/edits/gothic/installations/"
+            class="shrink-0 w-fit border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-7 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          >
+            View Gothic Event Styling &rarr;
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -193,22 +245,25 @@ import Layout from '../../layouts/Layout.astro';
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
         <div class="bg-white border border-sb-charcoal/10 p-8 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">01. Share Your Brief &amp; Date</h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Share Your Brief &amp; Date</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Send us your event date, venue, approximate budget, guest count, and any campaign decks or colour references. We ideally recommend at least one month’s notice for installations and stem bar activations, though we are always happy to check shorter timelines.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 100ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">02. Tailored Visual Proposal</h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Tailored Visual Proposal</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             We respond within 24 to 48 hours to clarify logistics and prepare a clear, itemised proposal covering stem palettes, vessel hire, installation mechanics, and clear-down.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 200ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">03. On-Site Build &amp; Discreet Clear-Down</h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">On-Site Build &amp; Discreet Clear-Down</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Our team arrives within your agreed load-in slot to build, style, and water-check every piece—returning after the event to collect hired vessels and clear all florals cleanly.
           </p>
         </div>
@@ -225,11 +280,11 @@ import Layout from '../../layouts/Layout.astro';
       <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-5">
         Styling Venues Across London &amp; Essex
       </h2>
-      <p class="text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed mb-10">
+      <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed mb-10">
         From our Romford studio, we style brand launches, corporate dinners, and luxury stem bars across Central London, the City of London, Canary Wharf, Shoreditch, Brentwood, Chigwell, Chelmsford, Epping, and wider Essex estates.
       </p>
 
-      <div class="space-y-3 text-sm text-[#2A2A2A] font-light">
+      <div class="space-y-3 text-sm text-[#2A2A2A] font-normal">
         <p>
           Need weekly reception or showroom flowers year-round? <a href="/corporate/hotels-boutiques/" class="text-sb-charcoal font-bold border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">Explore Hotels &amp; Boutiques &rarr;</a>
         </p>
@@ -243,7 +298,7 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Section 7: Closing Consultation Band -->
   <section class="py-24 bg-sb-obsidian text-sb-alabaster border-t border-sb-gold-brushed/25">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
+      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
         Plan Your Event
       </span>
       <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6">

@@ -11,8 +11,11 @@ const isDark = theme === 'dark';
   .nav-dropdown {
     opacity: 0;
     visibility: hidden;
-    transform: translateY(8px);
-    transition: all 0.25s ease-in-out;
+    transform: translateY(10px);
+    transition:
+      opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0.3s;
   }
   .group:hover .nav-dropdown,
   .group:focus-within .nav-dropdown {
@@ -20,13 +23,35 @@ const isDark = theme === 'dark';
     visibility: visible;
     transform: translateY(0);
   }
+
+  .nav-link-underline {
+    position: relative;
+  }
+  .nav-link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background-color: #C9A962;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-link-underline:hover::after,
+  .nav-link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
   .mobile-accordion-content {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.3s ease-out;
+    transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .mobile-accordion-btn.active + .mobile-accordion-content {
-    max-height: 400px;
+    max-height: 480px;
   }
   .mobile-accordion-btn.active i {
     transform: rotate(180deg);
@@ -34,15 +59,11 @@ const isDark = theme === 'dark';
 </style>
 
 <header
-  class={`sticky top-0 z-50 backdrop-blur-md border-b transition-colors duration-300 ${
-    isDark
-      ? 'bg-sb-obsidian/95 border-sb-gold-brushed/20'
-      : 'bg-sb-black/95 border-white/10'
-  }`}
+  class="sticky top-0 z-50 bg-[#0a0a0a] border-b border-[#C9A962]/25 transition-colors duration-300"
   id="mainHeader"
 >
   <div class="container mx-auto px-4 lg:px-10 max-w-7xl">
-    <div class="flex items-center justify-between h-20 md:h-24 gap-4">
+    <div class="flex items-center justify-between h-20 md:h-[88px] gap-6">
 
       <!-- Mobile Menu Trigger & Logo -->
       <div class="flex items-center gap-3 shrink-0">
@@ -50,7 +71,7 @@ const isDark = theme === 'dark';
           id="mobileMenuBtn"
           type="button"
           aria-label="Open navigation menu"
-          class="xl:hidden text-xl text-sb-alabaster hover:text-sb-gold-brushed p-2 -ml-2 transition-colors"
+          class="lg:hidden text-xl text-sb-alabaster hover:text-[#C9A962] p-2 -ml-2 transition-colors"
         >
           <i class="fas fa-bars"></i>
         </button>
@@ -64,64 +85,262 @@ const isDark = theme === 'dark';
         </a>
       </div>
 
-      <!-- Desktop Primary Navigation -->
+      <!-- Desktop Primary Navigation (Uncluttered 4-Item Editorial Bar) -->
       <nav
         aria-label="Primary Navigation"
-        class="hidden xl:flex items-center space-x-6 2xl:space-x-8 text-[11px] tracking-[0.18em] text-gray-200 uppercase font-bold"
+        class="hidden lg:flex items-center gap-10 text-[11px] tracking-[0.22em] text-[#E8E4DC] uppercase font-medium"
       >
-        <a href="/weddings-events/" class="hover:text-sb-gold-brushed transition-colors whitespace-nowrap">
-          Weddings &amp; Events
-        </a>
+        <!-- Services Mega-Submenu -->
+        <div class="relative group flex items-center py-4">
+          <button
+            type="button"
+            class="nav-link-underline uppercase tracking-[0.22em] flex items-center gap-2 hover:text-[#C9A962] transition-colors whitespace-nowrap"
+          >
+            Services <i class="fas fa-chevron-down text-[8px] opacity-60 transition-transform duration-300 group-hover:rotate-180"></i>
+          </button>
 
-        <a href="/bespoke-bouquets/" class="hover:text-sb-gold-brushed transition-colors whitespace-nowrap">
-          Bespoke Bouquets
-        </a>
+          <div class="nav-dropdown absolute top-full -left-6 w-[560px] bg-[#0a0a0a] border border-[#C9A962]/30 shadow-2xl p-7">
+            <div class="grid grid-cols-12 gap-6 items-start">
+              <div class="col-span-7 space-y-1">
+                <a
+                  href="/weddings-events/"
+                  data-service-preview
+                  data-preview-key="weddings"
+                  data-preview-caption="Weddings & Events"
+                  data-preview-href="/weddings-events/"
+                  class="group/item block py-2.5 border-b border-white/[0.06] transition-colors"
+                >
+                  <span class="font-serif text-[17px] text-sb-alabaster group-hover/item:text-[#C9A962] transition-colors block normal-case tracking-normal">
+                    Weddings &amp; Events
+                  </span>
+                  <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                    Venue installations &amp; 2027 bookings
+                  </span>
+                </a>
 
-        <a href="/edits/gothic/" class="hover:text-sb-gold-brushed transition-colors whitespace-nowrap">
-          The Gothic Wing
-        </a>
+                <a
+                  href="/bespoke-bouquets/"
+                  data-service-preview
+                  data-preview-key="bouquets"
+                  data-preview-caption="Signature Black & Gold"
+                  data-preview-href="/bespoke-bouquets/"
+                  class="group/item block py-2.5 border-b border-white/[0.06] transition-colors"
+                >
+                  <span class="font-serif text-[17px] text-sb-alabaster group-hover/item:text-[#C9A962] transition-colors block normal-case tracking-normal">
+                    Bespoke Bouquets
+                  </span>
+                  <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                    Hand-delivered in black &amp; gold, from £120
+                  </span>
+                </a>
 
-        <!-- Corporate Dropdown -->
+                <a
+                  href="/funerals/"
+                  data-service-preview
+                  data-preview-key="funerals"
+                  data-preview-caption="Sympathy Tributes"
+                  data-preview-href="/funerals/"
+                  class="group/item block py-2.5 border-b border-white/[0.06] transition-colors"
+                >
+                  <span class="font-serif text-[17px] text-sb-alabaster group-hover/item:text-[#C9A962] transition-colors block normal-case tracking-normal">
+                    Funerals &amp; Sympathy
+                  </span>
+                  <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                    Dignified, nature-led tributes
+                  </span>
+                </a>
+
+                <a
+                  href="/edits/"
+                  data-service-preview
+                  data-preview-key="edits"
+                  data-preview-caption="The Atelier Edits"
+                  data-preview-href="/edits/"
+                  class="group/item block pt-2.5 transition-colors"
+                >
+                  <span class="font-serif text-[17px] text-sb-alabaster group-hover/item:text-[#C9A962] transition-colors block normal-case tracking-normal">
+                    The Atelier Edits
+                  </span>
+                  <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                    Curated seasonal &amp; noir collections
+                  </span>
+                </a>
+              </div>
+
+              <div class="col-span-5">
+                <a id="servicePreviewLink" href="/weddings-events/" class="block group/img">
+                  <div class="relative aspect-[4/5] overflow-hidden border border-[#C9A962]/25 bg-black">
+                    <img
+                      data-preview-layer="weddings"
+                      src="/images/editorial/services-weddings-hero.jpg"
+                      alt="Weddings & Private Events floral styling by SB Floristry"
+                      class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out group-hover/img:scale-105 opacity-100"
+                      loading="lazy"
+                    />
+                    <img
+                      data-preview-layer="bouquets"
+                      src="/images/editorial/services-bouquets-hero.jpg"
+                      alt="SB Floristry signature black and gold bespoke bouquet"
+                      class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out group-hover/img:scale-105 opacity-0"
+                      loading="lazy"
+                    />
+                    <img
+                      data-preview-layer="funerals"
+                      src="/images/collection-sympathy.jpg"
+                      alt="Dignified sympathy floral tributes by SB Floristry"
+                      class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out group-hover/img:scale-105 opacity-0"
+                      loading="lazy"
+                    />
+                    <img
+                      data-preview-layer="edits"
+                      src="/images/editorial/gothic-bouquet-portrait.jpg"
+                      alt="The Atelier Edits dark botanical design"
+                      class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out group-hover/img:scale-105 opacity-0"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p id="servicePreviewCaption" class="mt-2.5 text-[10px] uppercase tracking-[0.2em] text-[#C9A962]/90 truncate">
+                    Weddings &amp; Events
+                  </p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Gothic Wing Submenu -->
         <div class="relative group flex items-center py-4">
           <a
-            href="/corporate/"
-            class="uppercase tracking-[0.18em] flex items-center gap-1.5 hover:text-sb-gold-brushed transition-colors whitespace-nowrap"
+            href="/edits/gothic/"
+            class="nav-link-underline text-[#C9A962] uppercase tracking-[0.22em] flex items-center gap-2 hover:text-sb-alabaster transition-colors whitespace-nowrap"
           >
-            Corporate <i class="fas fa-chevron-down text-[8px] opacity-60"></i>
+            The Gothic Wing <i class="fas fa-chevron-down text-[8px] opacity-70 transition-transform duration-300 group-hover:rotate-180"></i>
           </a>
-          <div class="nav-dropdown absolute top-full left-0 w-64 bg-sb-black border border-sb-gold-brushed/25 py-2 shadow-2xl">
+
+          <div class="nav-dropdown absolute top-full -left-4 w-[340px] bg-[#0a0a0a] border border-[#C9A962]/35 shadow-2xl p-6 space-y-1">
             <a
-              href="/corporate/"
-              class="block px-6 py-3 text-sb-gold-brushed hover:text-white text-[10px] tracking-[0.18em] uppercase border-b border-white/10 transition-colors"
+              href="/edits/gothic/"
+              class="group/item block py-2.5 border-b border-white/[0.06] transition-colors"
             >
-              Commercial Overview
+              <span class="font-serif text-[17px] text-[#C9A962] group-hover/item:text-sb-alabaster transition-colors block normal-case tracking-normal">
+                Gothic Wing Overview
+              </span>
+              <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                Black rose &amp; dark-botanical floristry
+              </span>
             </a>
+
             <a
-              href="/corporate/hotels-boutiques/"
-              class="block px-6 py-3 text-gray-200 hover:text-sb-gold-brushed text-[10px] tracking-[0.15em] uppercase transition-colors"
+              href="/edits/gothic/bouquets/"
+              class="group/item block py-2.5 border-b border-white/[0.06] transition-colors"
             >
-              Hotels &amp; Boutiques
+              <span class="font-serif text-[17px] text-sb-alabaster group-hover/item:text-[#C9A962] transition-colors block normal-case tracking-normal">
+                Gothic &amp; Black-Rose Bouquets
+              </span>
+              <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                Hand-delivered in black &amp; gold, from £120
+              </span>
             </a>
+
             <a
-              href="/corporate/spas-wellness/"
-              class="block px-6 py-3 text-gray-200 hover:text-sb-gold-brushed text-[10px] tracking-[0.15em] uppercase transition-colors"
+              href="/edits/gothic/weddings/"
+              class="group/item block py-2.5 border-b border-white/[0.06] transition-colors"
             >
-              Spas &amp; Wellness
+              <span class="font-serif text-[17px] text-sb-alabaster group-hover/item:text-[#C9A962] transition-colors block normal-case tracking-normal">
+                Gothic &amp; Dark-Romantic Weddings
+              </span>
+              <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                Bridal bouquets, arches &amp; 2027 venues
+              </span>
             </a>
+
             <a
-              href="/corporate/events/"
-              class="block px-6 py-3 text-gray-200 hover:text-sb-gold-brushed text-[10px] tracking-[0.15em] uppercase transition-colors"
+              href="/edits/gothic/installations/"
+              class="group/item block py-2.5 border-b border-white/[0.06] transition-colors"
             >
-              Events, PR &amp; Stem Bars
+              <span class="font-serif text-[17px] text-sb-alabaster group-hover/item:text-[#C9A962] transition-colors block normal-case tracking-normal">
+                Dark Venue &amp; Brand Installations
+              </span>
+              <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                Hotels, launches &amp; seasonal statements
+              </span>
+            </a>
+
+            <a
+              href="/edits/gothic/sympathy/"
+              class="group/item block pt-2.5 transition-colors"
+            >
+              <span class="font-serif text-[17px] text-sb-alabaster group-hover/item:text-[#C9A962] transition-colors block normal-case tracking-normal">
+                Dark-Velvet &amp; Alternative Sympathy
+              </span>
+              <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                Dignified non-pastel farewell tributes
+              </span>
             </a>
           </div>
         </div>
 
-        <a href="/funerals/" class="hover:text-sb-gold-brushed transition-colors whitespace-nowrap">
-          Funerals
-        </a>
+        <!-- Corporate Submenu -->
+        <div class="relative group flex items-center py-4">
+          <a
+            href="/corporate/"
+            class="nav-link-underline uppercase tracking-[0.22em] flex items-center gap-2 hover:text-[#C9A962] transition-colors whitespace-nowrap"
+          >
+            Corporate <i class="fas fa-chevron-down text-[8px] opacity-60 transition-transform duration-300 group-hover:rotate-180"></i>
+          </a>
 
-        <a href="/our-story/" class="hover:text-sb-gold-brushed transition-colors whitespace-nowrap">
+          <div class="nav-dropdown absolute top-full -left-4 w-[330px] bg-[#0a0a0a] border border-[#C9A962]/30 shadow-2xl p-6 space-y-1">
+            <a
+              href="/corporate/"
+              class="group/item block py-2.5 border-b border-white/[0.06] transition-colors"
+            >
+              <span class="font-serif text-[17px] text-[#C9A962] group-hover/item:text-sb-alabaster transition-colors block normal-case tracking-normal">
+                Commercial Overview
+              </span>
+              <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                Bespoke floral contracts across Essex &amp; London
+              </span>
+            </a>
+
+            <a
+              href="/corporate/hotels-boutiques/"
+              class="group/item block py-2.5 border-b border-white/[0.06] transition-colors"
+            >
+              <span class="font-serif text-[17px] text-sb-alabaster group-hover/item:text-[#C9A962] transition-colors block normal-case tracking-normal">
+                Hotels &amp; Boutiques
+              </span>
+              <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                Weekly reception &amp; suite rotations
+              </span>
+            </a>
+
+            <a
+              href="/corporate/spas-wellness/"
+              class="group/item block py-2.5 border-b border-white/[0.06] transition-colors"
+            >
+              <span class="font-serif text-[17px] text-sb-alabaster group-hover/item:text-[#C9A962] transition-colors block normal-case tracking-normal">
+                Spas &amp; Wellness
+              </span>
+              <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                Calm, botanical sanctuary styling
+              </span>
+            </a>
+
+            <a
+              href="/corporate/events/"
+              class="group/item block pt-2.5 transition-colors"
+            >
+              <span class="font-serif text-[17px] text-sb-alabaster group-hover/item:text-[#C9A962] transition-colors block normal-case tracking-normal">
+                Events, PR &amp; Stem Bars
+              </span>
+              <span class="text-[12px] text-[#E8E4DC]/60 normal-case tracking-normal font-light block">
+                Brand launches &amp; luxury installations
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/our-story/" class="nav-link-underline hover:text-[#C9A962] transition-colors whitespace-nowrap">
           Our Story
         </a>
       </nav>
@@ -130,7 +349,7 @@ const isDark = theme === 'dark';
       <div class="flex items-center shrink-0">
         <a
           href="/contact/"
-          class="border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-5 md:px-7 py-2.5 text-[10px] md:text-[11px] uppercase tracking-[0.22em] font-bold transition-colors duration-300 whitespace-nowrap"
+          class="border border-[#C9A962]/70 text-[#C9A962] hover:bg-[#C9A962] hover:text-sb-obsidian px-6 py-2.5 text-[11px] uppercase tracking-[0.22em] font-medium transition-colors duration-300 whitespace-nowrap"
         >
           Enquire
         </a>
@@ -143,66 +362,101 @@ const isDark = theme === 'dark';
 <!-- Mobile Navigation Drawer -->
 <div
   id="mobileMenu"
-  class="fixed inset-0 bg-sb-obsidian z-[100] transform -translate-x-full transition-transform duration-500 xl:hidden flex flex-col pt-20 px-8"
+  class="fixed inset-0 bg-sb-obsidian z-[100] transform -translate-x-full transition-transform duration-500 lg:hidden flex flex-col pt-20 px-8"
 >
   <button
     id="closeMenuBtn"
     type="button"
     aria-label="Close navigation menu"
-    class="absolute top-6 right-6 text-2xl text-sb-alabaster hover:text-sb-gold-brushed transition-colors p-2"
+    class="absolute top-6 right-6 text-2xl text-sb-alabaster hover:text-[#C9A962] transition-colors p-2"
   >
     <i class="fas fa-times"></i>
   </button>
 
   <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1 overflow-y-auto pb-12">
-    <a href="/weddings-events/" class="text-sb-alabaster hover:text-sb-gold-brushed text-xs tracking-luxury uppercase py-4 border-b border-white/10 mobile-link">
-      Weddings &amp; Events
-    </a>
-
-    <a href="/bespoke-bouquets/" class="text-sb-alabaster hover:text-sb-gold-brushed text-xs tracking-luxury uppercase py-4 border-b border-white/10 mobile-link">
-      Bespoke Bouquets
-    </a>
-
-    <a href="/edits/gothic/" class="text-sb-gold-brushed hover:text-white text-xs tracking-luxury uppercase py-4 border-b border-white/10 mobile-link">
-      The Gothic Wing
-    </a>
+    <div>
+      <button
+        type="button"
+        class="mobile-accordion-btn w-full flex justify-between items-center text-sb-alabaster hover:text-[#C9A962] font-serif text-2xl font-light py-4 border-b border-white/10"
+      >
+        <span>Services</span>
+        <i class="fas fa-chevron-down text-xs text-[#C9A962] transition-transform duration-300"></i>
+      </button>
+      <div class="mobile-accordion-content bg-white/[0.02]">
+        <a href="/weddings-events/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#E8E4DC] hover:text-[#C9A962] mobile-link border-b border-white/5">
+          Weddings &amp; Events
+        </a>
+        <a href="/bespoke-bouquets/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#E8E4DC] hover:text-[#C9A962] mobile-link border-b border-white/5">
+          Bespoke Bouquets
+        </a>
+        <a href="/funerals/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#E8E4DC] hover:text-[#C9A962] mobile-link border-b border-white/5">
+          Funerals &amp; Sympathy
+        </a>
+        <a href="/edits/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#C9A962] mobile-link">
+          The Atelier Edits
+        </a>
+      </div>
+    </div>
 
     <div>
       <button
         type="button"
-        class="mobile-accordion-btn w-full flex justify-between items-center text-sb-alabaster hover:text-sb-gold-brushed text-xs tracking-luxury uppercase py-4 border-b border-white/10"
+        class="mobile-accordion-btn w-full flex justify-between items-center text-[#C9A962] hover:text-white font-serif text-2xl font-light py-4 border-b border-white/10"
+      >
+        <span>The Gothic Wing</span>
+        <i class="fas fa-chevron-down text-xs text-[#C9A962] transition-transform duration-300"></i>
+      </button>
+      <div class="mobile-accordion-content bg-white/[0.02]">
+        <a href="/edits/gothic/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#C9A962] mobile-link border-b border-white/5">
+          Gothic Wing Overview
+        </a>
+        <a href="/edits/gothic/bouquets/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#E8E4DC] hover:text-[#C9A962] mobile-link border-b border-white/5">
+          Gothic &amp; Black-Rose Bouquets
+        </a>
+        <a href="/edits/gothic/weddings/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#E8E4DC] hover:text-[#C9A962] mobile-link border-b border-white/5">
+          Gothic &amp; Dark-Romantic Weddings
+        </a>
+        <a href="/edits/gothic/installations/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#E8E4DC] hover:text-[#C9A962] mobile-link border-b border-white/5">
+          Dark Venue &amp; Brand Installations
+        </a>
+        <a href="/edits/gothic/sympathy/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#E8E4DC] hover:text-[#C9A962] mobile-link">
+          Dark-Velvet &amp; Alternative Sympathy
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <button
+        type="button"
+        class="mobile-accordion-btn w-full flex justify-between items-center text-sb-alabaster hover:text-[#C9A962] font-serif text-2xl font-light py-4 border-b border-white/10"
       >
         <span>Corporate</span>
-        <i class="fas fa-chevron-down text-[10px] text-sb-gold-brushed transition-transform"></i>
+        <i class="fas fa-chevron-down text-xs text-[#C9A962] transition-transform duration-300"></i>
       </button>
-      <div class="mobile-accordion-content bg-white/[0.03]">
-        <a href="/corporate/" class="block py-3.5 pl-4 text-[11px] tracking-wider uppercase text-sb-gold-brushed mobile-link border-b border-white/5">
+      <div class="mobile-accordion-content bg-white/[0.02]">
+        <a href="/corporate/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#C9A962] mobile-link border-b border-white/5">
           Commercial Overview
         </a>
-        <a href="/corporate/hotels-boutiques/" class="block py-3.5 pl-4 text-[11px] tracking-wider uppercase text-gray-300 mobile-link border-b border-white/5">
+        <a href="/corporate/hotels-boutiques/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#E8E4DC] hover:text-[#C9A962] mobile-link border-b border-white/5">
           Hotels &amp; Boutiques
         </a>
-        <a href="/corporate/spas-wellness/" class="block py-3.5 pl-4 text-[11px] tracking-wider uppercase text-gray-300 mobile-link border-b border-white/5">
+        <a href="/corporate/spas-wellness/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#E8E4DC] hover:text-[#C9A962] mobile-link border-b border-white/5">
           Spas &amp; Wellness
         </a>
-        <a href="/corporate/events/" class="block py-3.5 pl-4 text-[11px] tracking-wider uppercase text-gray-300 mobile-link">
+        <a href="/corporate/events/" class="block py-3.5 pl-4 text-xs tracking-[0.18em] uppercase text-[#E8E4DC] hover:text-[#C9A962] mobile-link">
           Events, PR &amp; Stem Bars
         </a>
       </div>
     </div>
 
-    <a href="/funerals/" class="text-sb-alabaster hover:text-sb-gold-brushed text-xs tracking-luxury uppercase py-4 border-b border-white/10 mobile-link">
-      Funerals
-    </a>
-
-    <a href="/our-story/" class="text-sb-alabaster hover:text-sb-gold-brushed text-xs tracking-luxury uppercase py-4 border-b border-white/10 mobile-link">
+    <a href="/our-story/" class="text-sb-alabaster hover:text-[#C9A962] font-serif text-2xl font-light py-4 border-b border-white/10 mobile-link">
       Our Story
     </a>
 
-    <div class="pt-6">
+    <div class="pt-8">
       <a
         href="/contact/"
-        class="block w-full text-center bg-sb-gold-brushed text-sb-obsidian py-4 text-xs tracking-luxury uppercase font-bold mobile-link"
+        class="block w-full text-center bg-[#C9A962] text-sb-obsidian py-4 text-xs tracking-[0.22em] uppercase font-medium mobile-link"
       >
         Enquire
       </a>
@@ -230,13 +484,53 @@ const isDark = theme === 'dark';
       document.body.style.overflow = menu.classList.contains('-translate-x-full') ? '' : 'hidden';
     };
 
-    btn?.addEventListener('click', toggleDrawer);
-    close?.addEventListener('click', closeDrawer);
-    links.forEach((l) => l.addEventListener('click', closeDrawer));
-    accs.forEach((a) =>
+    if (btn && btn.dataset.bound !== 'true') {
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', toggleDrawer);
+    }
+    if (close && close.dataset.bound !== 'true') {
+      close.dataset.bound = 'true';
+      close.addEventListener('click', closeDrawer);
+    }
+    links.forEach((l) => {
+      if (l.dataset.bound === 'true') return;
+      l.dataset.bound = 'true';
+      l.addEventListener('click', closeDrawer);
+    });
+    accs.forEach((a) => {
+      if (a.dataset.bound === 'true') return;
+      a.dataset.bound = 'true';
       a.addEventListener('click', function () {
         this.classList.toggle('active');
-      })
-    );
+      });
+    });
+
+    const previewTriggers = document.querySelectorAll('[data-service-preview]');
+    const previewLayers = document.querySelectorAll('[data-preview-layer]');
+    const previewCaption = document.getElementById('servicePreviewCaption');
+    const previewLink = document.getElementById('servicePreviewLink');
+
+    const setServicePreview = (trigger) => {
+      const key = trigger.getAttribute('data-preview-key');
+      const caption = trigger.getAttribute('data-preview-caption');
+      const href = trigger.getAttribute('data-preview-href');
+      if (!key) return;
+
+      previewLayers.forEach((layer) => {
+        const isMatch = layer.getAttribute('data-preview-layer') === key;
+        layer.classList.toggle('opacity-100', isMatch);
+        layer.classList.toggle('opacity-0', !isMatch);
+      });
+
+      if (previewCaption && caption) previewCaption.textContent = caption;
+      if (previewLink && href) previewLink.setAttribute('href', href);
+    };
+
+    previewTriggers.forEach((trigger) => {
+      if (trigger.dataset.bound === 'true') return;
+      trigger.dataset.bound = 'true';
+      trigger.addEventListener('mouseenter', () => setServicePreview(trigger));
+      trigger.addEventListener('focus', () => setServicePreview(trigger));
+    });
   });
 </script>

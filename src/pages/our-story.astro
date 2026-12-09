@@ -12,14 +12,14 @@ import Layout from '../layouts/Layout.astro';
       <img
         src="/images/story-mother-daughter.jpg"
         alt="Sonja Rajnovic and Biljana Stevens at their Romford floral studio"
-        class="w-full h-full object-cover opacity-60"
+        class="w-full h-full object-cover opacity-85"
         loading="eager"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian via-black/60 to-black/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian/90 via-black/40 to-black/25"></div>
     </div>
 
     <div class="relative z-10 container mx-auto px-6 py-24 max-w-4xl text-center">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
+      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
         Romford Private Studio &bull; Essex &amp; London
       </span>
       <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8">
@@ -42,7 +42,7 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-8">
             Built From Passion, Proven by the Work
           </h2>
-          <div class="space-y-5 text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed">
+          <div class="space-y-5 text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
             <p>
               SB Floristry began not as a corporate business plan, but as a leap of faith. After years working as a legal secretary, Biljana made the decision to step away from the desk to raise her son, Leo, and build a creative life alongside her mother, Sonja.
             </p>
@@ -53,7 +53,7 @@ import Layout from '../layouts/Layout.astro';
         </div>
 
         <div class="lg:col-span-5 reveal" style="transition-delay: 120ms;">
-          <div class="aspect-[4/5] overflow-hidden border border-sb-charcoal/10 bg-white">
+          <div class="aspect-[4/5] overflow-hidden border border-sb-charcoal/10 bg-white reveal-image">
             <img
               src="/images/story-arranging.jpg"
               alt="Fresh seasonal stems prepared on the SB Floristry studio bench"
@@ -76,62 +76,99 @@ import Layout from '../layouts/Layout.astro';
         <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
           Why Our Two Styles Work Better Together
         </h2>
-        <p class="text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed">
+        <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
           Most florists lean strictly one way—either soft and classic, or sharp and contemporary. Because there are two of us at the bench, SB Floristry naturally spans both worlds.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
-        <!-- Sonja Rajnovic -->
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <!-- Studio Portrait Slot: Individual working portrait of Sonja Rajnovic at the studio bench -->
-          <div class="aspect-[16/10] overflow-hidden mb-8 border border-sb-charcoal/10 bg-sb-linen">
-            <img
-              src="/images/product-essex-rose.jpg"
-              alt="Sonja Rajnovic classic romantic floral style"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
-            Sonja Rajnovic — Co-Founder &amp; Floral Designer
-          </h3>
-          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-6">
-            Style Signature: Classic Romance, Garden Abundance &amp; Soft Luxury
-          </p>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            With formal floristry training and a lifelong instinct for natural elegance, Sonja is the heart of our classic, romantic work. She is drawn to generous, overflowing silhouettes—heavy-headed garden roses, lush seasonal peonies, airy foliage, and layered pastel or jewel palettes that feel timeless and deeply personal. Whether crafting a bridal bouquet or an abundant funeral wreath, Sonja brings patience, grace, and classical balance to every stem.
-          </p>
-        </article>
+      <div class="bg-sb-alabaster border border-sb-charcoal/10 reveal">
+        <!-- Unified Studio Portrait with Editorial Spotlight -->
+        <div class="relative h-[280px] sm:h-[340px] md:h-[400px] overflow-hidden bg-sb-obsidian reveal-image">
+          <img
+            src="/images/founders-studio.jpg"
+            alt="Biljana Stevens (left) and Sonja Rajnovic (right) in the SB Floristry Romford studio"
+            class="w-full h-full object-cover object-[center_28%] transition-transform duration-700"
+            loading="lazy"
+          />
+          <!-- Spotlight overlays: dim the opposite side when a founder profile is hovered/focused -->
+          <div
+            id="spotlight-dim-left"
+            class="pointer-events-none absolute inset-0 bg-gradient-to-r from-sb-obsidian/65 via-sb-obsidian/30 to-transparent opacity-0 transition-opacity duration-500"
+          ></div>
+          <div
+            id="spotlight-dim-right"
+            class="pointer-events-none absolute inset-0 bg-gradient-to-l from-sb-obsidian/65 via-sb-obsidian/30 to-transparent opacity-0 transition-opacity duration-500"
+          ></div>
+        </div>
 
-        <!-- Biljana Stevens -->
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 100ms;">
-          <!-- Studio Portrait Slot: Individual working portrait of Biljana Stevens at the studio bench -->
-          <div class="aspect-[16/10] overflow-hidden mb-8 border border-sb-charcoal/10 bg-sb-obsidian">
-            <img
-              src="/images/gallery-1.jpg"
-              alt="Biljana Stevens sculptural and dark botanical floral style"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
-            Biljana Stevens — Co-Founder &amp; Floral Designer
-          </h3>
-          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-6">
-            Style Signature: Dark Botanicals, Architectural Scale &amp; Studio Precision
-          </p>
-          <p class="text-[#2A2A2A] font-light leading-relaxed mb-6">
-            Biljana brings two things that rarely sit under the same roof: an unapologetic instinct for dark, editorial floristry and the calm, detail-driven organisation honed during her years as a legal secretary. Leading our Gothic Wing, she thrives on deep textures, velvety black roses, sleek black calla lilies, and bold statement bouquets—while making sure every venue schedule, delivery window, and client brief runs like clockwork.
-          </p>
-          <a
-            href="/edits/gothic/"
-            class="inline-flex items-center text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-sb-gold-brushed transition-colors"
+        <!-- Seamless Two-Column Magazine Spread -->
+        <div class="grid grid-cols-1 md:grid-cols-2 border-t border-sb-charcoal/10 divide-y md:divide-y-0 md:divide-x divide-sb-charcoal/10">
+          <!-- Biljana Stevens (Left) -->
+          <article
+            data-founder="biljana"
+            tabindex="0"
+            class="p-8 md:p-12 transition-colors duration-300 hover:bg-white/70 focus:outline-none focus:bg-white/70 cursor-default"
           >
-            Explore Biljana’s Dark-Botanical Work in The Gothic Wing &rarr;
-          </a>
-        </article>
+            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
+              Biljana Stevens — Co-Founder &amp; Floral Designer
+            </h3>
+            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-6">
+              Style Signature: Dark Botanicals, Architectural Scale &amp; Studio Precision
+            </p>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
+              Biljana brings two things that rarely sit under the same roof: an unapologetic instinct for dark, editorial floristry and the calm, detail-driven organisation honed during her years as a legal secretary. Leading our Gothic Wing, she thrives on deep textures, velvety black roses, sleek black calla lilies, and bold statement bouquets—while making sure every venue schedule, delivery window, and client brief runs like clockwork.
+            </p>
+            <a
+              href="/edits/gothic/"
+              class="inline-flex items-center text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-sb-gold-brushed transition-colors"
+            >
+              Explore Biljana’s Black-Rose &amp; Gothic Florals &rarr;
+            </a>
+          </article>
+
+          <!-- Sonja Rajnovic (Right) -->
+          <article
+            data-founder="sonja"
+            tabindex="0"
+            class="p-8 md:p-12 transition-colors duration-300 hover:bg-white/70 focus:outline-none focus:bg-white/70 cursor-default"
+          >
+            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
+              Sonja Rajnovic — Co-Founder &amp; Floral Designer
+            </h3>
+            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-6">
+              Style Signature: Classic Romance, Garden Abundance &amp; Soft Luxury
+            </p>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              With formal floristry training and a lifelong instinct for natural elegance, Sonja is the heart of our classic, romantic work. She is drawn to generous, overflowing silhouettes—heavy-headed garden roses, lush seasonal peonies, airy foliage, and layered pastel or jewel palettes that feel timeless and deeply personal. Whether crafting a bridal bouquet or an abundant funeral wreath, Sonja brings patience, grace, and classical balance to every stem.
+            </p>
+          </article>
+        </div>
       </div>
+
+      <script>
+        function initFounderSpotlight() {
+          const dimLeft = document.getElementById('spotlight-dim-left');
+          const dimRight = document.getElementById('spotlight-dim-right');
+          const cards = document.querySelectorAll('[data-founder]');
+          if (!dimLeft || !dimRight || !cards.length) return;
+
+          const setSpotlight = (founder: string | null) => {
+            dimLeft.style.opacity = founder === 'sonja' ? '1' : '0';
+            dimRight.style.opacity = founder === 'biljana' ? '1' : '0';
+          };
+
+          cards.forEach((card) => {
+            const founder = card.getAttribute('data-founder');
+            card.addEventListener('mouseenter', () => setSpotlight(founder));
+            card.addEventListener('mouseleave', () => setSpotlight(null));
+            card.addEventListener('focusin', () => setSpotlight(founder));
+            card.addEventListener('focusout', () => setSpotlight(null));
+          });
+        }
+
+        document.addEventListener('DOMContentLoaded', initFounderSpotlight);
+        document.addEventListener('astro:page-load', initFounderSpotlight);
+      </script>
     </div>
   </section>
 
@@ -149,37 +186,33 @@ import Layout from '../layouts/Layout.astro';
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            01. Luxury Stems Only, Zero Cheap Fillers
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Luxury Stems Only, Zero Cheap Fillers</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             We source premium, heavy-headed seasonal flowers directly from specialist growers and wholesalers for every order. We never pad arrangements out with inexpensive carnations or generic supermarket fillers unless a client specifically asks for them.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            02. Creative Freedom, Guided by Your Brief
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Creative Freedom, Guided by Your Brief</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             We do our finest work when you share your colour palette, budget, and a few inspiration images—then trust us to select the most striking stems on the market that week. No rigid catalogues, and no two pieces ever repeated.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            03. Signature Black &amp; Gold Presentation
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Signature Black &amp; Gold Presentation</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Every bespoke bouquet leaves our Romford studio conditioned in water, wrapped in matte-black paper, and carried in a structured black studio bag sealed with our shiny gold logo—ready to make an impression the moment it arrives.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            04. Personal Care From First Message to Final Placement
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">04</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Personal Care From First Message to Final Placement</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             You will never be passed to a call centre or a junior production line. Sonja and Biljana read every enquiry, condition every stem, and personally inspect every bouquet, installation, and sympathy tribute before it leaves the studio.
           </p>
         </div>
@@ -196,7 +229,7 @@ import Layout from '../layouts/Layout.astro';
       <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-8">
         From Signature Bouquets to Sweeping Venue Installations
       </h2>
-      <div class="space-y-5 text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed mb-12">
+      <div class="space-y-5 text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed mb-12">
         <p>
           Over the past two years, our proudest moments have come from the pieces clients still talk about—from oversized, deep-purple statement bouquets and velvety gothic commissions to deeply personal luxury funeral wreaths and event styling at local venues including Maylands Golf Club.
         </p>
@@ -222,7 +255,7 @@ import Layout from '../layouts/Layout.astro';
   <!-- Section 6: Closing Consultation Band -->
   <section class="py-24 bg-sb-obsidian text-sb-alabaster border-t border-sb-gold-brushed/25">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
+      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
         Begin Your Commission
       </span>
       <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6">

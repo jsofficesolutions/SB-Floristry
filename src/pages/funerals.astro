@@ -26,7 +26,7 @@ import Layout from '../layouts/Layout.astro';
       <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal text-sb-charcoal leading-[1.12] mb-8">
         Dignified Funeral Flowers, Crafted With Quiet Care
       </h1>
-      <p class="text-base md:text-xl text-[#2A2A2A] font-light leading-relaxed max-w-3xl mx-auto mb-10">
+      <p class="text-base md:text-xl text-[#2A2A2A] font-normal leading-relaxed max-w-3xl mx-auto mb-10">
         Choosing flowers to honour someone you love is deeply personal. From our Romford studio, mother-and-daughter florists Sonja and Biljana offer warm, unhurried guidance and hand-crafted seasonal tributes—liaising directly with your chosen funeral director.
       </p>
 
@@ -37,7 +37,7 @@ import Layout from '../layouts/Layout.astro';
         >
           Arrange a Gentle Consultation
         </a>
-        <p class="text-sm text-[#2A2A2A] font-light">
+        <p class="text-sm text-[#2A2A2A] font-normal">
           Prefer to speak with us? Call our studio on <a href="tel:07712707849" class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4 hover:text-sb-gold-brushed transition-colors">07712 707 849</a>.
         </p>
       </div>
@@ -54,7 +54,7 @@ import Layout from '../layouts/Layout.astro';
         <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6">
           A Thoughtful Alternative to Standard Catalogue Tributes
         </h2>
-        <div class="space-y-5 text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed">
+        <div class="space-y-5 text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
           <p>
             When you are saying goodbye to someone dear, standard catalogue arrangements can often feel impersonal. At SB Floristry, every sympathy tribute is designed from scratch to reflect the life, character, and favourite colours of your loved one.
           </p>
@@ -69,7 +69,7 @@ import Layout from '../layouts/Layout.astro';
           <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
             Unhurried Guidance
           </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Speak directly with <a href="/our-story/" class="text-sb-charcoal underline decoration-sb-gold-brushed/70 underline-offset-4 hover:text-sb-gold-brushed transition-colors">Sonja or Biljana</a>—never a call centre or automated ordering portal.
           </p>
         </div>
@@ -78,7 +78,7 @@ import Layout from '../layouts/Layout.astro';
           <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
             Finest Seasonal Stems
           </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Abundant, natural-looking tributes crafted with luxury blooms and textured foliage.
           </p>
         </div>
@@ -87,7 +87,7 @@ import Layout from '../layouts/Layout.astro';
           <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
             Direct Funeral Director Liaison
           </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             We coordinate timings and delivery directly with your chosen funeral home so you have one less detail to manage.
           </p>
         </div>
@@ -106,68 +106,139 @@ import Layout from '../layouts/Layout.astro';
         <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
           Bespoke Tributes, Tailored to Your Loved One
         </h2>
-        <p class="text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed">
+        <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
           Every design can be tailored to a meaningful colour palette—from classic soft whites and greenery to rich woodland tones, pastels, or vibrant garden shades.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-14">
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
-            01. Coffin &amp; Casket Sprays
-          </h3>
-          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-5">
-            Guide: From £195
-          </p>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Abundant, double-ended sprays designed to rest gracefully along the length of the coffin or casket. Available in varying lengths to suit your service, tailored with your loved one’s favourite blooms and natural trailing foliage.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
+          <!-- Studio Image Slot: Double-ended luxury seasonal coffin spray -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/collection-sympathy.jpg"
+              alt="Double-ended seasonal coffin and casket floral spray"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">Coffin &amp; Casket Sprays</h3>
+            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5">
+              Guide: From £195
+            </p>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Abundant, double-ended sprays designed to rest gracefully along the length of the coffin or casket. Available in varying lengths to suit your service, tailored with your loved one’s favourite blooms and natural trailing foliage.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
-            02. Luxury Wreaths &amp; Hearts
-          </h3>
-          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-5">
-            Guide: From £85
-          </p>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Hand-crafted circular wreaths and heart-shaped tributes built with layered seasonal flowers and lush foliage. Designed to feel generous, soft, and organic—honouring enduring love with quiet beauty.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
+          <!-- Studio Image Slot: Organic luxury floral sympathy wreath or heart -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/product-pure-elegance.jpg"
+              alt="Hand-crafted luxury sympathy wreath and heart floral tribute"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">Luxury Wreaths &amp; Hearts</h3>
+            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5">
+              Guide: From £85
+            </p>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Hand-crafted circular wreaths and heart-shaped tributes built with layered seasonal flowers and lush foliage. Designed to feel generous, soft, and organic—honouring enduring love with quiet beauty.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
-            03. Sympathy Sheaves, Posies &amp; Baskets
-          </h3>
-          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-5">
-            Guide: From £65
-          </p>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Tied floral sheaves for the service, delicate posies for family members to place, or thoughtful seasonal arrangements sent directly to a grieving family’s home with a handwritten card.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
+          <!-- Studio Image Slot: Hand-tied sympathy sheaf and family posy -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/editorial/services-bouquets-romantic.jpg"
+              alt="Hand-tied sympathy floral sheaf and family posy"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">Sympathy Sheaves, Posies &amp; Baskets</h3>
+            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5">
+              Guide: From £65
+            </p>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Tied floral sheaves for the service, delicate posies for family members to place, or thoughtful seasonal arrangements sent directly to a grieving family’s home with a handwritten card.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">
-            04. Bespoke Personal Tributes
-          </h3>
-          <p class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed mb-5">
-            Guide: Price on Application
-          </p>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Personalised floral lettering (such as MUM, DAD, or a loved one’s name), woodland and meadow-style tributes, or custom designs incorporating meaningful colours, herbs, and garden blooms that reflect their passions.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
+          <!-- Studio Image Slot: Bespoke woodland or personal sympathy tribute -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/gallery-4.jpg"
+              alt="Bespoke personal and woodland sympathy floral tribute"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">04</span>
+            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">Bespoke Personal Tributes</h3>
+            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5">
+              Guide: Price on Application
+            </p>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Personalised floral lettering (such as MUM, DAD, or a loved one’s name), woodland and meadow-style tributes, or custom designs incorporating meaningful colours, herbs, and garden blooms that reflect their passions.
+            </p>
+          </div>
         </article>
       </div>
 
-      <div class="text-center reveal">
+      <div class="text-center mb-14 reveal">
         <a
           href="#sympathy-enquiry"
           class="inline-block border border-sb-charcoal text-sb-charcoal hover:bg-sb-charcoal hover:text-sb-alabaster px-9 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
         >
           Not sure what feels right? Talk Through Your Ideas With Us &darr;
         </a>
+      </div>
+
+      <!-- Dignified Deep-Velvet / Non-Traditional Tributes Banner -->
+      <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/40 grid grid-cols-1 md:grid-cols-12 items-center overflow-hidden reveal">
+        <div class="md:col-span-4 h-52 md:h-full min-h-[200px] bg-black">
+          <img
+            src="/images/editorial/gothic-sympathy-tribute.jpg"
+            alt="Dignified deep crimson, black rose, and rosemary coffin spray with matte black satin ribbon"
+            class="w-full h-full object-cover opacity-90"
+            loading="lazy"
+          />
+        </div>
+        <div class="md:col-span-8 p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <span class="text-[#C9A962] text-[10px] tracking-[0.28em] uppercase font-bold mb-2 block">
+              The Gothic Wing &bull; Deep-Velvet &amp; Non-Traditional Tributes
+            </span>
+            <h3 class="font-serif text-2xl md:text-3xl font-light text-sb-alabaster mb-2.5">
+              Honouring a Loved One Who Never Suited Pastels?
+            </h3>
+            <p class="text-[#E8E4DC] font-light text-sm md:text-base leading-relaxed">
+              We craft deeply dignified coffin sprays, wreaths, and sheaves in velvety black roses, deep claret, and dark foliage to reflect their true individuality.
+            </p>
+          </div>
+          <a
+            href="/edits/gothic/sympathy/"
+            class="shrink-0 w-fit border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-7 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          >
+            View Dark-Velvet Tributes &rarr;
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -186,28 +257,25 @@ import Layout from '../layouts/Layout.astro';
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
         <div class="border-t border-sb-gold-brushed pt-6 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            01. A Quiet Conversation
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">A Quiet Conversation</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Call us on <a href="tel:07712707849" class="text-sb-charcoal font-normal underline decoration-sb-gold-brushed underline-offset-4">07712 707 849</a> or send a short note below with the service date and any colours or flowers you have in mind. There is no pressure to have every detail decided.
           </p>
         </div>
 
         <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 100ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            02. Personal Studio Craft
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Personal Studio Craft</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             We source fresh, premium seasonal blooms specifically for your tribute and craft every piece by hand at our Romford studio, attaching your personal message on a handwritten card.
           </p>
         </div>
 
         <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 200ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            03. Respectful, Punctual Delivery
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Respectful, Punctual Delivery</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             We contact your funeral director directly to confirm arrival times and deliver your flowers in person ahead of the service, ensuring everything is placed with care.
           </p>
         </div>
@@ -225,7 +293,7 @@ import Layout from '../layouts/Layout.astro';
         <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
           Arrange a Sympathy Consultation
         </h2>
-        <p class="text-[#2A2A2A] font-light leading-relaxed">
+        <p class="text-[#2A2A2A] font-normal leading-relaxed">
           Share as much or as little as you feel able to below. Sonja or Biljana will respond gently within 24 hours—or call us directly on <a href="tel:07712707849" class="text-sb-charcoal font-normal underline decoration-sb-gold-brushed underline-offset-4">07712 707 849</a> during studio hours (Mon–Fri 9am–5pm, Sat 9am–2pm).
         </p>
       </div>
@@ -315,7 +383,7 @@ import Layout from '../layouts/Layout.astro';
           <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
             Tribute Type (Optional)
           </span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#2A2A2A] font-light">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#2A2A2A] font-normal">
             {[
               'Coffin / Casket Spray',
               'Luxury Wreath or Heart',
@@ -359,7 +427,7 @@ import Layout from '../layouts/Layout.astro';
           </button>
         </div>
 
-        <p class="text-xs text-[#2A2A2A] font-light leading-relaxed border-t border-sb-charcoal/10 pt-5">
+        <p class="text-xs text-[#2A2A2A] font-normal leading-relaxed border-t border-sb-charcoal/10 pt-5">
           No payment is required now. Once we have spoken and agreed on the design, we will send a simple, private payment link so you can confirm at your own pace.
         </p>
       </form>
@@ -375,7 +443,7 @@ import Layout from '../layouts/Layout.astro';
       <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-5">
         Direct Delivery to Funeral Directors &amp; Homes
       </h2>
-      <p class="text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed">
+      <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
         From our Romford studio, we deliver funeral tributes directly to independent funeral directors, chapels of rest, and family homes across Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Chelmsford, Epping, Loughton, and wider Greater London.
       </p>
     </div>
@@ -398,7 +466,7 @@ import Layout from '../layouts/Layout.astro';
           <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
             How much notice do you need for funeral flowers?
           </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Where possible, 5 to 7 days’ notice allows us to order specific luxury blooms directly from our growers. However, we understand that funeral arrangements often move quickly—please call us on <a href="tel:07712707849" class="text-sb-charcoal font-normal underline decoration-sb-gold-brushed underline-offset-4">07712 707 849</a> even at shorter notice, and we will always do our utmost to help.
           </p>
         </div>
@@ -407,7 +475,7 @@ import Layout from '../layouts/Layout.astro';
           <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
             Do you deliver directly to the funeral director?
           </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Yes. Simply share the name and branch of your funeral director along with the name of your loved one and the date of the service. We will liaise with them directly to ensure timely, respectful delivery.
           </p>
         </div>
@@ -416,7 +484,7 @@ import Layout from '../layouts/Layout.astro';
           <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
             Can you create tributes using natural, foam-free mechanics?
           </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Yes. Many families prefer natural, eco-conscious tributes such as tied sheaves or moss-based wreaths. Let us know if you have a preference—particularly for woodland or natural burial grounds—and we will design accordingly.
           </p>
         </div>
@@ -425,7 +493,7 @@ import Layout from '../layouts/Layout.astro';
           <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
             Can I include a personal handwritten message?
           </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Of course. Every tribute includes a quality card neatly handwritten with your personal words, securely attached before delivery.
           </p>
         </div>

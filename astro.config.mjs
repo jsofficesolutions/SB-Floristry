@@ -32,6 +32,7 @@ export default defineConfig({
       // Exclude noindex utility/legal pages and legacy paths; keep /trade/funeral-directors indexed
       filter: (page) =>
         !page.includes('/client-payment') &&
+        !page.includes('/studio') &&
         !page.includes('/privacy-policy') &&
         !page.includes('/terms') &&
         !page.includes('/success') &&

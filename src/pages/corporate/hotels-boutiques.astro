@@ -11,12 +11,12 @@ import Layout from '../../layouts/Layout.astro';
   <section class="relative min-h-[75vh] flex items-center overflow-hidden bg-sb-obsidian text-sb-alabaster">
     <div class="absolute inset-0">
       <img
-        src="/images/gallery-2.jpg"
-        alt="Weekly hotel reception and boutique retail floral installations"
-        class="w-full h-full object-cover hero-zoom opacity-70"
+        src="/images/editorial/corporate-hotels-hero.jpg"
+        alt="Sculptural luxury floral arrangement on a stone hotel reception desk by SB Floristry"
+        class="w-full h-full object-cover hero-zoom opacity-85"
         loading="eager"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian via-black/60 to-black/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian/90 via-black/40 to-black/25"></div>
     </div>
 
     <div class="relative z-10 container mx-auto px-6 py-24 max-w-5xl text-center">
@@ -26,7 +26,7 @@ import Layout from '../../layouts/Layout.astro';
         <span class="text-sb-gold-brushed">Hotels &amp; Boutiques</span>
       </nav>
 
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
+      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
         Hospitality &amp; Luxury Retail &bull; Essex &amp; London
       </span>
       <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8">
@@ -62,7 +62,7 @@ import Layout from '../../layouts/Layout.astro';
         <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6">
           Designed Around Your Space, Lighting, and Footfall
         </h2>
-        <div class="space-y-5 text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed">
+        <div class="space-y-5 text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
           <p>
             Guests and shoppers notice tired flowers immediately. Wilting petals on a reception desk or generic supermarket bunches on a boutique counter undermine the care you have put into the rest of your interior.
           </p>
@@ -75,28 +75,28 @@ import Layout from '../../layouts/Layout.astro';
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Quiet-Hours Changeovers</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             Scheduled before breakfast service or store opening so your guests are never disturbed.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 80ms;">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Vessel Loan Included</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             We supply ceramic, stoneware, or glass vessels matched to your interior and swap them cleanly each week.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 160ms;">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">7-Day Stem Longevity</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             Conditioned architectural blooms chosen to hold their structure in warm lobbies and bright retail windows.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 240ms;">
           <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Simple Monthly Invoicing</h3>
-          <p class="text-sm text-[#2A2A2A] font-light leading-relaxed">
+          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
             Clear account terms and direct studio contact with Biljana and Sonja.
           </p>
         </div>
@@ -117,53 +117,111 @@ import Layout from '../../layouts/Layout.astro';
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-14">
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            01. Hotel Lobbies, Receptions &amp; Concierge Desks
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Tall, sculptural focal arrangements that anchor your entrance without blocking sightlines or desk space. We balance height, seasonal movement, and lasting blooms so your lobby feels welcoming from Monday morning through Sunday evening.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
+          <!-- Studio Image Slot: Tall sculptural hotel lobby reception arrangement -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/editorial/home-lookbook-installations.jpg"
+              alt="Grand townhouse and hotel lobby floral installation by SB Floristry"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Hotel Lobbies, Receptions &amp; Concierge Desks</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Tall, sculptural focal arrangements that anchor your entrance without blocking sightlines or desk space. We balance height, seasonal movement, and lasting blooms so your lobby feels welcoming from Monday morning through Sunday evening.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            02. Luxury Boutiques, Showrooms &amp; Window Displays
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Refined counter pieces, fitting-room accents, and seasonal window installations for independent boutiques, jewellers, bridal ateliers, and interior showrooms. Styled to complement your merchandise and colour stories without overpowering them.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
+          <!-- Studio Image Slot: Luxury boutique retail counter or showroom floral display -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/editorial/home-lookbook-arrangements.jpg"
+              alt="Sculptural boutique showroom arrangement in a dark stoneware urn on a travertine plinth"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Luxury Boutiques, Showrooms &amp; Window Displays</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Refined counter pieces, fitting-room accents, and seasonal window installations for independent boutiques, jewellers, bridal ateliers, and interior showrooms. Styled to complement your merchandise and colour stories without overpowering them.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            03. Dining Rooms, Bars &amp; Private Suites
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Low, considered bud-vase groupings for fine-dining tables, statement bar-end florals, and bespoke welcome bouquets for VIP guest suites—designed to sit comfortably alongside glassware and table service.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
+          <!-- Studio Image Slot: Fine-dining bud vases and hotel bar florals -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/editorial/services-weddings-tablescape.jpg"
+              alt="Fine-dining restaurant tablescape and hotel bar floral accents"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Dining Rooms, Bars &amp; Private Suites</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Low, considered bud-vase groupings for fine-dining tables, statement bar-end florals, and bespoke welcome bouquets for VIP guest suites—designed to sit comfortably alongside glassware and table service.
+            </p>
+          </div>
         </article>
 
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-            04. Seasonal Entrance &amp; Staircase Installations
-          </h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
-            Looking to mark a change of season or draw footfall from the street? We design full entrance arches, sweeping staircase installations, and dramatic foyer statements built securely on-site and cleared down cleanly when the season turns.
-          </p>
+        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
+          <!-- Studio Image Slot: Seasonal boutique entrance arch or hotel staircase installation -->
+          <div class="aspect-[16/10] overflow-hidden reveal-image">
+            <img
+              src="/images/editorial/services-weddings-hero.jpg"
+              alt="Seasonal hotel staircase and entrance floral installation"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-8 md:p-10">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">04</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Seasonal Entrance &amp; Staircase Installations</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed">
+              Looking to mark a change of season or draw footfall from the street? We design full entrance arches, sweeping staircase installations, and dramatic foyer statements built securely on-site and cleared down cleanly when the season turns.
+            </p>
+          </div>
         </article>
       </div>
 
-      <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/40 px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4 reveal">
-        <p class="text-sm md:text-base font-light text-[#E8E4DC]">
-          <strong class="text-sb-gold-brushed font-bold uppercase tracking-wider text-xs mr-2">Editorial Note:</strong> Want a bold autumn/winter window display or moody velvet-and-noir lobby installation?
-        </p>
-        <a
-          href="/edits/gothic/"
-          class="text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed border-b border-sb-gold-brushed pb-0.5 hover:text-white transition-colors shrink-0"
-        >
-          Explore The Gothic Wing &rarr;
-        </a>
+      <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/40 grid grid-cols-1 md:grid-cols-12 items-center overflow-hidden reveal">
+        <div class="md:col-span-3 h-48 md:h-full min-h-[180px] bg-black">
+          <img
+            src="/images/editorial/gothic-installations-venue.jpg"
+            alt="Moody dark-botanical hotel lobby and staircase urn display"
+            class="w-full h-full object-cover opacity-90"
+            loading="lazy"
+          />
+        </div>
+        <div class="md:col-span-9 p-7 md:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div>
+            <span class="text-[#C9A962] text-[10px] tracking-[0.28em] uppercase font-bold block mb-1.5">
+              The Gothic Wing &bull; Hospitality &amp; Retail
+            </span>
+            <h3 class="font-serif text-2xl text-sb-alabaster font-light mb-1.5">
+              Moody Hotel Lobbies &amp; Autumn/Winter Window Displays
+            </h3>
+            <p class="text-sm font-light text-[#E8E4DC]/85">
+              Architectural dark-botanical urns, black calla lilies, and deep claret blooms styled for luxury hotels and boutiques.
+            </p>
+          </div>
+          <a
+            href="/edits/gothic/installations/"
+            class="shrink-0 w-fit border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-6 py-3 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          >
+            View Gothic Installations &rarr;
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -183,22 +241,25 @@ import Layout from '../../layouts/Layout.astro';
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
         <div class="bg-white border border-sb-charcoal/10 p-8 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">01. On-Site Walkthrough</h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">On-Site Walkthrough</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             We visit your hotel or boutique to measure reception desks and plinths, check natural light and air-conditioning vents, and agree on your colour palette and vessel finishes.
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 100ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">02. Tailored Weekly Proposal</h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Tailored Weekly Proposal</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             We send a straightforward proposal outlining placement locations, vessel styles, rotation day, and transparent monthly pricing (weekly accounts start from £100 per week).
           </p>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 200ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">03. Clean Weekly Swaps</h3>
-          <p class="text-[#2A2A2A] font-light leading-relaxed">
+          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Clean Weekly Swaps</h3>
+          <p class="text-[#2A2A2A] font-normal leading-relaxed">
             Every week, we arrive at your agreed quiet window, remove the previous vessel, place your freshly conditioned arrangement, and leave zero mess behind.
           </p>
         </div>
@@ -215,11 +276,11 @@ import Layout from '../../layouts/Layout.astro';
       <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-5">
         Serving Local Venues &amp; London Addresses
       </h2>
-      <p class="text-[#2A2A2A] font-light text-base md:text-lg leading-relaxed mb-10">
+      <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed mb-10">
         From our Romford studio, we manage weekly hotel and boutique accounts across Romford, Brentwood, Chigwell, Chelmsford, Epping, Loughton, Canary Wharf, the City of London, and Central London.
       </p>
 
-      <div class="space-y-3 text-sm text-[#2A2A2A] font-light">
+      <div class="space-y-3 text-sm text-[#2A2A2A] font-normal">
         <p>
           Also styling a hotel spa or treatment wing? <a href="/corporate/spas-wellness/" class="text-sb-charcoal font-bold border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">Explore Spas &amp; Wellness &rarr;</a>
         </p>
@@ -233,7 +294,7 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Section 6: Closing Consultation Band -->
   <section class="py-24 bg-sb-obsidian text-sb-alabaster border-t border-sb-gold-brushed/25">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
+      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
         Start Your Account
       </span>
       <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6">

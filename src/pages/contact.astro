@@ -17,7 +17,7 @@ import Layout from '../layouts/Layout.astro';
       <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-charcoal leading-[1.08] mb-6">
         Start Your Floral Enquiry
       </h1>
-      <p class="text-base md:text-xl text-[#2A2A2A] font-light leading-relaxed max-w-3xl mx-auto">
+      <p class="text-base md:text-xl text-[#2A2A2A] font-normal leading-relaxed max-w-3xl mx-auto">
         Whether you are planning a 2027 wedding, commissioning a bespoke or gothic bouquet, arranging a sympathy tribute, or styling a commercial venue, share the essentials below. Biljana and Sonja read every message personally.
       </p>
     </div>
@@ -33,7 +33,7 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-4">
             Tell Us What You Have in Mind
           </h2>
-          <p class="text-[#2A2A2A] font-light leading-relaxed mb-10 text-base md:text-lg">
+          <p class="text-[#2A2A2A] font-normal leading-relaxed mb-10 text-base md:text-lg">
             You do not need every stem decided before getting in touch. Share your date, postcode or venue, approximate budget, and any saved inspiration images—and we will reply within 24 to 48 hours.
           </p>
 
@@ -201,7 +201,7 @@ import Layout from '../layouts/Layout.astro';
               </button>
             </div>
 
-            <p class="text-xs text-[#2A2A2A] font-light leading-relaxed border-t border-sb-charcoal/10 pt-5">
+            <p class="text-xs text-[#2A2A2A] font-normal leading-relaxed border-t border-sb-charcoal/10 pt-5">
               No payment is taken today. Once we confirm availability and your brief, we will send a tailored proposal or a private, secure payment link.
             </p>
           </form>
@@ -209,13 +209,23 @@ import Layout from '../layouts/Layout.astro';
 
         <!-- Right Column (35%): The Studio Card -->
         <aside class="lg:col-span-4 reveal" style="transition-delay: 120ms;">
-          <div class="bg-sb-obsidian text-sb-alabaster p-8 md:p-10 border border-sb-gold-brushed/35">
-            <span class="text-sb-gold-brushed text-[10px] tracking-[0.3em] uppercase font-bold mb-3 block">
-              Direct Contact
-            </span>
-            <h3 class="font-serif text-3xl text-sb-alabaster font-light mb-8 pb-6 border-b border-sb-gold-brushed/30">
-              The Romford Studio
-            </h3>
+          <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/35 overflow-hidden">
+            <!-- Studio Image Slot: Editorial detail shot of hand-written commission notes beside secateurs, ribbon, and freshly conditioned blooms -->
+            <div class="aspect-[16/10] overflow-hidden border-b border-sb-gold-brushed/25">
+              <img
+                src="/images/story-arranging.jpg"
+                alt="SB Floristry Romford studio — hand-conditioning seasonal luxury stems"
+                class="w-full h-full object-cover opacity-90"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-8 md:p-10">
+              <span class="text-sb-gold-brushed text-[10px] tracking-[0.3em] uppercase font-bold mb-3 block">
+                Direct Contact
+              </span>
+              <h3 class="font-serif text-3xl text-sb-alabaster font-light mb-8 pb-6 border-b border-sb-gold-brushed/30">
+                The Romford Studio
+              </h3>
 
             <div class="space-y-8 text-sm font-light">
               <div>
@@ -274,6 +284,7 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
           </div>
+          </div>
         </aside>
 
       </div>
@@ -295,10 +306,9 @@ import Layout from '../layouts/Layout.astro';
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="bg-white border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal">
           <div>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-              01. Bespoke &amp; Gothic Bouquets
-            </h3>
-            <p class="text-[#2A2A2A] font-light leading-relaxed mb-6">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Bespoke &amp; Gothic Bouquets</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
               Starting from £120. Please allow 5 to 7 days’ notice so we can order fresh, luxury-grade stems specifically for your palette. Hand-delivered personally within 12 miles of Romford (Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Loughton, Epping, and Wanstead) or studio collection by appointment.
             </p>
           </div>
@@ -306,18 +316,17 @@ import Layout from '../layouts/Layout.astro';
             <a href="/bespoke-bouquets/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
               Bespoke Bouquets &rarr;
             </a>
-            <a href="/edits/gothic/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
-              The Gothic Wing &rarr;
+            <a href="/edits/gothic/bouquets/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
+              Black Rose &amp; Gothic Bouquets &rarr;
             </a>
           </div>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal" style="transition-delay: 100ms;">
           <div>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-              02. Weddings, Events &amp; Corporate
-            </h3>
-            <p class="text-[#2A2A2A] font-light leading-relaxed mb-6">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Weddings, Events &amp; Corporate</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
               Now welcoming 2027 wedding bookings across Essex and Greater London. For private events, staircase installations, and luxury stem bars, we ideally recommend at least one month’s notice, though we are always happy to check shorter dates. Weekly corporate accounts start from £100 per week.
             </p>
           </div>
@@ -333,10 +342,9 @@ import Layout from '../layouts/Layout.astro';
 
         <div class="bg-white border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
           <div>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-              03. Funerals &amp; Sympathy
-            </h3>
-            <p class="text-[#2A2A2A] font-light leading-relaxed mb-6">
+            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
+            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Funerals &amp; Sympathy</h3>
+            <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
               Direct delivery to funeral directors and homes across Romford, Brentwood, Chigwell, Chelmsford, Epping, and Greater London. While 5 to 7 days’ notice helps us source specialist stems, we understand funeral timings move quickly—please call us even at shorter notice.
             </p>
           </div>

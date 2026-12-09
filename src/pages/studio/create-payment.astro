@@ -1,0 +1,1708 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Studio Payment Link Generator | SB Floristry"
+  description="Internal studio tool for generating private, locked client payment pages."
+  robots="noindex, nofollow"
+  minimalChrome={true}
+>
+  <!-- Minimal Studio Header -->
+  <header class="bg-sb-charcoal text-sb-alabaster border-b border-sb-gold-brushed py-5 px-6">
+    <div class="container mx-auto max-w-5xl grid grid-cols-1 sm:grid-cols-3 items-center gap-4">
+      <div class="flex justify-center sm:justify-start">
+        <span class="inline-block border border-sb-gold-brushed/60 px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-sb-gold-brushed font-bold">
+          Studio Internal Tool
+        </span>
+      </div>
+      <div class="flex justify-center">
+        <a href="/" aria-label="SB Floristry Home">
+          <img
+            src="/images/logo.png"
+            alt="SB Floristry — Luxury Floral Design Studio, Essex & London"
+            class="h-12 w-auto object-contain"
+          />
+        </a>
+      </div>
+      <div class="flex justify-center sm:justify-end">
+        <a
+          href="/client-payment/"
+          target="_blank"
+          rel="noopener"
+          class="text-xs tracking-wider text-[#E8E4DC] hover:text-sb-gold-brushed transition-colors"
+        >
+          View Client Portal &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Intro -->
+  <section class="py-12 md:py-16 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-3xl text-center">
+      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-3 block">
+        Private Client Checkout Generator
+      </span>
+      <h1 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-4">
+        Create a Client Payment Link
+      </h1>
+      <p class="text-sm md:text-base text-[#2A2A2A] font-normal leading-relaxed">
+        Prepare a locked, personalised payment page for an individual client. Once generated, the client sees only their agreed quote, breakdown, and a single payment button — nothing can be edited or switched.
+      </p>
+    </div>
+  </section>
+
+  <!-- Generator Form & Saved Invoices -->
+  <section class="py-12 md:py-20 bg-white text-sb-charcoal border-b border-sb-charcoal/10">
+    <div class="container mx-auto px-6 max-w-4xl space-y-8">
+      <!-- Workspace Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="tablist" aria-label="Studio Workspace">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-studio-tab="create"
+          class="studio-tab px-5 py-4 text-left border border-sb-charcoal bg-sb-charcoal text-sb-alabaster transition-colors"
+        >
+          <span class="block text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-1">
+            Step 1
+          </span>
+          <span class="font-serif text-xl">Create Payment Link</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-studio-tab="invoices"
+          class="studio-tab px-5 py-4 text-left border border-sb-charcoal/20 bg-sb-alabaster text-sb-charcoal hover:border-sb-gold-brushed transition-colors flex items-center justify-between gap-4"
+        >
+          <div>
+            <span class="block text-[10px] uppercase tracking-luxury text-[#8A6B2F] font-bold mb-1">
+              Shopify Live Records
+            </span>
+            <span class="font-serif text-xl">Saved Invoices</span>
+          </div>
+          <span
+            id="sg-invoices-count"
+            class="hidden px-2.5 py-1 text-xs font-bold bg-sb-gold-brushed text-sb-obsidian"
+          ></span>
+        </button>
+      </div>
+
+      <div id="sg-panel-create" class="space-y-10">
+      <form
+        id="studio-generator-form"
+        class="bg-sb-alabaster border border-sb-charcoal/15 p-8 md:p-12 space-y-10"
+      >
+        <div id="generator-error" class="hidden p-4 text-sm bg-red-50 text-red-800 border border-red-200"></div>
+
+        <!-- Studio Auth -->
+        <div class="border-b border-sb-charcoal/15 pb-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="flex-1 space-y-2">
+              <label for="sg-passcode" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+                Studio Passcode *
+              </label>
+              <input
+                id="sg-passcode"
+                type="password"
+                name="passcode"
+                required
+                autocomplete="current-password"
+                placeholder="Enter studio passcode"
+                class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-base"
+              />
+            </div>
+            <p class="text-xs text-[#555] sm:max-w-xs leading-relaxed">
+              Verified on the server before signing the client link. Remembered for this browser tab session.
+            </p>
+          </div>
+        </div>
+
+        <!-- Client & Commission Details -->
+        <div class="space-y-6 border-b border-sb-charcoal/15 pb-8">
+          <div>
+            <h2 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-1">
+              1. Client &amp; Commission Details
+            </h2>
+            <p class="text-sm text-[#2A2A2A]">
+              These details appear prominently at the top of the client's personal payment page.
+            </p>
+          </div>
+
+          <!-- Repeat Client Quick-Fill -->
+          <div id="sg-repeat-client-wrap" class="hidden bg-white border border-sb-gold-brushed/50 p-4 space-y-2">
+            <label for="sg-repeat-client" class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F]">
+              Repeat Client Quick-Fill (From Saved Shopify Quotes)
+            </label>
+            <select
+              id="sg-repeat-client"
+              class="w-full bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-2.5 text-sm text-sb-charcoal"
+            >
+              <option value="">-- Select a previous client to auto-fill --</option>
+            </select>
+          </div>
+
+          <!-- Service Quote Templates -->
+          <div class="bg-white border border-sb-charcoal/15 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F]">
+                Quick Service Quote Templates (Optional)
+              </span>
+              <span class="text-[11px] text-[#666]">Pre-fills title, line items &amp; studio note</span>
+            </div>
+            <div id="sg-templates-bar" class="flex flex-wrap gap-2">
+              <button type="button" data-template="bespokeBouquet" class="sg-template-btn border border-sb-charcoal/25 bg-sb-alabaster hover:border-sb-gold-brushed hover:bg-white px-3 py-1.5 text-xs font-medium text-sb-charcoal transition-colors">
+                Bespoke Bouquet
+              </button>
+              <button type="button" data-template="gothicEdit" class="sg-template-btn border border-sb-charcoal/25 bg-sb-alabaster hover:border-sb-gold-brushed hover:bg-white px-3 py-1.5 text-xs font-medium text-sb-charcoal transition-colors">
+                Gothic Edit
+              </button>
+              <button type="button" data-template="funeralTribute" class="sg-template-btn border border-sb-charcoal/25 bg-sb-alabaster hover:border-sb-gold-brushed hover:bg-white px-3 py-1.5 text-xs font-medium text-sb-charcoal transition-colors">
+                Funeral / Sympathy
+              </button>
+              <button type="button" data-template="weddingDeposit" class="sg-template-btn border border-sb-charcoal/25 bg-sb-alabaster hover:border-sb-gold-brushed hover:bg-white px-3 py-1.5 text-xs font-medium text-sb-charcoal transition-colors">
+                Wedding Deposit
+              </button>
+              <button type="button" data-template="fullWedding" class="sg-template-btn border border-sb-charcoal/25 bg-sb-alabaster hover:border-sb-gold-brushed hover:bg-white px-3 py-1.5 text-xs font-medium text-sb-charcoal transition-colors">
+                Full Wedding Florals
+              </button>
+              <button type="button" data-template="corporateEvent" class="sg-template-btn border border-sb-charcoal/25 bg-sb-alabaster hover:border-sb-gold-brushed hover:bg-white px-3 py-1.5 text-xs font-medium text-sb-charcoal transition-colors">
+                Corporate / Event
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label for="sg-client" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+                Client Full Name *
+              </label>
+              <input
+                id="sg-client"
+                type="text"
+                name="client"
+                required
+                placeholder="e.g. Sarah &amp; James Thornton"
+                class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-base placeholder-gray-400"
+              />
+            </div>
+
+            <div class="space-y-2">
+              <label for="sg-ref" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+                Custom Reference (Optional &mdash; defaults to Shopify #D...)
+              </label>
+              <input
+                id="sg-ref"
+                type="text"
+                name="ref"
+                placeholder="Leave blank to match Shopify Draft Order #"
+                class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-base placeholder-gray-400"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="sg-title" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+              Commission / Quote Title *
+            </label>
+            <input
+              id="sg-title"
+              type="text"
+              name="title"
+              required
+              placeholder="e.g. Full-Service Wedding Florals — Booking Deposit"
+              class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-base placeholder-gray-400"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label for="sg-date" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+                Confirmed Delivery, Event, or Service Date *
+              </label>
+              <input
+                id="sg-date"
+                type="date"
+                name="date"
+                required
+                class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-base"
+              />
+            </div>
+
+            <div class="space-y-2">
+              <label for="sg-email" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+                Client Email (Optional &mdash; pre-fills checkout &amp; enables 1-click email)
+              </label>
+              <input
+                id="sg-email"
+                type="email"
+                name="clientEmail"
+                placeholder="e.g. sarah@example.com"
+                class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-base placeholder-gray-400"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+              Delivery / Venue Address (Optional &mdash; populates Shopify Draft Order shipping address)
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-6">
+                <input
+                  id="sg-address1"
+                  type="text"
+                  name="address1"
+                  placeholder="Venue or street address (e.g. Maylands Golf Club)"
+                  class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-sm placeholder-gray-400"
+                />
+              </div>
+              <div class="sm:col-span-3">
+                <input
+                  id="sg-city"
+                  type="text"
+                  name="city"
+                  placeholder="Town / City (e.g. Romford)"
+                  class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-sm placeholder-gray-400"
+                />
+              </div>
+              <div class="sm:col-span-3">
+                <input
+                  id="sg-postcode"
+                  type="text"
+                  name="postcode"
+                  placeholder="Postcode (e.g. RM3 0AZ)"
+                  class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-sm placeholder-gray-400"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="sg-payment-type" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+              Payment Type
+            </label>
+            <select
+              id="sg-payment-type"
+              name="paymentType"
+              class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-base"
+            >
+              <option value="full" selected>Full Payment</option>
+              <option value="deposit">Booking Deposit</option>
+              <option value="balance">Remaining Balance</option>
+            </select>
+          </div>
+
+          <!-- Deposit Balance Schedule (shown when Payment Type = Booking Deposit) -->
+          <div id="sg-deposit-fields" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6 bg-white border border-sb-gold-brushed/50 p-4">
+            <div class="space-y-2">
+              <label for="sg-full-total" class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F]">
+                Full Commission Total (£, Optional)
+              </label>
+              <input
+                id="sg-full-total"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="e.g. 1850.00"
+                class="w-full bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-2.5 text-sb-charcoal text-sm"
+              />
+            </div>
+            <div class="space-y-2">
+              <label for="sg-balance-due-date" class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F]">
+                Remaining Balance Due Date (Optional)
+              </label>
+              <input
+                id="sg-balance-due-date"
+                type="date"
+                class="w-full bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-2.5 text-sb-charcoal text-sm"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Itemised Quote Breakdown -->
+        <div class="space-y-6 border-b border-sb-charcoal/15 pb-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-1">
+                2. Itemised Quote Breakdown
+              </h2>
+              <p class="text-sm text-[#2A2A2A]">
+                Mix Shopify catalog products and custom items with quantities. Total updates automatically.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                id="sg-toggle-products"
+                class="border border-sb-gold-brushed bg-white hover:bg-sb-gold-brushed hover:text-sb-obsidian px-4 py-2 text-[11px] uppercase tracking-luxury font-bold text-sb-charcoal transition-colors"
+              >
+                + Add Shopify Product
+              </button>
+              <button
+                type="button"
+                id="sg-add-item"
+                class="border border-sb-charcoal bg-white hover:bg-sb-charcoal hover:text-sb-alabaster px-4 py-2 text-[11px] uppercase tracking-luxury font-bold transition-colors"
+              >
+                + Add Custom Item
+              </button>
+            </div>
+          </div>
+
+          <!-- Searchable Shopify Product Picker -->
+          <div id="sg-product-picker" class="hidden bg-white border border-sb-gold-brushed p-4 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F]">
+                Select from Your Shopify Store Catalog
+              </span>
+              <button
+                type="button"
+                id="sg-close-picker"
+                class="text-xs text-[#666] hover:text-sb-charcoal font-bold"
+              >
+                Close &times;
+              </button>
+            </div>
+            <input
+              id="sg-product-search"
+              type="search"
+              placeholder="Search Shopify products by name (e.g. Midnight Rose, Pure Delight)..."
+              class="w-full bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-2 text-sm text-sb-charcoal"
+            />
+            <div id="sg-product-results" class="max-h-64 overflow-y-auto divide-y divide-sb-charcoal/10 border border-sb-charcoal/10">
+              <div class="p-4 text-xs text-[#555] text-center">Loading Shopify catalog...</div>
+            </div>
+          </div>
+
+          <div id="sg-items-list" class="space-y-3">
+            <!-- Line items injected/managed by script -->
+          </div>
+
+          <div class="bg-white border border-sb-gold-brushed/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#8A6B2F]">
+                Calculated Quote Total
+              </span>
+              <span class="text-xs text-[#555]">
+                This locked total will be shown on the client's payment page.
+              </span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs uppercase tracking-luxury text-[#2A2A2A] font-bold">Total £</span>
+              <input
+                id="sg-total"
+                type="number"
+                name="amount"
+                min="1"
+                step="0.01"
+                required
+                value="250.00"
+                class="w-36 bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-2.5 text-right font-serif text-2xl text-sb-charcoal"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Studio Note -->
+        <div class="space-y-4 border-b border-sb-charcoal/15 pb-8">
+          <label for="sg-notes" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+            Personal Studio Note to Client (Optional)
+          </label>
+          <textarea
+            id="sg-notes"
+            name="notes"
+            rows="3"
+            placeholder="e.g. Looking forward to styling your ceremony and reception florals at Maylands Golf Club. — Sonja &amp; Biljana"
+            class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-base placeholder-gray-400"
+          ></textarea>
+        </div>
+
+        <!-- Payment Destination & Expiry -->
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-1">
+              3. Payment Destination &amp; Expiry
+            </h2>
+            <p class="text-sm text-[#2A2A2A]">
+              Choose how Shopify handles the client's payment when they click Proceed to Secure Payment.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="sg-mode-card cursor-pointer bg-white border-2 border-sb-gold-brushed p-5 flex flex-col justify-between gap-2 transition-all">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-[10px] uppercase tracking-luxury text-[#8A6B2F] font-bold">Recommended</span>
+                <input type="radio" name="paymentMode" value="autoDraft" checked class="accent-sb-gold-brushed mt-0.5" />
+              </div>
+              <div>
+                <span class="block font-serif text-lg text-sb-charcoal mb-1">Auto-Create Shopify Draft Order</span>
+                <span class="block text-xs text-[#555] leading-relaxed">Automatically creates the Draft Order in Shopify for the exact line items &amp; total.</span>
+              </div>
+            </label>
+
+            <label class="sg-mode-card cursor-pointer bg-white border border-sb-charcoal/15 p-5 flex flex-col justify-between gap-2 transition-all hover:border-sb-gold-brushed">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-[10px] uppercase tracking-luxury text-[#8A6B2F] font-bold">Manual</span>
+                <input type="radio" name="paymentMode" value="manualUrl" class="accent-sb-gold-brushed mt-0.5" />
+              </div>
+              <div>
+                <span class="block font-serif text-lg text-sb-charcoal mb-1">Paste Existing Draft Order Link</span>
+                <span class="block text-xs text-[#555] leading-relaxed">Use a Shopify Draft Order invoice URL you already created in Shopify Admin.</span>
+              </div>
+            </label>
+          </div>
+
+          <div id="sg-manual-url-wrap" class="hidden space-y-2">
+            <label for="sg-checkout-url" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+              Direct Shopify Draft Order Invoice Link *
+            </label>
+            <input
+              id="sg-checkout-url"
+              type="url"
+              name="checkoutUrl"
+              placeholder="https://sb-floristry.myshopify.com/..."
+              class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-sm placeholder-gray-400"
+            />
+          </div>
+
+          <div class="space-y-2">
+            <label for="sg-expiry" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
+              Quote Link Expiry
+            </label>
+            <select
+              id="sg-expiry"
+              name="expiresInDays"
+              class="w-full bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-3 text-sb-charcoal text-sm"
+            >
+              <option value="14" selected>14 Days (Recommended)</option>
+              <option value="7">7 Days</option>
+              <option value="30">30 Days</option>
+              <option value="0">No Expiry</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button
+            type="submit"
+            id="sg-submit-btn"
+            class="w-full bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-charcoal hover:text-sb-alabaster py-4 px-10 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          >
+            Generate Private Payment Link
+          </button>
+        </div>
+      </form>
+
+      <!-- Generated Result Card -->
+      <div
+        id="sg-result-card"
+        class="hidden bg-sb-charcoal text-sb-alabaster border border-sb-gold-brushed p-8 md:p-10 space-y-6"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sb-gold-brushed/30 pb-5">
+          <div>
+            <span class="text-sb-gold-brushed text-[10px] uppercase tracking-[0.25em] font-bold block mb-1">
+              Ready to Send
+            </span>
+            <h2 class="font-serif text-2xl md:text-3xl font-light text-white">
+              Locked Client Payment Link Generated
+            </h2>
+          </div>
+          <a
+            id="sg-preview-link"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="self-start sm:self-auto border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-4 py-2.5 text-xs uppercase tracking-luxury font-bold transition-colors"
+          >
+            Preview Client Page &#8599;
+          </a>
+        </div>
+
+        <div id="sg-dev-notice" class="hidden p-4 text-xs bg-amber-950/60 border border-amber-400/50 text-amber-100 leading-relaxed">
+          <strong>Development Mode Notice:</strong> This link was signed using the local fallback secret. Before deploying live, set <code class="underline">STUDIO_PASSCODE</code> and <code class="underline">PAYMENT_LINK_SECRET</code> in Cloudflare Pages environment variables.
+        </div>
+
+        <div id="sg-draft-order-badge" class="hidden p-4 text-xs bg-emerald-950/60 border border-emerald-400/50 text-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span>
+            <strong>Shopify Draft Order Created:</strong> <span id="sg-draft-order-name"></span>
+          </span>
+          <a
+            id="sg-draft-order-admin"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="text-sb-gold-brushed hover:underline font-bold uppercase tracking-wider"
+          >
+            View in Shopify Admin &#8599;
+          </a>
+        </div>
+
+        <div class="space-y-2">
+          <label for="sg-generated-url" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
+            Private Client URL
+          </label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="sg-generated-url"
+              type="text"
+              readonly
+              class="flex-1 bg-white/10 border border-white/20 px-4 py-3 text-sm text-white select-all outline-none"
+            />
+            <button
+              type="button"
+              id="sg-copy-url"
+              class="bg-sb-gold-brushed text-sb-obsidian hover:bg-white px-6 py-3 text-xs uppercase tracking-luxury font-bold transition-colors whitespace-nowrap"
+            >
+              Copy Link
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-4">
+            <label for="sg-client-message" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
+              Ready-to-Send WhatsApp / Email Message
+            </label>
+            <button
+              type="button"
+              id="sg-copy-message"
+              class="text-xs uppercase tracking-luxury text-sb-gold-brushed hover:underline font-bold"
+            >
+              Copy Message
+            </button>
+          </div>
+          <textarea
+            id="sg-client-message"
+            readonly
+            rows="4"
+            class="w-full bg-white/10 border border-white/20 px-4 py-3 text-sm text-[#E8E4DC] leading-relaxed outline-none"
+          ></textarea>
+        </div>
+
+        <!-- 1-Click Email Quote to Client -->
+        <div class="pt-4 border-t border-sb-gold-brushed/30 space-y-2">
+          <label for="sg-email-to" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
+            Email This Quote Directly to Client (via Resend)
+          </label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="sg-email-to"
+              type="email"
+              placeholder="client@example.com"
+              class="flex-1 bg-white/10 border border-white/20 px-4 py-3 text-sm text-white placeholder-gray-400 outline-none"
+            />
+            <button
+              type="button"
+              id="sg-send-email"
+              class="border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-6 py-3 text-xs uppercase tracking-luxury font-bold transition-colors whitespace-nowrap"
+            >
+              Send Email to Client
+            </button>
+          </div>
+          <p id="sg-email-status" class="hidden text-xs pt-1"></p>
+        </div>
+      </div>
+      </div>
+
+      <!-- Saved Invoices Panel -->
+      <div id="sg-panel-invoices" class="hidden bg-sb-alabaster border border-sb-charcoal/15 p-8 md:p-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sb-charcoal/15 pb-5">
+          <div>
+            <h2 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-1">
+              Saved Studio Invoices
+            </h2>
+            <p class="text-sm text-[#2A2A2A]">
+              Live quotes from Shopify Draft Orders. Status updates automatically to Paid when the client completes checkout.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="sg-refresh-invoices"
+            class="self-start sm:self-auto border border-sb-charcoal bg-white hover:bg-sb-charcoal hover:text-sb-alabaster px-4 py-2.5 text-[11px] uppercase tracking-luxury font-bold transition-colors"
+          >
+            Refresh List
+          </button>
+        </div>
+
+        <div id="sg-inv-passcode-prompt" class="hidden bg-white border border-sb-gold-brushed/60 p-6 space-y-4">
+          <p class="text-sm text-[#2A2A2A]">
+            Enter your Studio Passcode to load saved Shopify invoices.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="sg-inv-passcode-input"
+              type="password"
+              placeholder="Enter studio passcode"
+              class="flex-1 bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-2.5 text-sm text-sb-charcoal"
+            />
+            <button
+              type="button"
+              id="sg-inv-passcode-submit"
+              class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-charcoal hover:text-sb-alabaster px-6 py-2.5 text-xs uppercase tracking-luxury font-bold transition-colors"
+            >
+              Load Invoices
+            </button>
+          </div>
+        </div>
+
+        <div id="sg-inv-error" class="hidden p-4 text-sm bg-red-50 text-red-800 border border-red-200"></div>
+
+        <!-- Search & Filter Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <input
+            id="sg-inv-search"
+            type="search"
+            placeholder="Search by client name, reference, title, or #D..."
+            class="flex-1 bg-white border border-gray-300 focus:border-sb-gold-brushed outline-none px-4 py-2.5 text-sm text-sb-charcoal placeholder-gray-400"
+          />
+          <div class="flex items-center gap-2">
+            <button type="button" data-inv-filter="all" class="sg-inv-filter px-4 py-2 text-xs uppercase tracking-luxury font-bold border border-sb-charcoal bg-sb-charcoal text-sb-alabaster">
+              All
+            </button>
+            <button type="button" data-inv-filter="open" class="sg-inv-filter px-4 py-2 text-xs uppercase tracking-luxury font-bold border border-sb-charcoal/20 bg-white text-sb-charcoal hover:border-sb-gold-brushed">
+              Open
+            </button>
+            <button type="button" data-inv-filter="paid" class="sg-inv-filter px-4 py-2 text-xs uppercase tracking-luxury font-bold border border-sb-charcoal/20 bg-white text-sb-charcoal hover:border-sb-gold-brushed">
+              Paid
+            </button>
+          </div>
+        </div>
+
+        <div id="sg-inv-loading" class="hidden py-10 text-center text-sm text-[#555]">
+          Loading saved invoices from Shopify...
+        </div>
+
+        <div id="sg-inv-empty" class="hidden py-10 text-center text-sm text-[#555] bg-white border border-sb-charcoal/10">
+          No studio invoices found matching your filter.
+        </div>
+
+        <div id="sg-inv-list" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Studio Footer -->
+  <footer class="bg-sb-charcoal text-[#E8E4DC] py-8 px-6 text-center text-xs font-light">
+    <p class="text-gray-400">&copy; 2026 SB Floristry Studio Tools. Romford, Essex.</p>
+  </footer>
+
+  <script is:inline>
+    document.addEventListener('astro:page-load', () => {
+      const form = document.getElementById('studio-generator-form');
+      if (!form || form.dataset.initialized === 'true') return;
+      form.dataset.initialized = 'true';
+
+      const passcodeInput = document.getElementById('sg-passcode');
+      const refInput = document.getElementById('sg-ref');
+      const itemsList = document.getElementById('sg-items-list');
+      const addItemBtn = document.getElementById('sg-add-item');
+      const totalInput = document.getElementById('sg-total');
+      const errorBox = document.getElementById('generator-error');
+      const submitBtn = document.getElementById('sg-submit-btn');
+
+      const resultCard = document.getElementById('sg-result-card');
+      const previewLink = document.getElementById('sg-preview-link');
+      const generatedUrlInput = document.getElementById('sg-generated-url');
+      const copyUrlBtn = document.getElementById('sg-copy-url');
+      const clientMessageArea = document.getElementById('sg-client-message');
+      const copyMessageBtn = document.getElementById('sg-copy-message');
+      const devNotice = document.getElementById('sg-dev-notice');
+      const draftOrderBadge = document.getElementById('sg-draft-order-badge');
+      const draftOrderName = document.getElementById('sg-draft-order-name');
+      const draftOrderAdmin = document.getElementById('sg-draft-order-admin');
+      const modeRadios = form.querySelectorAll('input[name="paymentMode"]');
+      const manualUrlWrap = document.getElementById('sg-manual-url-wrap');
+
+      const syncPaymentModeUI = () => {
+        const selected = form.querySelector('input[name="paymentMode"]:checked')?.value || 'autoDraft';
+        form.querySelectorAll('.sg-mode-card').forEach((card) => {
+          const r = card.querySelector('input[type="radio"]');
+          const active = r && r.checked;
+          card.classList.toggle('border-2', active);
+          card.classList.toggle('border-sb-gold-brushed', active);
+          card.classList.toggle('border', !active);
+          card.classList.toggle('border-sb-charcoal/15', !active);
+        });
+        manualUrlWrap?.classList.toggle('hidden', selected !== 'manualUrl');
+      };
+
+      modeRadios.forEach((r) => r.addEventListener('change', syncPaymentModeUI));
+      syncPaymentModeUI();
+
+      // Restore studio passcode from sessionStorage if previously entered
+      try {
+        const savedPasscode = sessionStorage.getItem('sb_studio_passcode');
+        if (savedPasscode && passcodeInput) {
+          passcodeInput.value = savedPasscode;
+        }
+      } catch (e) {}
+
+      const recalculateTotal = () => {
+        const rows = itemsList.querySelectorAll('.sg-item-row');
+        let sum = 0;
+        let hasValidRow = false;
+        rows.forEach((row) => {
+          const qty = Math.max(1, parseInt(row.querySelector('.sg-item-qty')?.value || '1', 10) || 1);
+          const unit = parseFloat(row.querySelector('.sg-item-unit')?.value);
+          const lineTotalEl = row.querySelector('.sg-item-line-total');
+          if (!Number.isNaN(unit) && unit >= 0) {
+            const lineTotal = Math.round(qty * unit * 100) / 100;
+            sum += lineTotal;
+            hasValidRow = true;
+            if (lineTotalEl) lineTotalEl.textContent = `£${lineTotal.toFixed(2)}`;
+          } else if (lineTotalEl) {
+            lineTotalEl.textContent = '£0.00';
+          }
+        });
+        if (hasValidRow && totalInput) {
+          totalInput.value = sum.toFixed(2);
+        }
+      };
+
+      const createItemRow = ({
+        desc = '',
+        qty = 1,
+        unitPrice = '',
+        variantId = '',
+        catalogPrice = null,
+      } = {}) => {
+        const row = document.createElement('div');
+        row.className = 'sg-item-row bg-white border border-gray-200 p-3 space-y-2';
+        if (variantId) row.dataset.variantId = variantId;
+        if (catalogPrice !== null && catalogPrice !== undefined) {
+          row.dataset.catalogPrice = String(catalogPrice);
+        }
+
+        const isShopify = Boolean(variantId);
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="sg-item-badge inline-block px-2 py-0.5 text-[10px] uppercase tracking-wider font-bold ${
+              isShopify
+                ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                : 'bg-sb-alabaster text-[#555] border border-gray-200'
+            }">${isShopify ? 'Shopify Product' : 'Custom Item'}</span>
+            <button
+              type="button"
+              class="sg-remove-item text-xs text-red-700 hover:text-red-900 uppercase tracking-wider font-bold px-2 py-0.5"
+            >
+              Remove
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-6">
+              <input
+                type="text"
+                class="sg-item-desc w-full bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm text-sb-charcoal placeholder-gray-400"
+                placeholder="Item description (e.g. Bridal Bouquet)"
+              />
+            </div>
+            <div class="sm:col-span-2 flex items-center gap-1.5">
+              <span class="text-[10px] uppercase font-bold text-[#666]">Qty</span>
+              <input
+                type="number"
+                min="1"
+                step="1"
+                class="sg-item-qty w-full bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-2 py-2 text-sm text-sb-charcoal text-center"
+              />
+            </div>
+            <div class="sm:col-span-2 flex items-center gap-1">
+              <span class="text-xs font-bold text-[#555]">£</span>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                class="sg-item-unit w-full bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-2 py-2 text-sm text-sb-charcoal text-right"
+                placeholder="0.00"
+              />
+            </div>
+            <div class="sm:col-span-2 text-right font-serif text-base text-sb-charcoal sg-item-line-total">
+              £0.00
+            </div>
+          </div>
+        `;
+        const descEl = row.querySelector('.sg-item-desc');
+        const qtyEl = row.querySelector('.sg-item-qty');
+        const unitEl = row.querySelector('.sg-item-unit');
+        const removeEl = row.querySelector('.sg-remove-item');
+
+        if (descEl) descEl.value = desc;
+        if (qtyEl) {
+          qtyEl.value = String(Math.max(1, Number(qty || 1)));
+          qtyEl.addEventListener('input', recalculateTotal);
+        }
+        if (unitEl) {
+          unitEl.value = unitPrice !== '' && unitPrice !== undefined ? String(unitPrice) : '';
+          unitEl.addEventListener('input', recalculateTotal);
+        }
+        if (removeEl) {
+          removeEl.addEventListener('click', () => {
+            if (itemsList.querySelectorAll('.sg-item-row').length > 1) {
+              row.remove();
+              recalculateTotal();
+            } else {
+              delete row.dataset.variantId;
+              delete row.dataset.catalogPrice;
+              if (descEl) descEl.value = '';
+              if (qtyEl) qtyEl.value = '1';
+              if (unitEl) unitEl.value = '';
+              recalculateTotal();
+            }
+          });
+        }
+        return row;
+      };
+
+      // Start with 1 sample row
+      itemsList.appendChild(createItemRow({ desc: '', qty: 1, unitPrice: '250.00' }));
+      recalculateTotal();
+
+      addItemBtn?.addEventListener('click', () => {
+        itemsList.appendChild(createItemRow({ desc: '', qty: 1, unitPrice: '' }));
+      });
+
+      // Payment Type deposit schedule toggle
+      const paymentTypeSelect = document.getElementById('sg-payment-type');
+      const depositFieldsWrap = document.getElementById('sg-deposit-fields');
+      const syncPaymentTypeUI = () => {
+        const isDeposit = paymentTypeSelect?.value === 'deposit';
+        depositFieldsWrap?.classList.toggle('hidden', !isDeposit);
+      };
+      paymentTypeSelect?.addEventListener('change', syncPaymentTypeUI);
+      syncPaymentTypeUI();
+
+      // Service Quote Templates
+      const SERVICE_TEMPLATES = {
+        bespokeBouquet: {
+          title: 'Bespoke Hand-Tied Studio Bouquet',
+          paymentType: 'full',
+          items: [
+            { desc: 'Bespoke Seasonal Hand-Tied Bouquet (Studio Presentation)', qty: 1, unitPrice: '120.00' },
+            { desc: 'Hand-Delivery (Essex & Greater London)', qty: 1, unitPrice: '15.00' },
+          ],
+          notes: 'Hand-tied in our signature matte-black & gold studio wrap. Please let us know any preferred delivery window. — Sonja & Biljana',
+        },
+        gothicEdit: {
+          title: 'The Gothic Edit — Dark Botanical Commission',
+          paymentType: 'full',
+          items: [
+            { desc: 'Bespoke Gothic Botanical Arrangement (Deep Crimson, Black Baccara & Foliage)', qty: 1, unitPrice: '180.00' },
+            { desc: 'Hand-Delivery (Essex & Greater London)', qty: 1, unitPrice: '15.00' },
+          ],
+          notes: 'Crafted with velvety dark stems and sculptural seasonal foliage in our signature dark presentation. — Sonja & Biljana',
+        },
+        funeralTribute: {
+          title: 'Sympathy & Funeral Floral Tribute',
+          paymentType: 'full',
+          items: [
+            { desc: 'Bespoke Funeral Wreath / Coffin Spray Tribute', qty: 1, unitPrice: '220.00' },
+            { desc: 'Liaison & Direct Delivery to Funeral Director', qty: 1, unitPrice: '0.00' },
+          ],
+          notes: 'With deepest sympathies. We will coordinate directly with your funeral director to ensure everything arrives smoothly ahead of the service. — Sonja & Biljana',
+        },
+        weddingDeposit: {
+          title: 'Full-Service Wedding Florals — Booking Deposit',
+          paymentType: 'deposit',
+          fullTotal: '2000.00',
+          items: [
+            { desc: 'Wedding Date Reservation & Design Retainer Deposit', qty: 1, unitPrice: '500.00' },
+          ],
+          notes: 'This booking deposit locks your wedding date exclusively in our studio calendar. The remaining balance is due 6 weeks prior to your wedding date. — Sonja & Biljana',
+        },
+        fullWedding: {
+          title: 'Full-Service Wedding Florals — Final Balance',
+          paymentType: 'balance',
+          items: [
+            { desc: 'Bridal Bouquet & Trailing Ribbons', qty: 1, unitPrice: '220.00' },
+            { desc: 'Bridesmaid Posies', qty: 3, unitPrice: '85.00' },
+            { desc: 'Groom & Groomsmen Buttonholes', qty: 6, unitPrice: '15.00' },
+            { desc: 'Ceremony & Reception Styling, Setup & Collection', qty: 1, unitPrice: '850.00' },
+          ],
+          notes: 'Looking forward to styling your special day! Full schedule and setup timings are confirmed on our studio sheet. — Sonja & Biljana',
+        },
+        corporateEvent: {
+          title: 'Corporate & Event Floral Installation',
+          paymentType: 'full',
+          items: [
+            { desc: 'Statement Reception / Event Floral Installations', qty: 2, unitPrice: '250.00' },
+            { desc: 'On-Site Styling, Vase Hire & Next-Day Collection', qty: 1, unitPrice: '150.00' },
+          ],
+          notes: 'Thank you for commissioning SB Floristry for your event. Our team will handle delivery, installation, and de-rig. — Sonja & Biljana',
+        },
+      };
+
+      document.querySelectorAll('.sg-template-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tpl = SERVICE_TEMPLATES[btn.dataset.template];
+          if (!tpl) return;
+          const titleEl = document.getElementById('sg-title');
+          const notesEl = document.getElementById('sg-notes');
+          const fullTotalEl = document.getElementById('sg-full-total');
+
+          if (titleEl) titleEl.value = tpl.title;
+          if (notesEl) notesEl.value = tpl.notes;
+          if (paymentTypeSelect) {
+            paymentTypeSelect.value = tpl.paymentType || 'full';
+            syncPaymentTypeUI();
+          }
+          if (fullTotalEl) {
+            fullTotalEl.value = tpl.fullTotal || '';
+          }
+
+          itemsList.innerHTML = '';
+          tpl.items.forEach((it) => itemsList.appendChild(createItemRow(it)));
+          recalculateTotal();
+        });
+      });
+
+      // Shopify Product Picker
+      const toggleProductsBtn = document.getElementById('sg-toggle-products');
+      const closePickerBtn = document.getElementById('sg-close-picker');
+      const productPicker = document.getElementById('sg-product-picker');
+      const productSearch = document.getElementById('sg-product-search');
+      const productResults = document.getElementById('sg-product-results');
+      let catalogProducts = [];
+      let catalogLoaded = false;
+
+      const renderCatalogProducts = () => {
+        if (!productResults) return;
+        const q = (productSearch?.value || '').trim().toLowerCase();
+        const matches = catalogProducts.filter((p) =>
+          !q || p.displayTitle.toLowerCase().includes(q)
+        );
+        productResults.innerHTML = '';
+        if (!matches.length) {
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'p-4 text-xs text-[#555] text-center';
+          emptyDiv.textContent = catalogLoaded ? 'No matching Shopify products.' : 'Loading Shopify catalog...';
+          productResults.appendChild(emptyDiv);
+          return;
+        }
+        matches.forEach((p) => {
+          const rowBtn = document.createElement('button');
+          rowBtn.type = 'button';
+          rowBtn.className = 'w-full text-left px-4 py-2.5 hover:bg-sb-alabaster flex items-center justify-between gap-4 transition-colors';
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-3 min-w-0';
+          if (p.image) {
+            const img = document.createElement('img');
+            img.src = p.image;
+            img.alt = p.displayTitle;
+            img.className = 'w-9 h-9 object-cover border border-gray-200 shrink-0';
+            left.appendChild(img);
+          }
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'text-sm text-sb-charcoal truncate';
+          titleSpan.textContent = p.displayTitle;
+          left.appendChild(titleSpan);
+
+          const right = document.createElement('span');
+          right.className = 'text-sm font-serif text-sb-charcoal whitespace-nowrap';
+          right.textContent = `£${Number(p.price).toFixed(2)}  +`;
+
+          rowBtn.appendChild(left);
+          rowBtn.appendChild(right);
+          rowBtn.addEventListener('click', () => {
+            // Replace initial blank row if it's empty
+            const firstRow = itemsList.querySelector('.sg-item-row');
+            const firstDesc = firstRow?.querySelector('.sg-item-desc')?.value?.trim();
+            if (
+              itemsList.querySelectorAll('.sg-item-row').length === 1 &&
+              !firstDesc
+            ) {
+              firstRow.remove();
+            }
+            itemsList.appendChild(
+              createItemRow({
+                desc: p.displayTitle,
+                qty: 1,
+                unitPrice: Number(p.price).toFixed(2),
+                variantId: p.variantId,
+                catalogPrice: Number(p.price),
+              })
+            );
+            recalculateTotal();
+            productPicker?.classList.add('hidden');
+          });
+          productResults.appendChild(rowBtn);
+        });
+      };
+
+      const loadCatalogProducts = async () => {
+        if (catalogLoaded) return;
+        try {
+          const res = await fetch('/api/payment-links/products/');
+          const data = await res.json();
+          if (res.ok && Array.isArray(data.products)) {
+            catalogProducts = data.products;
+            catalogLoaded = true;
+            renderCatalogProducts();
+          }
+        } catch {}
+      };
+
+      toggleProductsBtn?.addEventListener('click', () => {
+        const opening = productPicker?.classList.contains('hidden');
+        productPicker?.classList.toggle('hidden');
+        if (opening) {
+          loadCatalogProducts();
+          productSearch?.focus();
+        }
+      });
+      closePickerBtn?.addEventListener('click', () => productPicker?.classList.add('hidden'));
+      productSearch?.addEventListener('input', renderCatalogProducts);
+
+      const showError = (msg) => {
+        if (!errorBox) return;
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      const hideError = () => {
+        if (!errorBox) return;
+        errorBox.textContent = '';
+        errorBox.classList.add('hidden');
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideError();
+
+        const passcode = (passcodeInput?.value || '').trim();
+        const client = (document.getElementById('sg-client')?.value || '').trim();
+        const clientEmail = (document.getElementById('sg-email')?.value || '').trim();
+        const ref = (refInput?.value || '').trim();
+        const title = (document.getElementById('sg-title')?.value || '').trim();
+        const date = (document.getElementById('sg-date')?.value || '').trim();
+        const address1 = (document.getElementById('sg-address1')?.value || '').trim();
+        const city = (document.getElementById('sg-city')?.value || '').trim();
+        const postcode = (document.getElementById('sg-postcode')?.value || '').trim();
+        const location = [address1, city, postcode].filter(Boolean).join(', ');
+        const notes = (document.getElementById('sg-notes')?.value || '').trim();
+        const paymentMode = form.querySelector('input[name="paymentMode"]:checked')?.value || 'autoDraft';
+        const checkoutUrl = (document.getElementById('sg-checkout-url')?.value || '').trim();
+        const expiresInDays = Number(document.getElementById('sg-expiry')?.value || '14');
+        const amount = parseFloat(totalInput?.value || '0');
+
+        const paymentType = paymentTypeSelect?.value || 'full';
+        const totalQuoteAmount = document.getElementById('sg-full-total')?.value || '';
+        const balanceDueDate = document.getElementById('sg-balance-due-date')?.value || '';
+
+        const items = [];
+        itemsList.querySelectorAll('.sg-item-row').forEach((row) => {
+          const desc = (row.querySelector('.sg-item-desc')?.value || '').trim();
+          const qty = Math.max(1, parseInt(row.querySelector('.sg-item-qty')?.value || '1', 10) || 1);
+          const rawUnit = row.querySelector('.sg-item-unit')?.value;
+          if (desc || (rawUnit !== '' && rawUnit !== undefined)) {
+            const unitPrice = parseFloat(rawUnit || '0');
+            const itemData = {
+              desc,
+              qty,
+              unitPrice,
+              amount: Math.round(qty * unitPrice * 100) / 100,
+            };
+            if (row.dataset.variantId) {
+              itemData.variantId = row.dataset.variantId;
+              if (row.dataset.catalogPrice !== undefined) {
+                itemData.catalogPrice = parseFloat(row.dataset.catalogPrice);
+              }
+            }
+            items.push(itemData);
+          }
+        });
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent =
+            paymentMode === 'autoDraft'
+              ? 'CREATING SHOPIFY DRAFT ORDER & SIGNING LINK...'
+              : 'SIGNING PRIVATE LINK...';
+        }
+
+        try {
+          const res = await fetch('/api/payment-links/create/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              passcode,
+              client,
+              clientEmail,
+              ref,
+              title,
+              date,
+              location,
+              address1,
+              city,
+              postcode,
+              items,
+              amount,
+              notes,
+              paymentType,
+              totalQuoteAmount,
+              balanceDueDate,
+              paymentMode,
+              checkoutUrl,
+              expiresInDays,
+            }),
+          });
+
+          const data = await res.json();
+          if (!res.ok) {
+            showError(data.error || 'Unable to generate payment link.');
+            return;
+          }
+
+          try {
+            sessionStorage.setItem('sb_studio_passcode', passcode);
+          } catch (err) {}
+
+          if (generatedUrlInput) generatedUrlInput.value = data.url;
+          if (previewLink) previewLink.href = data.url;
+          if (devNotice) devNotice.classList.toggle('hidden', !data.isDevFallback);
+
+          if (draftOrderBadge) {
+            if (data.draftOrder?.name) {
+              draftOrderBadge.classList.remove('hidden');
+              if (draftOrderName) draftOrderName.textContent = data.draftOrder.name;
+              if (draftOrderAdmin) {
+                draftOrderAdmin.href = data.draftOrder.adminUrl || '#';
+                draftOrderAdmin.classList.toggle('hidden', !data.draftOrder.adminUrl);
+              }
+            } else {
+              draftOrderBadge.classList.add('hidden');
+            }
+          }
+
+          const formattedAmount = Number(data.payload.amount).toFixed(2);
+          if (clientMessageArea) {
+            clientMessageArea.value = `Hi ${data.payload.client}, thank you for confirming your commission with SB Floristry. Your private payment page for ${data.payload.title} (£${formattedAmount}) is ready here: ${data.url}`;
+          }
+
+          lastGeneratedQuote = {
+            client: data.payload.client,
+            title: data.payload.title,
+            ref: data.payload.ref,
+            date: data.payload.date,
+            location: data.payload.location,
+            notes: data.payload.notes,
+            items: data.payload.items,
+            amount: data.payload.amount,
+            clientUrl: data.url,
+          };
+          const emailToEl = document.getElementById('sg-email-to');
+          const emailStatusEl = document.getElementById('sg-email-status');
+          if (emailToEl) emailToEl.value = clientEmail || '';
+          if (emailStatusEl) {
+            emailStatusEl.className = 'hidden text-xs pt-1';
+            emailStatusEl.textContent = '';
+          }
+
+          if (resultCard) {
+            resultCard.classList.remove('hidden');
+            resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+
+          invoicesStale = true;
+          loadInvoices(true);
+        } catch (err) {
+          showError('Network error while generating payment link. Please try again.');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Generate Private Payment Link';
+          }
+        }
+      });
+
+      const wireCopyButton = (btn, getText, defaultLabel) => {
+        btn?.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(getText());
+            btn.textContent = 'Copied!';
+            setTimeout(() => {
+              btn.textContent = defaultLabel;
+            }, 2000);
+          } catch (err) {
+            btn.textContent = 'Select & Copy';
+          }
+        });
+      };
+
+      wireCopyButton(copyUrlBtn, () => generatedUrlInput?.value || '', 'Copy Link');
+      wireCopyButton(copyMessageBtn, () => clientMessageArea?.value || '', 'Copy Message');
+
+      let lastGeneratedQuote = null;
+      const sendEmailBtn = document.getElementById('sg-send-email');
+      const emailToInput = document.getElementById('sg-email-to');
+      const emailStatusEl = document.getElementById('sg-email-status');
+
+      async function sendQuoteEmail(quoteObj, recipientEmail, statusTargetEl, buttonEl) {
+        const passcode = (passcodeInput?.value || '').trim();
+        if (!passcode || !quoteObj) return;
+        const defaultText = buttonEl?.textContent || 'Send Email';
+        if (buttonEl) {
+          buttonEl.disabled = true;
+          buttonEl.textContent = 'Sending...';
+        }
+        if (statusTargetEl) {
+          statusTargetEl.className = 'hidden text-xs pt-1';
+          statusTargetEl.textContent = '';
+        }
+        try {
+          const res = await fetch('/api/payment-links/send-email/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              passcode,
+              to: recipientEmail,
+              client: quoteObj.client,
+              title: quoteObj.title,
+              ref: quoteObj.ref,
+              date: quoteObj.date,
+              location: quoteObj.location,
+              notes: quoteObj.notes,
+              items: quoteObj.items,
+              amount: quoteObj.amount,
+              clientUrl: quoteObj.clientUrl,
+            }),
+          });
+          const data = await res.json();
+          if (statusTargetEl) {
+            statusTargetEl.classList.remove('hidden');
+            if (res.ok) {
+              statusTargetEl.className = 'text-xs pt-1 text-emerald-300 font-bold';
+              statusTargetEl.textContent = `Quote email sent to ${recipientEmail}.`;
+            } else {
+              statusTargetEl.className = 'text-xs pt-1 text-red-300 font-bold';
+              statusTargetEl.textContent = data.error || 'Failed to send email.';
+            }
+          }
+        } catch {
+          if (statusTargetEl) {
+            statusTargetEl.className = 'text-xs pt-1 text-red-300 font-bold';
+            statusTargetEl.textContent = 'Network error while sending email.';
+          }
+        } finally {
+          if (buttonEl) {
+            buttonEl.disabled = false;
+            buttonEl.textContent = defaultText;
+          }
+        }
+      }
+
+      sendEmailBtn?.addEventListener('click', () => {
+        sendQuoteEmail(lastGeneratedQuote, (emailToInput?.value || '').trim(), emailStatusEl, sendEmailBtn);
+      });
+
+      // --- Workspace Tabs, Repeat Client Quick-Fill & Saved Invoices Dashboard ---
+      const studioTabs = document.querySelectorAll('.studio-tab');
+      const panelCreate = document.getElementById('sg-panel-create');
+      const panelInvoices = document.getElementById('sg-panel-invoices');
+      const invoicesCountBadge = document.getElementById('sg-invoices-count');
+      const repeatClientWrap = document.getElementById('sg-repeat-client-wrap');
+      const repeatClientSelect = document.getElementById('sg-repeat-client');
+
+      const refreshInvoicesBtn = document.getElementById('sg-refresh-invoices');
+      const invPasscodePrompt = document.getElementById('sg-inv-passcode-prompt');
+      const invPasscodeInput = document.getElementById('sg-inv-passcode-input');
+      const invPasscodeSubmit = document.getElementById('sg-inv-passcode-submit');
+      const invError = document.getElementById('sg-inv-error');
+      const invSearch = document.getElementById('sg-inv-search');
+      const invFilterBtns = document.querySelectorAll('.sg-inv-filter');
+      const invLoading = document.getElementById('sg-inv-loading');
+      const invEmpty = document.getElementById('sg-inv-empty');
+      const invList = document.getElementById('sg-inv-list');
+
+      let savedInvoices = [];
+      let savedClients = [];
+      let invoicesLoaded = false;
+      let invoicesStale = true;
+      let activeFilter = 'all';
+
+      const getPasscode = () => (passcodeInput?.value || '').trim();
+
+      const switchStudioTab = (target) => {
+        studioTabs.forEach((tab) => {
+          const active = tab.dataset.studioTab === target;
+          tab.setAttribute('aria-selected', String(active));
+          tab.classList.toggle('bg-sb-charcoal', active);
+          tab.classList.toggle('text-sb-alabaster', active);
+          tab.classList.toggle('border-sb-charcoal', active);
+          tab.classList.toggle('bg-sb-alabaster', !active);
+          tab.classList.toggle('text-sb-charcoal', !active);
+          tab.classList.toggle('border-sb-charcoal/20', !active);
+        });
+        panelCreate?.classList.toggle('hidden', target !== 'create');
+        panelInvoices?.classList.toggle('hidden', target !== 'invoices');
+        if (target === 'invoices' && (!invoicesLoaded || invoicesStale)) {
+          loadInvoices(false);
+        }
+      };
+
+      studioTabs.forEach((tab) => {
+        tab.addEventListener('click', () => switchStudioTab(tab.dataset.studioTab));
+      });
+
+      const fillClientFields = (clientObj) => {
+        const nameEl = document.getElementById('sg-client');
+        const emailEl = document.getElementById('sg-email');
+        const addr1El = document.getElementById('sg-address1');
+        const cityEl = document.getElementById('sg-city');
+        const postEl = document.getElementById('sg-postcode');
+        if (nameEl) nameEl.value = clientObj.client || '';
+        if (emailEl && clientObj.clientEmail) emailEl.value = clientObj.clientEmail;
+        if (clientObj.location) {
+          const parts = String(clientObj.location).split(',').map((p) => p.trim()).filter(Boolean);
+          const postcodeRegex = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
+          if (parts.length >= 3) {
+            if (addr1El) addr1El.value = parts.slice(0, -2).join(', ');
+            if (cityEl) cityEl.value = parts[parts.length - 2];
+            if (postEl) postEl.value = parts[parts.length - 1];
+          } else if (parts.length === 2) {
+            if (addr1El) addr1El.value = parts[0];
+            if (postcodeRegex.test(parts[1])) {
+              if (cityEl) cityEl.value = '';
+              if (postEl) postEl.value = parts[1];
+            } else {
+              if (cityEl) cityEl.value = parts[1];
+              if (postEl) postEl.value = '';
+            }
+          } else if (parts.length === 1) {
+            if (postcodeRegex.test(parts[0])) {
+              if (addr1El) addr1El.value = '';
+              if (cityEl) cityEl.value = '';
+              if (postEl) postEl.value = parts[0];
+            } else {
+              if (addr1El) addr1El.value = parts[0];
+              if (cityEl) cityEl.value = '';
+              if (postEl) postEl.value = '';
+            }
+          }
+        }
+      };
+
+      const renderRepeatClients = (clients) => {
+        if (!repeatClientSelect || !repeatClientWrap) return;
+        repeatClientSelect.innerHTML = '<option value="">-- Select a previous client to auto-fill --</option>';
+        if (!clients.length) {
+          repeatClientWrap.classList.add('hidden');
+          return;
+        }
+        clients.forEach((c, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          const extra = [c.clientEmail, c.location].filter(Boolean).join(' • ');
+          opt.textContent = extra ? `${c.client} (${extra})` : c.client;
+          repeatClientSelect.appendChild(opt);
+        });
+        repeatClientWrap.classList.remove('hidden');
+      };
+
+      repeatClientSelect?.addEventListener('change', () => {
+        const idx = repeatClientSelect.value;
+        if (idx === '') return;
+        const c = savedClients[Number(idx)];
+        if (c) fillClientFields(c);
+      });
+
+      const renderInvoices = () => {
+        if (!invList || !invEmpty) return;
+        const query = (invSearch?.value || '').trim().toLowerCase();
+
+        const filtered = savedInvoices.filter((inv) => {
+          if (activeFilter === 'open' && inv.isPaid) return false;
+          if (activeFilter === 'paid' && !inv.isPaid) return false;
+          if (!query) return true;
+          return [inv.client, inv.ref, inv.title, inv.name, inv.location]
+            .filter(Boolean)
+            .some((val) => val.toLowerCase().includes(query));
+        });
+
+        invList.innerHTML = '';
+        invEmpty.classList.toggle('hidden', filtered.length > 0 || !invoicesLoaded);
+
+        filtered.forEach((inv) => {
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-sb-charcoal/15 p-6 space-y-4';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex flex-col sm:flex-row sm:items-start justify-between gap-3';
+
+          const leftInfo = document.createElement('div');
+          leftInfo.className = 'space-y-1';
+
+          const metaLine = document.createElement('div');
+          metaLine.className = 'flex flex-wrap items-center gap-2 text-xs';
+
+          const badge = document.createElement('span');
+          if (inv.isPaid) {
+            badge.className = 'px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+            badge.textContent = inv.orderName ? `Paid (${inv.orderName})` : 'Paid';
+          } else if (inv.status === 'INVOICE_SENT') {
+            badge.className = 'px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-bold bg-amber-100 text-amber-900 border border-amber-200';
+            badge.textContent = 'Invoice Sent';
+          } else {
+            badge.className = 'px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-bold bg-sb-charcoal text-sb-alabaster';
+            badge.textContent = 'Open';
+          }
+
+          const refSpan = document.createElement('span');
+          refSpan.className = 'font-bold text-[#8A6B2F]';
+          refSpan.textContent = inv.ref && inv.ref !== inv.name ? `${inv.name} • ${inv.ref}` : inv.name;
+
+          metaLine.appendChild(badge);
+          metaLine.appendChild(refSpan);
+
+          const clientHeading = document.createElement('h3');
+          clientHeading.className = 'font-serif text-xl text-sb-charcoal';
+          clientHeading.textContent = inv.client;
+
+          const titleP = document.createElement('p');
+          titleP.className = 'text-sm text-[#2A2A2A]';
+          const dateText = inv.date ? ` • ${inv.date}` : '';
+          const locText = inv.location ? ` • ${inv.location}` : '';
+          titleP.textContent = `${inv.title}${dateText}${locText}`;
+
+          leftInfo.appendChild(metaLine);
+          leftInfo.appendChild(clientHeading);
+          leftInfo.appendChild(titleP);
+
+          const priceDiv = document.createElement('div');
+          priceDiv.className = 'font-serif text-2xl text-sb-charcoal whitespace-nowrap';
+          priceDiv.textContent = `£${Number(inv.amount || 0).toFixed(2)}`;
+
+          topRow.appendChild(leftInfo);
+          topRow.appendChild(priceDiv);
+
+          const actions = document.createElement('div');
+          actions.className = 'flex flex-wrap items-center gap-2 pt-3 border-t border-sb-charcoal/10';
+
+          const copyLinkBtn = document.createElement('button');
+          copyLinkBtn.type = 'button';
+          copyLinkBtn.className = 'bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-charcoal hover:text-sb-alabaster px-3.5 py-2 text-[11px] uppercase tracking-wider font-bold transition-colors';
+          copyLinkBtn.textContent = 'Copy Link';
+          copyLinkBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(inv.clientUrl);
+              copyLinkBtn.textContent = 'Copied!';
+              setTimeout(() => { copyLinkBtn.textContent = 'Copy Link'; }, 2000);
+            } catch {}
+          });
+
+          const copyMsgBtn = document.createElement('button');
+          copyMsgBtn.type = 'button';
+          copyMsgBtn.className = 'border border-sb-charcoal/25 bg-sb-alabaster hover:border-sb-gold-brushed px-3.5 py-2 text-[11px] uppercase tracking-wider font-bold text-sb-charcoal transition-colors';
+          copyMsgBtn.textContent = 'Copy Message';
+          copyMsgBtn.addEventListener('click', async () => {
+            const msg = `Hi ${inv.client}, thank you for confirming your commission with SB Floristry. Your private payment page for ${inv.title} (£${Number(inv.amount || 0).toFixed(2)}) is ready here: ${inv.clientUrl}`;
+            try {
+              await navigator.clipboard.writeText(msg);
+              copyMsgBtn.textContent = 'Copied!';
+              setTimeout(() => { copyMsgBtn.textContent = 'Copy Message'; }, 2000);
+            } catch {}
+          });
+
+          const previewA = document.createElement('a');
+          previewA.href = inv.clientUrl;
+          previewA.target = '_blank';
+          previewA.rel = 'noopener';
+          previewA.className = 'border border-sb-charcoal/25 bg-white hover:border-sb-gold-brushed px-3.5 py-2 text-[11px] uppercase tracking-wider font-bold text-sb-charcoal transition-colors';
+          previewA.textContent = 'Preview ↗';
+
+          const shopifyA = document.createElement('a');
+          shopifyA.href = inv.adminUrl || '#';
+          shopifyA.target = '_blank';
+          shopifyA.rel = 'noopener';
+          shopifyA.className = 'border border-sb-charcoal/25 bg-white hover:border-sb-gold-brushed px-3.5 py-2 text-[11px] uppercase tracking-wider font-bold text-sb-charcoal transition-colors';
+          shopifyA.textContent = 'Shopify ↗';
+
+          const newQuoteBtn = document.createElement('button');
+          newQuoteBtn.type = 'button';
+          newQuoteBtn.className = 'text-[11px] uppercase tracking-wider font-bold text-[#8A6B2F] hover:underline px-2 py-2';
+          newQuoteBtn.textContent = '+ New Quote';
+          newQuoteBtn.addEventListener('click', () => {
+            fillClientFields(inv);
+            switchStudioTab('create');
+            document.getElementById('sg-title')?.focus();
+          });
+
+          const emailToggleBtn = document.createElement('button');
+          emailToggleBtn.type = 'button';
+          emailToggleBtn.className = 'border border-sb-charcoal/25 bg-white hover:border-sb-gold-brushed px-3.5 py-2 text-[11px] uppercase tracking-wider font-bold text-sb-charcoal transition-colors';
+          emailToggleBtn.textContent = 'Email';
+
+          const invEmailWrap = document.createElement('div');
+          invEmailWrap.className = 'hidden pt-3 border-t border-sb-charcoal/10 flex flex-col sm:flex-row gap-2 items-stretch sm:items-center';
+          const invEmailInput = document.createElement('input');
+          invEmailInput.type = 'email';
+          invEmailInput.value = inv.clientEmail || '';
+          invEmailInput.placeholder = 'client@example.com';
+          invEmailInput.className = 'flex-1 bg-sb-alabaster border border-gray-300 focus:border-sb-gold-brushed outline-none px-3 py-2 text-xs text-sb-charcoal';
+          const invEmailSend = document.createElement('button');
+          invEmailSend.type = 'button';
+          invEmailSend.className = 'bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-4 py-2 text-[11px] uppercase tracking-wider font-bold transition-colors';
+          invEmailSend.textContent = 'Send Quote Email';
+          const invEmailStatus = document.createElement('span');
+          invEmailStatus.className = 'hidden text-xs';
+
+          emailToggleBtn.addEventListener('click', () => {
+            invEmailWrap.classList.toggle('hidden');
+            if (!invEmailWrap.classList.contains('hidden')) invEmailInput.focus();
+          });
+          invEmailSend.addEventListener('click', async () => {
+            await sendQuoteEmail(inv, invEmailInput.value.trim(), invEmailStatus, invEmailSend);
+            invEmailStatus.className = invEmailStatus.textContent.includes('sent')
+              ? 'text-xs text-emerald-700 font-bold'
+              : 'text-xs text-red-700 font-bold';
+          });
+
+          invEmailWrap.appendChild(invEmailInput);
+          invEmailWrap.appendChild(invEmailSend);
+          invEmailWrap.appendChild(invEmailStatus);
+
+          actions.appendChild(copyLinkBtn);
+          actions.appendChild(copyMsgBtn);
+          actions.appendChild(emailToggleBtn);
+          actions.appendChild(previewA);
+          if (inv.adminUrl) actions.appendChild(shopifyA);
+          actions.appendChild(newQuoteBtn);
+
+          if (!inv.isPaid && inv.numericId) {
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'ml-auto text-[11px] uppercase tracking-wider font-bold text-red-700 hover:text-red-900 px-2 py-2';
+            deleteBtn.textContent = 'Delete';
+            deleteBtn.addEventListener('click', async () => {
+              if (!window.confirm(`Delete unpaid Draft Order ${inv.name} (${inv.client}) from Shopify?`)) {
+                return;
+              }
+              deleteBtn.disabled = true;
+              deleteBtn.textContent = 'Deleting...';
+              try {
+                const res = await fetch('/api/payment-links/delete/', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    passcode: getPasscode(),
+                    numericId: inv.numericId,
+                  }),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                  window.alert(data.error || 'Unable to delete Draft Order.');
+                  deleteBtn.disabled = false;
+                  deleteBtn.textContent = 'Delete';
+                  return;
+                }
+                savedInvoices = savedInvoices.filter((item) => item.numericId !== inv.numericId);
+                if (invoicesCountBadge) {
+                  invoicesCountBadge.textContent = String(savedInvoices.length);
+                  invoicesCountBadge.classList.toggle('hidden', savedInvoices.length === 0);
+                }
+                renderInvoices();
+              } catch {
+                window.alert('Network error while deleting Draft Order.');
+                deleteBtn.disabled = false;
+                deleteBtn.textContent = 'Delete';
+              }
+            });
+            actions.appendChild(deleteBtn);
+          }
+
+          card.appendChild(topRow);
+          card.appendChild(actions);
+          card.appendChild(invEmailWrap);
+          invList.appendChild(card);
+        });
+      };
+
+      async function loadInvoices(silent = false) {
+        const passcode = getPasscode();
+        if (!passcode) {
+          if (!silent) invPasscodePrompt?.classList.remove('hidden');
+          return;
+        }
+
+        invPasscodePrompt?.classList.add('hidden');
+        if (!silent) {
+          invError?.classList.add('hidden');
+          invLoading?.classList.remove('hidden');
+        }
+
+        try {
+          const res = await fetch('/api/payment-links/list/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ passcode }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            if (!silent && invError) {
+              invError.textContent = data.error || 'Unable to load invoices.';
+              invError.classList.remove('hidden');
+            }
+            if (res.status === 401 && !silent) {
+              invPasscodePrompt?.classList.remove('hidden');
+            }
+            return;
+          }
+
+          savedInvoices = Array.isArray(data.invoices) ? data.invoices : [];
+          savedClients = Array.isArray(data.clients) ? data.clients : [];
+          invoicesLoaded = true;
+          invoicesStale = false;
+
+          if (invoicesCountBadge) {
+            invoicesCountBadge.textContent = String(savedInvoices.length);
+            invoicesCountBadge.classList.toggle('hidden', savedInvoices.length === 0);
+          }
+
+          renderRepeatClients(savedClients);
+          renderInvoices();
+        } catch {
+          if (!silent && invError) {
+            invError.textContent = 'Network error while loading Shopify invoices.';
+            invError.classList.remove('hidden');
+          }
+        } finally {
+          invLoading?.classList.add('hidden');
+        }
+      }
+
+      refreshInvoicesBtn?.addEventListener('click', () => loadInvoices(false));
+      invPasscodeSubmit?.addEventListener('click', () => {
+        const val = (invPasscodeInput?.value || '').trim();
+        if (val && passcodeInput) {
+          passcodeInput.value = val;
+          try { sessionStorage.setItem('sb_studio_passcode', val); } catch {}
+          loadInvoices(false);
+        }
+      });
+
+      invSearch?.addEventListener('input', renderInvoices);
+      invFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.invFilter || 'all';
+          invFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-sb-charcoal', active);
+            b.classList.toggle('text-sb-alabaster', active);
+            b.classList.toggle('border-sb-charcoal', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-sb-charcoal', !active);
+            b.classList.toggle('border-sb-charcoal/20', !active);
+          });
+          renderInvoices();
+        });
+      });
+
+      if (getPasscode()) {
+        loadInvoices(true);
+      }
+    });
+  </script>
+</Layout>
