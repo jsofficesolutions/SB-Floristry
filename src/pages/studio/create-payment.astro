@@ -1,5 +1,18 @@
 ---
+export const prerender = false;
+
 import Layout from '../../layouts/Layout.astro';
+import { verifyStudioAuth } from '../../utils/studioAuth';
+import siteData from '../../data/cms/global/site.json';
+
+const auth = await verifyStudioAuth(Astro.request, Astro.locals);
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+
+if (!auth.authenticated) {
+  Astro.response.status = auth.status;
+}
 ---
 
 <Layout
@@ -7,7 +20,35 @@ import Layout from '../../layouts/Layout.astro';
   description="Internal studio tool for generating private, locked client payment pages."
   robots="noindex, nofollow"
   minimalChrome={true}
+  disableViewTransitions={true}
 >
+  {!auth.authenticated ? (
+    <section class="min-h-screen bg-sb-alabaster text-sb-charcoal flex items-center justify-center p-6">
+      <div class="bg-white border border-sb-charcoal/15 p-10 max-w-lg text-center shadow-sm">
+        <img
+          src={siteData.brand.logo.src}
+          alt={siteData.brand.logo.alt}
+          class="h-12 mx-auto mb-6 object-contain bg-sb-obsidian px-3 py-1.5"
+        />
+        <span class="text-[#8A6B2F] text-xs tracking-[0.28em] uppercase font-bold block mb-3">
+          {auth.mode === 'misconfigured' ? 'Configuration Required' : 'Access Restricted'}
+        </span>
+        <h1 class="font-serif text-3xl text-sb-charcoal font-light mb-4">
+          {auth.mode === 'misconfigured' ? 'Studio Auth Not Configured' : 'Staff Sign-In Required'}
+        </h1>
+        <p class="text-sm text-[#2A2A2A] leading-relaxed mb-6">
+          {auth.error || 'Please sign in via Cloudflare Access to access the SB Floristry Payment Link Generator.'}
+        </p>
+        <a
+          href="/studio/"
+          class="inline-block bg-sb-obsidian text-sb-alabaster px-6 py-3 text-xs uppercase tracking-luxury font-bold"
+        >
+          Back to Studio Hub
+        </a>
+      </div>
+    </section>
+  ) : (
+    <>
   <!-- Minimal Studio Header -->
   <header class="bg-sb-charcoal text-sb-alabaster border-b border-sb-gold-brushed py-5 px-6">
     <div class="container mx-auto max-w-5xl grid grid-cols-1 sm:grid-cols-3 items-center gap-4">
@@ -25,7 +66,19 @@ import Layout from '../../layouts/Layout.astro';
           />
         </a>
       </div>
-      <div class="flex justify-center sm:justify-end">
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4">
+        <a
+          href="/studio/"
+          class="text-xs tracking-wider text-[#E8E4DC] hover:text-sb-gold-brushed transition-colors"
+        >
+          Studio Hub
+        </a>
+        <a
+          href="/studio/content/"
+          class="text-xs tracking-wider text-sb-gold-brushed hover:text-white transition-colors"
+        >
+          Content Manager
+        </a>
         <a
           href="/client-payment/"
           target="_blank"
@@ -691,10 +744,11 @@ import Layout from '../../layouts/Layout.astro';
   </footer>
 
   <script is:inline>
-    document.addEventListener('astro:page-load', () => {
-      const form = document.getElementById('studio-generator-form');
-      if (!form || form.dataset.initialized === 'true') return;
-      form.dataset.initialized = 'true';
+    (function () {
+      function initPaymentGenerator() {
+        const form = document.getElementById('studio-generator-form');
+        if (!form || form.dataset.initialized === 'true') return;
+        form.dataset.initialized = 'true';
 
       const passcodeInput = document.getElementById('sg-passcode');
       const refInput = document.getElementById('sg-ref');
@@ -1703,6 +1757,16 @@ import Layout from '../../layouts/Layout.astro';
       if (getPasscode()) {
         loadInvoices(true);
       }
-    });
+      }
+
+      document.addEventListener('astro:page-load', initPaymentGenerator);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPaymentGenerator);
+      } else {
+        initPaymentGenerator();
+      }
+    })();
   </script>
+    </>
+  )}
 </Layout>

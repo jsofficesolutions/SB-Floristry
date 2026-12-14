@@ -1,0 +1,260 @@
+{
+  "seo": {
+    "title": "Bespoke Luxury Bouquets Romford & Essex | SB Floristry",
+    "description": "Commission a florist-designed luxury bouquet from £120. Zero cheap fillers, matte-black & gold wrapping, hand-delivered within 12 miles of Romford.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/editorial/services-bouquets-hero.jpg"
+  },
+  "hero": {
+    "image": {
+      "src": "/images/editorial/services-bouquets-hero.jpg",
+      "alt": "Custom bespoke luxury hand-tied bouquet wrapped in matte black and gold",
+      "position": "50% 50%"
+    },
+    "eyebrow": "Bespoke Atelier Commissions • Romford & Essex",
+    "heading": "One-of-a-Kind Bouquets, Crafted Strictly to Order",
+    "subheading": "Never pulled from a chilled cabinet or copied from a catalogue. Share the mood—Sonja and Biljana will personally source rare seasonal stems and look after every detail.",
+    "primaryCta": {
+      "label": "Begin Your Commission",
+      "href": "#step-style"
+    },
+    "secondaryCta": {
+      "label": "How It Works ↓",
+      "href": "#the-journey"
+    },
+    "ribbon": "From £120  •  Sourced Fresh (5–7 Days)  •  Zero Filler Stems  •  Black & Gold Presentation"
+  },
+  "journeySteps": [
+    {
+      "number": "01",
+      "title": "Share the Mood",
+      "description": "Choose a style and scale below—no flower knowledge needed."
+    },
+    {
+      "number": "02",
+      "title": "Personal Review",
+      "description": "Sonja & Biljana confirm availability within 24–48 hrs. No payment today."
+    },
+    {
+      "number": "03",
+      "title": "Sourced for You",
+      "description": "Over 5–7 days, we reserve rare, heavy-headed stems directly from our growers."
+    },
+    {
+      "number": "04",
+      "title": "Hand-Delivered",
+      "description": "Conditioned in water, wrapped in black & gold, and brought personally to the door."
+    }
+  ],
+  "standard": {
+    "image": {
+      "src": "/images/editorial/home-lookbook-conditioning.jpg",
+      "alt": "Florist hand-conditioning champagne garden roses and luxury stems in the Romford studio",
+      "position": "50% 50%"
+    },
+    "imageCaption": "Hand-Conditioned to Order in Our Romford Studio",
+    "eyebrow": "The Bespoke Standard",
+    "heading": "Every Bouquet Starts With a Blank Worktable.",
+    "intro": "Unlike retail florists working from fixed recipes and chilled wholesale stock, every stem in your bouquet is procured specifically for your commission.",
+    "pillars": [
+      {
+        "title": "Rare Luxury-Grade Stems, Zero Fillers",
+        "description": "Heavy-headed garden roses, peonies, orchids, calla lilies, and ranunculus—never padded with carnations or gypsophila."
+      },
+      {
+        "title": "Generous, Statement Proportions",
+        "description": "Abundant, sculptural silhouettes built to make an unforgettable entrance the moment they are carried in."
+      },
+      {
+        "title": "Water-Conditioned Black & Gold Presentation",
+        "description": "Hydrated in water inside our structured matte-black studio bag with gold seal and a handwritten luxury gift card."
+      }
+    ],
+    "quote": "You never need to know flower names—simply share the colours they love or the occasion, and we will guide and look after every detail for you.",
+    "quoteAttribution": "Sonja & Biljana • Mother & Daughter Founders"
+  },
+  "moodStep": {
+    "eyebrow": "Step 01 of 03 • Aesthetic Direction",
+    "heading": "Choose a Mood to Inspire Your Brief",
+    "intro": "Select a direction below to guide your brief, or skip ahead to describe your own custom palette.",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Abundant & Romantic",
+        "description": "Soft blushes, warm ivories, champagne garden roses, and airy trailing foliage.",
+        "presetValue": "Abundant & Romantic — soft blushes, warm ivories & champagne garden roses",
+        "buttonLabel": "Select This Mood →",
+        "image": {
+          "src": "/images/editorial/services-bouquets-romantic.jpg",
+          "alt": "Abundant and romantic bespoke bouquet with garden roses",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "02",
+        "title": "Rich Jewel & Plum",
+        "description": "Deep amethyst, velvety burgundy, and opulent berry blooms layered at generous scale.",
+        "presetValue": "Rich Jewel & Plum — deep amethyst, velvety burgundy & berry tones",
+        "buttonLabel": "Select This Mood →",
+        "image": {
+          "src": "/images/editorial/services-bouquets-jewel.jpg",
+          "alt": "Rich jewel and plum luxury bespoke bouquet",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "03",
+        "title": "Sculptural & Modern",
+        "description": "Clean architectural spires, sculptural calla lilies, trailing amaranthus, and bold gallery-style contrast.",
+        "presetValue": "Sculptural & Modern — architectural spires, sculptural calla lilies & bold gallery contrast",
+        "buttonLabel": "Select This Mood →",
+        "image": {
+          "src": "/images/editorial/services-bouquets-sculptural.jpg",
+          "alt": "Sculptural bespoke bouquet with architectural leucadendron spires, dark calla lilies, crimson roses, and trailing amaranthus in matte-black wrap",
+          "position": "50% 50%"
+        }
+      }
+    ],
+    "gothicBanner": {
+      "image": {
+        "src": "/images/editorial/gothic-bouquet-portrait.jpg",
+        "alt": "Luxury black rose and black calla lily gothic bouquet wrapped in matte black",
+        "position": "50% 50%"
+      },
+      "eyebrow": "The Gothic Wing • Bespoke Dark Bouquets",
+      "heading": "Looking for Black Roses & Gothic Bouquets?",
+      "description": "Real velvety black roses, sleek black calla lilies, and deep oxblood blooms in matte black & gold—crafted to order from £120.",
+      "cta": {
+        "label": "View Gothic Bouquets →",
+        "href": "/edits/gothic/bouquets/"
+      }
+    }
+  },
+  "scaleStep": {
+    "eyebrow": "Step 02 of 03 • Proportions & Investment",
+    "heading": "Select Your Commission Scale",
+    "intro": "Every scale includes bespoke grower sourcing, water-conditioned studio presentation, and a handwritten card.",
+    "tiers": [
+      {
+        "title": "The Signature Commission",
+        "price": "From £120",
+        "description": "A generous luxury hand-tied bouquet crafted with seasonal focal blooms.",
+        "features": [
+          "Specialist-grade seasonal stems",
+          "Matte-black & gold water-conditioned bag",
+          "Handwritten luxury studio card"
+        ],
+        "selectValue": "The Signature Commission (£120 – £175)",
+        "tierLabel": "The Signature Commission (From £120)",
+        "buttonLabel": "Choose Signature Scale ↓",
+        "badge": "",
+        "highlighted": false
+      },
+      {
+        "title": "The Statement Commission",
+        "price": "From £180",
+        "description": "Expanded stem count, rarer varieties, and room-commanding volume for milestone gifts.",
+        "features": [
+          "Higher stem density & rarer varieties",
+          "Dramatic proportions for milestones",
+          "Matte-black & gold water-conditioned bag"
+        ],
+        "selectValue": "The Statement Commission (£180 – £245)",
+        "tierLabel": "The Statement Commission (From £180)",
+        "buttonLabel": "Choose Statement Scale ↓",
+        "badge": "Most Requested",
+        "highlighted": true
+      },
+      {
+        "title": "The Grand Commission",
+        "price": "£250+",
+        "description": "An extraordinary, oversized studio creation built from our rarest weekly stems.",
+        "features": [
+          "Showstopping gallery-scale volume",
+          "Priority rare weekly grower blooms",
+          "Optional stoneware vessel styling"
+        ],
+        "selectValue": "The Grand Commission (£250+)",
+        "tierLabel": "The Grand Commission (£250+)",
+        "buttonLabel": "Choose Grand Scale ↓",
+        "badge": "",
+        "highlighted": false
+      }
+    ]
+  },
+  "briefForm": {
+    "eyebrow": "Step 03 of 03 • Your Personal Brief",
+    "heading": "Complete Your Bouquet Brief",
+    "intro": "Tell us as much or as little as you like—we will look after the rest and reply within 24–48 hours.",
+    "assurances": [
+      {
+        "title": "5–7 Days’ Notice",
+        "subtitle": "Sourced fresh to order"
+      },
+      {
+        "title": "12-Mile Hand-Delivery",
+        "subtitle": "Romford & surrounds, or Collection"
+      },
+      {
+        "title": "Zero Upfront Payment",
+        "subtitle": "Private link sent once confirmed"
+      }
+    ],
+    "successHeading": "Thank You — Your Bouquet Brief Is With Us",
+    "successBody": "Sonja and Biljana have received your bouquet brief and will review stem availability for your chosen date within 24 to 48 hours. Once confirmed, we will send your private, secure checkout link.",
+    "part1Heading": "01 • Scale & Aesthetic",
+    "budgetLabel": "Preferred Scale *",
+    "paletteLabel": "Colour Palette & Mood *",
+    "palettePlaceholder": "e.g. Soft ivory & champagne, rich plum tones, or 'I trust your eye for a milestone birthday'...",
+    "photosLabel": "Inspiration Photos (Optional)",
+    "photosHint": "Up to 3 images (5MB each)",
+    "part2Heading": "02 • Delivery & Personal Touch",
+    "dateLabel": "Preferred Delivery or Collection Date *",
+    "dateHint": "Please allow 5–7 days’ notice",
+    "postcodeLabel": "Delivery Postcode (or “Studio Collection”) *",
+    "postcodeHint": "Hand-delivery within 12 miles of Romford",
+    "notesLabel": "Handwritten Card Note or Stem Preferences (Optional)",
+    "notesPlaceholder": "Your handwritten card message, favourite blooms, or anything to avoid...",
+    "part3Heading": "03 • Your Contact Details",
+    "nameLabel": "Your Name *",
+    "emailLabel": "Email Address *",
+    "phoneLabel": "Mobile Number *",
+    "submitLabel": "Send My Commission Brief",
+    "reassurancePrefix": "You are in safe hands—no payment is taken today. Once Sonja & Biljana confirm stem availability, we email your private payment link (Apple Pay, Shop Pay & card). Prefer to speak with us first? Call"
+  },
+  "faq": {
+    "eyebrow": "Good to Know",
+    "heading": "Questions & Delivery Details",
+    "items": [
+      {
+        "question": "What if I don’t know which flowers to ask for?",
+        "answer": "That is the beauty of commissioning a floral studio. Simply tell us the occasion, a mood, or colours the recipient loves—or leave the palette to us. You can also mention any favourite blooms or flowers to avoid, and Sonja and Biljana will curate the finest stems of the week around your brief."
+      },
+      {
+        "question": "Why do bespoke bouquets require 5–7 days’ notice?",
+        "answer": "We never keep leftover retail stock in a chiller cabinet. Ordering 5 to 7 days ahead lets us reserve rare, heavy-headed varieties directly from our trusted growers specifically for your bouquet—ensuring peak freshness and longer vase life."
+      },
+      {
+        "question": "Which towns do you hand-deliver to (and can I collect)?",
+        "answer": "To guarantee every bouquet arrives upright, hydrated, and pristine—never shaken inside a postal courier van—we hand-deliver personally within 12 miles of our Romford studio, covering Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Loughton, Epping, and Wanstead. Collection by appointment from our Romford studio is also welcome.",
+        "extraPrefix": "Planning a wedding, private celebration, or installation in Central London or wider Essex?",
+        "extraLink": {
+          "label": "Explore Weddings & Events →",
+          "href": "/weddings-events/"
+        }
+      },
+      {
+        "question": "How does confirmation and payment work?",
+        "answer": "Submitting a brief takes no payment upfront. Biljana and Sonja review every enquiry within 24 to 48 hours, confirm your date and stem direction, and email you a private, secure SB Floristry checkout link supporting Apple Pay, Shop Pay, and all major cards."
+      },
+      {
+        "question": "Are black-and-gold wrapping and a handwritten card included?",
+        "answer": "Yes. Every bespoke bouquet leaves our studio conditioned in water, wrapped in signature matte-black paper, seated in a structured black SB Floristry presentation bag with our gold seal, and accompanied by a handwritten luxury gift card."
+      }
+    ],
+    "storyPrompt": "Meet the mother-and-daughter studio looking after your bouquet →",
+    "storyLink": {
+      "label": "Read Our Story",
+      "href": "/our-story/"
+    }
+  }
+}

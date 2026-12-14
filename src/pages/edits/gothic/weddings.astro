@@ -1,58 +1,85 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import c from '../../../data/cms/pages/gothic-weddings.json';
+import siteData from '../../../data/cms/global/site.json';
+import { cmsText, cmsImage, cmsLink } from '../../../utils/cmsAttrs';
+
+const journeyClasses = [
+  'py-10 md:px-7 md:pl-0 reveal',
+  'py-10 md:px-7 md:pr-0 lg:pr-7 md:border-l lg:border-l-0 border-sb-gold-brushed/20 reveal',
+  'py-10 md:px-7 md:pl-0 lg:pl-7 reveal',
+  'py-10 md:px-7 md:pr-0 md:border-l lg:border-l-0 border-sb-gold-brushed/20 reveal',
+];
 ---
 
 <Layout
-  title="Gothic & Dark Romantic Wedding Florist Essex & London | SB Floristry"
-  description="Luxury gothic and dark-romantic wedding flowers across Essex & London. Black rose bridal bouquets, candlelit ceremony arches, and moody venue styling for 2027."
+  title={c.seo.title}
+  description={c.seo.description}
+  ogImage={c.seo.ogImage}
   theme="dark"
 >
   <!-- Section 1: Hero -->
   <section class="relative min-h-[76vh] flex items-center overflow-hidden bg-sb-obsidian text-sb-alabaster border-b border-sb-gold-brushed/25">
     <div class="absolute inset-0">
       <img
-        src="/images/editorial/gothic-weddings-hero.jpg"
-        alt="Candlelit gothic and dark-romantic wedding ceremony arch and aisle meadows"
+        src={c.hero.image.src}
+        alt={c.hero.image.alt}
         class="w-full h-full object-cover hero-zoom opacity-70"
         loading="eager"
+        style={`object-position: ${c.hero.image.position || '50% 50%'};`}
+        {...cmsImage('pages/gothic-weddings', 'hero.image', 'Gothic Weddings Hero Image')}
       />
       <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian via-black/55 to-black/30"></div>
     </div>
 
     <div class="relative z-10 container mx-auto px-6 py-24 max-w-4xl text-center">
       <nav aria-label="Breadcrumb" class="text-[10px] tracking-luxury uppercase font-bold text-gray-400 mb-6 flex justify-center items-center gap-2">
-        <a href="/edits/gothic/" class="hover:text-sb-gold-brushed transition-colors">The Gothic Wing</a>
+        <a href={c.hero.breadcrumbParent.href} class="hover:text-sb-gold-brushed transition-colors" {...cmsLink('pages/gothic-weddings', 'hero.breadcrumbParent', 'Breadcrumb Parent')}>{c.hero.breadcrumbParent.label}</a>
         <span>/</span>
-        <span class="text-sb-gold-brushed">Gothic Weddings</span>
+        <span class="text-sb-gold-brushed" {...cmsText('pages/gothic-weddings', 'hero.breadcrumbCurrent', 'Breadcrumb Current')}>{c.hero.breadcrumbCurrent}</span>
       </nav>
 
-      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        2027 &amp; 2028 Bookings Open &bull; Essex &amp; Greater London
+      <span
+        class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/gothic-weddings', 'hero.eyebrow', 'Hero Eyebrow')}
+      >
+        {c.hero.eyebrow}
       </span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-7 reveal-gothic-title">
-        Gothic &amp; Dark-Romantic Wedding Floristry
+      <h1
+        class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-7 reveal-gothic-title"
+        {...cmsText('pages/gothic-weddings', 'hero.heading', 'Hero Headline')}
+      >
+        {c.hero.heading}
       </h1>
-      <p class="text-[17px] md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-2xl mx-auto mb-10">
-        For couples drawn to candlelit depth over traditional pastels—velvety black roses, dark calla lilies, and oxblood florals designed and styled on-site by Biljana &amp; Sonja.
+      <p
+        class="text-[17px] md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-2xl mx-auto mb-10"
+        {...cmsText('pages/gothic-weddings', 'hero.subheading', 'Hero Subheading')}
+      >
+        {c.hero.subheading}
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-10">
         <a
-          href="#gothic-wedding-brief"
+          href={c.hero.primaryCta.href}
           class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-10 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          {...cmsLink('pages/gothic-weddings', 'hero.primaryCta', 'Hero Primary CTA')}
         >
-          Request a Wedding Consultation
+          {c.hero.primaryCta.label}
         </a>
         <a
-          href="#gothic-wedding-pieces"
+          href={c.hero.secondaryCta.href}
           class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/50 pb-1 hover:text-sb-gold-brushed transition-colors"
+          {...cmsLink('pages/gothic-weddings', 'hero.secondaryCta', 'Hero Secondary Link')}
         >
-          See What We Design &darr;
+          {c.hero.secondaryCta.label}
         </a>
       </div>
 
-      <p class="text-[11px] uppercase tracking-[0.2em] text-[#C9A962] font-bold">
-        Limited Annual Dates &nbsp;&bull;&nbsp; Essex &amp; London Venues &nbsp;&bull;&nbsp; Full On-Site Styling &amp; Clear-Down
+      <p
+        class="text-[11px] uppercase tracking-[0.2em] text-[#C9A962] font-bold"
+        {...cmsText('pages/gothic-weddings', 'hero.ribbon', 'Hero Assurance Strip')}
+      >
+        {c.hero.ribbon}
       </p>
     </div>
   </section>
@@ -60,120 +87,95 @@ import Layout from '../../../layouts/Layout.astro';
   <!-- Section 2: 4-Step White-Glove Bridal Ribbon -->
   <section class="bg-sb-obsidian text-sb-alabaster border-b border-sb-gold-brushed/25">
     <div class="container mx-auto px-6 max-w-7xl">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-sb-gold-brushed/20">
-        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#C9A962] block mb-2">01</span>
-          <p class="font-serif text-xl text-sb-alabaster font-light mb-2">Share Date &amp; Mood</p>
-          <p class="text-[15px] text-[#E8E4DC]/85 font-light leading-relaxed">
-            Tell us your venue, date, and a handful of inspiration images—no floral jargon required.
-          </p>
-        </div>
-
-        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 80ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#C9A962] block mb-2">02</span>
-          <p class="font-serif text-xl text-sb-alabaster font-light mb-2">Consultation &amp; Proposal</p>
-          <p class="text-[15px] text-[#E8E4DC]/85 font-light leading-relaxed">
-            We review your venue layout and create a visual, itemised dark-floral proposal.
-          </p>
-        </div>
-
-        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 160ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#C9A962] block mb-2">03</span>
-          <p class="font-serif text-xl text-sb-alabaster font-light mb-2">Dark-Stem Sourcing</p>
-          <p class="text-[15px] text-[#E8E4DC]/85 font-light leading-relaxed">
-            A booking deposit locks your date; we reserve rare black &amp; oxblood blooms from growers.
-          </p>
-        </div>
-
-        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 240ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#C9A962] block mb-2">04</span>
-          <p class="font-serif text-xl text-sb-alabaster font-light mb-2">On-Site Styling</p>
-          <p class="text-[15px] text-[#E8E4DC]/85 font-light leading-relaxed">
-            Biljana, Sonja &amp; our team install every piece on the day and return for clear-down.
-          </p>
-        </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 lg:divide-x divide-sb-gold-brushed/20">
+        {c.journeySteps.map((step, idx) => (
+          <div class={journeyClasses[idx % 4]} style={idx > 0 ? `transition-delay: ${idx * 80}ms;` : undefined}>
+            <span
+              class="font-serif italic text-2xl md:text-3xl text-[#C9A962] block mb-2"
+              {...cmsText('pages/gothic-weddings', `journeySteps.${idx}.number`, `Step ${idx + 1} Number`)}
+            >{step.number}</span>
+            <p
+              class="font-serif text-xl text-sb-alabaster font-light mb-2"
+              {...cmsText('pages/gothic-weddings', `journeySteps.${idx}.title`, `Step ${idx + 1} Title`)}
+            >{step.title}</p>
+            <p
+              class="text-[15px] text-[#E8E4DC]/85 font-light leading-relaxed"
+              {...cmsText('pages/gothic-weddings', `journeySteps.${idx}.description`, `Step ${idx + 1} Text`)}
+            >
+              {step.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Section 3: What We Create (3 Visual Cards) -->
+  <!-- Section 3: What We Create -->
   <section id="gothic-wedding-pieces" class="py-24 bg-[#121212] text-sb-alabaster border-b border-sb-gold-brushed/20">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Bespoke Wedding Elements
+        <span
+          class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/gothic-weddings', 'pieces.eyebrow', 'Pieces Eyebrow')}
+        >
+          {c.pieces.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-4 reveal-gothic-title">
-          What We Design for Your Day
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-4 reveal-gothic-title"
+          {...cmsText('pages/gothic-weddings', 'pieces.heading', 'Pieces Heading')}
+        >
+          {c.pieces.heading}
         </h2>
-        <p class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed">
-          Every celebration is designed around your venue architecture—pure noir, deep crimson &amp; plum, or moody accents woven with ivory.
+        <p
+          class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed"
+          {...cmsText('pages/gothic-weddings', 'pieces.intro', 'Pieces Intro')}
+        >
+          {c.pieces.intro}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-        <article class="border border-sb-gold-brushed/30 bg-sb-obsidian overflow-hidden flex flex-col reveal">
-          <div class="aspect-[4/5] overflow-hidden border-b border-sb-gold-brushed/20 reveal-gothic-image">
-            <img
-              src="/images/editorial/gothic-bouquet-portrait.jpg"
-              alt="Gothic black rose and black calla lily bridal bouquet"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8">
-            <span class="font-serif italic text-3xl text-[#C9A962] block mb-2">01</span>
-            <h3 class="font-serif text-2xl text-sb-alabaster font-light mb-3">Bridal &amp; Party Florals</h3>
-            <p class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed">
-              Cascading or hand-tied black roses, calla lilies, oxblood garden roses, and silk or velvet ribbons.
-            </p>
-          </div>
-        </article>
-
-        <article class="border border-sb-gold-brushed/30 bg-sb-obsidian overflow-hidden flex flex-col reveal" style="transition-delay: 100ms;">
-          <div class="aspect-[4/5] overflow-hidden border-b border-sb-gold-brushed/20 reveal-gothic-image">
-            <img
-              src="/images/editorial/gothic-weddings-hero.jpg"
-              alt="Dark romantic wedding ceremony arch and aisle meadow with taper candles"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8">
-            <span class="font-serif italic text-3xl text-[#C9A962] block mb-2">02</span>
-            <h3 class="font-serif text-2xl text-sb-alabaster font-light mb-3">Ceremony Arches &amp; Aisles</h3>
-            <p class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed">
-              Asymmetric floral meadows, broken arches, and historic stone or manor doorways framed in shadow and candlelight.
-            </p>
-          </div>
-        </article>
-
-        <article class="border border-sb-gold-brushed/30 bg-sb-obsidian overflow-hidden flex flex-col reveal" style="transition-delay: 200ms;">
-          <div class="aspect-[4/5] overflow-hidden border-b border-sb-gold-brushed/20 reveal-gothic-image">
-            <img
-              src="/images/editorial/services-weddings-gala.jpg"
-              alt="Candlelit dark-romantic reception tablescapes with deep burgundy florals"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8">
-            <span class="font-serif italic text-3xl text-[#C9A962] block mb-2">03</span>
-            <h3 class="font-serif text-2xl text-sb-alabaster font-light mb-3">Candlelit Tables &amp; Staircases</h3>
-            <p class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed">
-              Dark stoneware compotes, taper candle styling, trailing amaranthus, and sweeping staircase installations.
-            </p>
-          </div>
-        </article>
+        {c.pieces.cards.map((card, idx) => (
+          <article class="border border-sb-gold-brushed/30 bg-sb-obsidian overflow-hidden flex flex-col reveal" style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}>
+            <div class="aspect-[4/5] overflow-hidden border-b border-sb-gold-brushed/20 reveal-gothic-image">
+              <img
+                src={card.image.src}
+                alt={card.image.alt}
+                class="w-full h-full object-cover"
+                loading="lazy"
+                style={`object-position: ${card.image.position || '50% 50%'};`}
+                {...cmsImage('pages/gothic-weddings', `pieces.cards.${idx}.image`, `${card.title} Image`)}
+              />
+            </div>
+            <div class="p-8">
+              <span
+                class="font-serif italic text-3xl text-[#C9A962] block mb-2"
+                {...cmsText('pages/gothic-weddings', `pieces.cards.${idx}.number`, `Piece ${idx + 1} Number`)}
+              >{card.number}</span>
+              <h3
+                class="font-serif text-2xl text-sb-alabaster font-light mb-3"
+                {...cmsText('pages/gothic-weddings', `pieces.cards.${idx}.title`, `Piece ${idx + 1} Title`)}
+              >{card.title}</h3>
+              <p
+                class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed"
+                {...cmsText('pages/gothic-weddings', `pieces.cards.${idx}.description`, `Piece ${idx + 1} Description`)}
+              >
+                {card.description}
+              </p>
+            </div>
+          </article>
+        ))}
       </div>
 
-      <!-- Founder Duality Reassurance Strip -->
       <div class="border-l-2 border-[#C9A962] bg-sb-obsidian/80 px-8 py-6 max-w-4xl mx-auto reveal">
         <p class="font-serif italic text-lg md:text-xl text-sb-alabaster leading-relaxed mb-2">
-          &ldquo;Want moody gothic drama softened with timeless ivory or champagne? Sonja and Biljana combine classic romance with dark-editorial precision—so your florals feel unmistakably yours.&rdquo;
+          &ldquo;<span {...cmsText('pages/gothic-weddings', 'pieces.dualityQuote', 'Duality Quote')}>{c.pieces.dualityQuote}</span>&rdquo;
         </p>
-        <p class="text-[11px] uppercase tracking-[0.2em] font-bold text-[#C9A962]">
-          Sonja &amp; Biljana &bull; Mother &amp; Daughter Studio
+        <p
+          class="text-[11px] uppercase tracking-[0.2em] font-bold text-[#C9A962]"
+          {...cmsText('pages/gothic-weddings', 'pieces.dualityAttribution', 'Quote Attribution')}
+        >
+          {c.pieces.dualityAttribution}
         </p>
       </div>
     </div>
@@ -183,83 +185,72 @@ import Layout from '../../../layouts/Layout.astro';
   <section class="py-24 bg-sb-obsidian text-sb-alabaster border-b border-sb-gold-brushed/20">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Investment Guide
+        <span
+          class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/gothic-weddings', 'investment.eyebrow', 'Investment Eyebrow')}
+        >
+          {c.investment.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-4 reveal-gothic-title">
-          Select Your Wedding Scale
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-4 reveal-gothic-title"
+          {...cmsText('pages/gothic-weddings', 'investment.heading', 'Investment Heading')}
+        >
+          {c.investment.heading}
         </h2>
-        <p class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed">
-          Every wedding is quoted individually around stem rarity, venue logistics, and scale.
+        <p
+          class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed"
+          {...cmsText('pages/gothic-weddings', 'investment.intro', 'Investment Intro')}
+        >
+          {c.investment.intro}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <article class="border border-sb-gold-brushed/30 bg-[#121212] p-8 md:p-10 flex flex-col justify-between reveal">
-          <div>
-            <h3 class="font-serif text-2xl text-sb-alabaster font-light mb-2">
-              Intimate &amp; Bridal Party
-            </h3>
-            <p class="font-serif text-3xl text-[#C9A962] font-normal mb-4">
-              From £1,500
-            </p>
-            <p class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed mb-8">
-              Dark bridal &amp; bridesmaid bouquets, buttonholes, ceremony focal pieces, and refined table accents for smaller gatherings.
-            </p>
-          </div>
-          <button
-            type="button"
-            data-select-wedding-tier="£1,500 – £2,500 (Intimate & Bridal Party)"
-            class="w-full border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
+        {c.investment.tiers.map((tier, idx) => (
+          <article
+            class={`border ${tier.highlighted ? 'border-sb-gold-brushed relative' : 'border-sb-gold-brushed/30'} bg-[#121212] p-8 md:p-10 flex flex-col justify-between reveal`}
+            style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}
           >
-            Select This Guide &darr;
-          </button>
-        </article>
-
-        <article class="border border-sb-gold-brushed bg-[#121212] p-8 md:p-10 relative flex flex-col justify-between reveal" style="transition-delay: 100ms;">
-          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-sb-gold-brushed text-sb-obsidian text-[10px] uppercase tracking-[0.22em] font-bold px-4 py-1 whitespace-nowrap">
-            Most Popular
-          </span>
-          <div>
-            <h3 class="font-serif text-2xl text-sb-alabaster font-light mb-2">
-              Full-Service Gothic Styling
-            </h3>
-            <p class="font-serif text-3xl text-[#C9A962] font-normal mb-4">
-              £2,500 – £3,500+
-            </p>
-            <p class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed mb-8">
-              Complete bridal party, ceremony arch or aisle meadows, candlelit reception tables, hired dark vessels, and full on-site styling.
-            </p>
-          </div>
-          <button
-            type="button"
-            data-select-wedding-tier="£2,500 – £3,500+ (Full-Service Gothic Wedding)"
-            class="w-full bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
-          >
-            Select This Guide &darr;
-          </button>
-        </article>
-
-        <article class="border border-sb-gold-brushed/30 bg-[#121212] p-8 md:p-10 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
-          <div>
-            <h3 class="font-serif text-2xl text-sb-alabaster font-light mb-2">
-              Estate &amp; Manor Productions
-            </h3>
-            <p class="font-serif text-3xl text-[#C9A962] font-normal mb-4">
-              £3,500+
-            </p>
-            <p class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed mb-8">
-              Monumental staircase cascades, large-scale marquee or historic estate installations, and bespoke multi-room production.
-            </p>
-          </div>
-          <button
-            type="button"
-            data-select-wedding-tier="£3,500+ (Estate & Manor Production)"
-            class="w-full border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
-          >
-            Select This Guide &darr;
-          </button>
-        </article>
+            {tier.badge && (
+              <span
+                class="absolute -top-3 left-1/2 -translate-x-1/2 bg-sb-gold-brushed text-sb-obsidian text-[10px] uppercase tracking-[0.22em] font-bold px-4 py-1 whitespace-nowrap"
+                {...cmsText('pages/gothic-weddings', `investment.tiers.${idx}.badge`, `Tier ${idx + 1} Badge`)}
+              >
+                {tier.badge}
+              </span>
+            )}
+            <div>
+              <h3
+                class="font-serif text-2xl text-sb-alabaster font-light mb-2"
+                {...cmsText('pages/gothic-weddings', `investment.tiers.${idx}.title`, `Tier ${idx + 1} Title`)}
+              >
+                {tier.title}
+              </h3>
+              <p
+                class="font-serif text-3xl text-[#C9A962] font-normal mb-4"
+                {...cmsText('pages/gothic-weddings', `investment.tiers.${idx}.price`, `Tier ${idx + 1} Price`)}
+              >
+                {tier.price}
+              </p>
+              <p
+                class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed mb-8"
+                {...cmsText('pages/gothic-weddings', `investment.tiers.${idx}.description`, `Tier ${idx + 1} Description`)}
+              >
+                {tier.description}
+              </p>
+            </div>
+            <button
+              type="button"
+              data-select-wedding-tier={tier.selectValue}
+              class={tier.highlighted
+                ? 'w-full bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer'
+                : 'w-full border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer'}
+              {...cmsText('pages/gothic-weddings', `investment.tiers.${idx}.buttonLabel`, `Tier ${idx + 1} Button`)}
+            >
+              {tier.buttonLabel}
+            </button>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -268,14 +259,23 @@ import Layout from '../../../layouts/Layout.astro';
   <section id="gothic-wedding-brief" class="py-24 bg-[#121212] text-sb-alabaster border-b border-sb-gold-brushed/20 scroll-mt-20">
     <div class="container mx-auto px-6 max-w-3xl">
       <div class="text-center mb-12 reveal">
-        <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          2027 &amp; 2028 Bookings
+        <span
+          class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/gothic-weddings', 'briefForm.eyebrow', 'Form Eyebrow')}
+        >
+          {c.briefForm.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-4 reveal-gothic-title">
-          Request a Gothic Wedding Consultation
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-4 reveal-gothic-title"
+          {...cmsText('pages/gothic-weddings', 'briefForm.heading', 'Form Heading')}
+        >
+          {c.briefForm.heading}
         </h2>
-        <p class="text-[#E8E4DC] font-light leading-relaxed">
-          Share your date, venue, and early vision—even if it is just a moodboard or colour note. Biljana and Sonja reply within 24 to 48 hours.
+        <p
+          class="text-[#E8E4DC] font-light leading-relaxed"
+          {...cmsText('pages/gothic-weddings', 'briefForm.intro', 'Form Intro')}
+        >
+          {c.briefForm.intro}
         </p>
       </div>
 
@@ -283,19 +283,18 @@ import Layout from '../../../layouts/Layout.astro';
         id="gothic-wedding-form"
         data-enquire-form
         data-dark-form="true"
-        data-success-heading="Thank You — Your Wedding Enquiry Is With Us"
-        data-success-body="Biljana and Sonja have received your gothic wedding brief and will check studio availability for your date within 24 to 48 hours."
+        data-success-heading={c.briefForm.successHeading}
+        data-success-body={c.briefForm.successBody}
         class="space-y-8 border border-sb-gold-brushed/40 bg-sb-obsidian p-8 md:p-12 reveal"
       >
         <input type="hidden" name="interest" value="Gothic / Dark-Romantic Wedding" />
         <input type="hidden" name="sourcePage" value="/edits/gothic/weddings" />
-
         <div data-form-status class="hidden"></div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="gwed-date" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Wedding Date *
+            <label for="gwed-date" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-weddings', 'briefForm.dateLabel', 'Date Label')}>
+              {c.briefForm.dateLabel}
             </label>
             <input
               id="gwed-date"
@@ -307,23 +306,23 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="gwed-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Venue Name &amp; Town *
+            <label for="gwed-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-weddings', 'briefForm.postcodeLabel', 'Venue Label')}>
+              {c.briefForm.postcodeLabel}
             </label>
             <input
               id="gwed-postcode"
               type="text"
               name="postcode"
               required
-              placeholder="e.g. Maylands Golf Club, Essex or London venue"
+              placeholder={c.briefForm.postcodePlaceholder}
               class="w-full bg-transparent border-b border-white/25 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-alabaster text-base placeholder-gray-500"
             />
           </div>
         </div>
 
         <div class="space-y-2">
-          <label for="gwed-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-            Approximate Floral Budget *
+          <label for="gwed-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-weddings', 'briefForm.budgetLabel', 'Budget Label')}>
+            {c.briefForm.budgetLabel}
           </label>
           <select
             id="gwed-budget"
@@ -331,29 +330,29 @@ import Layout from '../../../layouts/Layout.astro';
             required
             class="w-full bg-sb-obsidian border-b border-white/25 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-alabaster text-base"
           >
-            <option value="£1,500 – £2,500 (Intimate & Bridal Party)">£1,500 – £2,500 (Intimate &amp; Bridal Party)</option>
-            <option value="£2,500 – £3,500+ (Full-Service Gothic Wedding)">£2,500 – £3,500+ (Full-Service Gothic Wedding)</option>
-            <option value="£3,500+ (Estate & Manor Production)">£3,500+ (Estate &amp; Manor Production)</option>
+            {c.investment.tiers.map((tier) => (
+              <option value={tier.selectValue}>{tier.selectValue}</option>
+            ))}
           </select>
         </div>
 
         <div class="space-y-2">
-          <label for="gwed-palette" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-            Palette, Mood &amp; Elements Required *
+          <label for="gwed-palette" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-weddings', 'briefForm.paletteLabel', 'Palette Label')}>
+            {c.briefForm.paletteLabel}
           </label>
           <textarea
             id="gwed-palette"
             name="palette"
             rows="3"
             required
-            placeholder="e.g. Black roses & oxblood with ivory accents, bridal bouquet, ceremony arch, candlelit long tables..."
+            placeholder={c.briefForm.palettePlaceholder}
             class="w-full bg-transparent border-b border-white/25 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-alabaster text-base placeholder-gray-500 resize-y"
           ></textarea>
         </div>
 
         <div class="space-y-2">
-          <label for="gwed-photos" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-            Moodboard / Inspiration Photos (Optional)
+          <label for="gwed-photos" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-weddings', 'briefForm.photosLabel', 'Photos Label')}>
+            {c.briefForm.photosLabel}
           </label>
           <input
             id="gwed-photos"
@@ -363,14 +362,16 @@ import Layout from '../../../layouts/Layout.astro';
             multiple
             class="w-full text-sm text-[#E8E4DC] file:mr-4 file:py-2 file:px-4 file:border file:border-sb-gold-brushed/40 file:text-xs file:uppercase file:tracking-wider file:bg-sb-obsidian file:text-sb-gold-brushed hover:file:bg-sb-gold-brushed hover:file:text-sb-obsidian cursor-pointer"
           />
-          <p class="text-[11px] text-gray-400 font-light">Up to 3 images (5MB each)</p>
+          <p class="text-[11px] text-gray-400 font-light" {...cmsText('pages/gothic-weddings', 'briefForm.photosHint', 'Photos Hint')}>
+            {c.briefForm.photosHint}
+          </p>
           <p data-file-status class="hidden text-xs text-sb-gold-brushed font-medium"></p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="space-y-2">
-            <label for="gwed-name" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Your Name(s) *
+            <label for="gwed-name" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-weddings', 'briefForm.nameLabel', 'Name Label')}>
+              {c.briefForm.nameLabel}
             </label>
             <input
               id="gwed-name"
@@ -382,8 +383,8 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="gwed-email" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Email Address *
+            <label for="gwed-email" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-weddings', 'briefForm.emailLabel', 'Email Label')}>
+              {c.briefForm.emailLabel}
             </label>
             <input
               id="gwed-email"
@@ -395,8 +396,8 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="gwed-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Mobile Number *
+            <label for="gwed-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-weddings', 'briefForm.phoneLabel', 'Phone Label')}>
+              {c.briefForm.phoneLabel}
             </label>
             <input
               id="gwed-phone"
@@ -409,14 +410,14 @@ import Layout from '../../../layouts/Layout.astro';
         </div>
 
         <div class="space-y-2">
-          <label for="gwed-notes" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-            Guest Count or Additional Notes (Optional)
+          <label for="gwed-notes" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-weddings', 'briefForm.notesLabel', 'Notes Label')}>
+            {c.briefForm.notesLabel}
           </label>
           <textarea
             id="gwed-notes"
             name="message"
             rows="2"
-            placeholder="Approximate guest count, number of tables, or anything else you'd like us to know..."
+            placeholder={c.briefForm.notesPlaceholder}
             class="w-full bg-transparent border-b border-white/25 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-alabaster text-base placeholder-gray-500 resize-y"
           ></textarea>
         </div>
@@ -425,13 +426,17 @@ import Layout from '../../../layouts/Layout.astro';
           <button
             type="submit"
             class="w-full md:w-auto bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
+            {...cmsText('pages/gothic-weddings', 'briefForm.submitLabel', 'Submit Button Label')}
           >
-            Request My Wedding Consultation
+            {c.briefForm.submitLabel}
           </button>
         </div>
 
         <p class="text-xs text-gray-400 font-light leading-relaxed border-t border-white/10 pt-5">
-          Prefer to chat through your ideas first? Call Biljana &amp; Sonja on <a href="tel:+447712707849" class="text-sb-gold-brushed hover:underline">07712 707 849</a> or email <a href="mailto:info@sbfloristry.co.uk" class="text-sb-gold-brushed hover:underline">info@sbfloristry.co.uk</a>.
+          <span {...cmsText('pages/gothic-weddings', 'briefForm.directPrefix', 'Direct Prefix')}>{c.briefForm.directPrefix}</span>{' '}
+          <a href={siteData.contact.phoneHref} class="text-sb-gold-brushed hover:underline">{siteData.contact.phoneDisplay}</a>{' '}
+          <span {...cmsText('pages/gothic-weddings', 'briefForm.directMiddle', 'Direct Middle')}>{c.briefForm.directMiddle}</span>{' '}
+          <a href={`mailto:${siteData.contact.email}`} class="text-sb-gold-brushed hover:underline">{siteData.contact.email}</a>.
         </p>
       </form>
     </div>
@@ -441,70 +446,56 @@ import Layout from '../../../layouts/Layout.astro';
   <section class="py-20 bg-sb-obsidian text-sb-alabaster">
     <div class="container mx-auto px-6 max-w-3xl">
       <div class="text-center mb-12 reveal">
-        <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-3 block">
-          Good to Know
+        <span
+          class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-3 block"
+          {...cmsText('pages/gothic-weddings', 'faq.eyebrow', 'FAQ Eyebrow')}
+        >
+          {c.faq.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-4xl text-sb-alabaster font-light reveal-gothic-title">
-          Gothic Wedding FAQs
+        <h2
+          class="font-serif text-3xl md:text-4xl text-sb-alabaster font-light reveal-gothic-title"
+          {...cmsText('pages/gothic-weddings', 'faq.heading', 'FAQ Heading')}
+        >
+          {c.faq.heading}
         </h2>
       </div>
 
       <div class="border-t border-white/15 reveal">
-        <details class="group border-b border-white/15">
-          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="font-serif text-xl text-sb-alabaster font-light group-hover:text-[#C9A962] transition-colors">
-              How far in advance should we book our wedding date?
-            </span>
-            <span class="text-2xl font-light text-[#C9A962] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
-          </summary>
-          <p class="pb-6 pr-8 text-[15px] text-[#E8E4DC]/90 font-light leading-relaxed">
-            We take on a strictly limited number of weddings each year so every couple receives our full attention. We recommend enquiring 6 to 12 months ahead (2027 dates are open now), though we are always happy to check shorter timelines.
-          </p>
-        </details>
-
-        <details class="group border-b border-white/15">
-          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="font-serif text-xl text-sb-alabaster font-light group-hover:text-[#C9A962] transition-colors">
-              Do you travel across Essex and London for gothic weddings?
-            </span>
-            <span class="text-2xl font-light text-[#C9A962] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
-          </summary>
-          <p class="pb-6 pr-8 text-[15px] text-[#E8E4DC]/90 font-light leading-relaxed">
-            Yes. From our Romford studio, we travel across Essex (including Brentwood, Chigwell, Chelmsford, Epping, and Upminster) and throughout East &amp; Central London for estates, townhouses, private clubs, and historic venues.
-          </p>
-        </details>
-
-        <details class="group border-b border-white/15">
-          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="font-serif text-xl text-sb-alabaster font-light group-hover:text-[#C9A962] transition-colors">
-              Do you supply dark stoneware urns, vessels, and taper candles?
-            </span>
-            <span class="text-2xl font-light text-[#C9A962] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
-          </summary>
-          <p class="pb-6 pr-8 text-[15px] text-[#E8E4DC]/90 font-light leading-relaxed">
-            Yes—our proposals include hired dark stoneware compotes, matte-black pedestal urns, glass candle hurricanes, and full post-event collection so you and your venue team have zero clear-down stress.
-          </p>
-        </details>
-
-        <details class="group border-b border-white/15">
-          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="font-serif text-xl text-sb-alabaster font-light group-hover:text-[#C9A962] transition-colors">
-              Can we mix gothic florals with classic ivory or blush tones?
-            </span>
-            <span class="text-2xl font-light text-[#C9A962] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
-          </summary>
-          <p class="pb-6 pr-8 text-[15px] text-[#E8E4DC]/90 font-light leading-relaxed">
-            Absolutely. Many couples love dark-romantic contrast—deep oxblood and black roses paired with warm ivory garden roses, antique blush, or sculptural greenery.
-          </p>
-        </details>
+        {c.faq.items.map((item, idx) => (
+          <details class="group border-b border-white/15">
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <span
+                class="font-serif text-xl text-sb-alabaster font-light group-hover:text-[#C9A962] transition-colors"
+                {...cmsText('pages/gothic-weddings', `faq.items.${idx}.question`, `FAQ ${idx + 1} Question`)}
+              >
+                {item.question}
+              </span>
+              <span class="text-2xl font-light text-[#C9A962] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+            </summary>
+            <p
+              class="pb-6 pr-8 text-[15px] text-[#E8E4DC]/90 font-light leading-relaxed"
+              {...cmsText('pages/gothic-weddings', `faq.items.${idx}.answer`, `FAQ ${idx + 1} Answer`)}
+            >
+              {item.answer}
+            </p>
+          </details>
+        ))}
       </div>
 
       <div class="mt-10 flex flex-wrap justify-center gap-8 text-xs uppercase tracking-luxury font-bold">
-        <a href="/edits/gothic/" class="text-sb-gold-brushed border-b border-sb-gold-brushed/50 pb-1 hover:text-white transition-colors">
-          &larr; Back to The Gothic Wing
+        <a
+          href={c.faq.backLink.href}
+          class="text-sb-gold-brushed border-b border-sb-gold-brushed/50 pb-1 hover:text-white transition-colors"
+          {...cmsLink('pages/gothic-weddings', 'faq.backLink', 'Back to Gothic Wing Link')}
+        >
+          {c.faq.backLink.label}
         </a>
-        <a href="/weddings-events/" class="text-sb-gold-brushed border-b border-sb-gold-brushed/50 pb-1 hover:text-white transition-colors">
-          View Classic Weddings &amp; Events &rarr;
+        <a
+          href={c.faq.classicLink.href}
+          class="text-sb-gold-brushed border-b border-sb-gold-brushed/50 pb-1 hover:text-white transition-colors"
+          {...cmsLink('pages/gothic-weddings', 'faq.classicLink', 'Classic Weddings Link')}
+        >
+          {c.faq.classicLink.label}
         </a>
       </div>
     </div>

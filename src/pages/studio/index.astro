@@ -1,0 +1,149 @@
+---
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+import { verifyStudioAuth } from '../../utils/studioAuth';
+import { getStorageConfig } from '../../utils/cmsStorage';
+import siteData from '../../data/cms/global/site.json';
+
+const auth = await verifyStudioAuth(Astro.request, Astro.locals);
+const storage = getStorageConfig(Astro.locals);
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+
+if (!auth.authenticated) {
+  Astro.response.status = auth.status;
+}
+---
+
+<Layout
+  title="SB Floristry Studio | Internal Workspace"
+  description="Internal SB Floristry studio workspace for managing website content and generating client payment links."
+  robots="noindex, nofollow"
+  minimalChrome={true}
+  disableViewTransitions={true}
+>
+  <header class="bg-sb-charcoal text-sb-alabaster border-b border-sb-gold-brushed py-5 px-6">
+    <div class="container mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-3 items-center gap-4">
+      <div class="flex items-center justify-center sm:justify-start gap-2.5">
+        <span class="inline-block border border-sb-gold-brushed/60 px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-sb-gold-brushed font-bold">
+          SB Studio Workspace
+        </span>
+        {auth.authenticated && auth.mode === 'local-dev' && (
+          <span class="inline-block bg-emerald-950/70 border border-emerald-500/40 px-2.5 py-1 text-[10px] uppercase tracking-wider text-emerald-200 font-medium">
+            Local Dev
+          </span>
+        )}
+      </div>
+
+      <div class="flex justify-center">
+        <a href="/" aria-label="SB Floristry Home">
+          <img
+            src={siteData.brand.logo.src}
+            alt={siteData.brand.logo.alt}
+            class="h-12 w-auto object-contain"
+          />
+        </a>
+      </div>
+
+      <div class="flex items-center justify-center sm:justify-end gap-4 text-xs">
+        {auth.authenticated && auth.email && (
+          <span class="text-[#E8E4DC]/80 hidden md:inline">{auth.email}</span>
+        )}
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener"
+          class="tracking-wider text-[#E8E4DC] hover:text-sb-gold-brushed transition-colors"
+        >
+          View Live Site &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  {!auth.authenticated ? (
+    <section class="py-24 bg-sb-alabaster text-sb-charcoal min-h-[70vh] flex items-center">
+      <div class="container mx-auto px-6 max-w-xl text-center">
+        <div class="bg-white border border-sb-charcoal/15 p-10 md:p-12 shadow-sm">
+          <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-bold mb-3 block">
+            {auth.mode === 'misconfigured' ? 'Configuration Required' : 'Access Restricted'}
+          </span>
+          <h1 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-4">
+            {auth.mode === 'misconfigured' ? 'Studio Auth Not Configured' : 'Staff Sign-In Required'}
+          </h1>
+          <p class="text-sm text-[#2A2A2A] leading-relaxed mb-6">
+            {auth.error || 'Please sign in via Cloudflare Access to manage SB Floristry studio tools.'}
+          </p>
+          <p class="text-xs text-[#6B655E] leading-relaxed">
+            Administrators: configure Cloudflare Zero Trust Access and environment variables as documented in <code class="bg-sb-linen px-1.5 py-0.5">docs/STUDIO_CMS_SETUP.md</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <main class="bg-sb-alabaster text-sb-charcoal min-h-[calc(100vh-90px)] py-16 md:py-24">
+      <div class="container mx-auto px-6 max-w-5xl">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-3 block">
+            Sonja &amp; Biljana &bull; Romford Studio
+          </span>
+          <h1 class="font-serif text-4xl md:text-5xl text-sb-charcoal font-light mb-4">
+            Welcome to the Studio Hub
+          </h1>
+          <p class="text-base text-[#2A2A2A] leading-relaxed">
+            Edit any wording, photograph, price guide, or delivery area across your website without touching code, or generate a private payment link for an individual client.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <a
+            href="/studio/content/"
+            class="group bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/50 hover:border-sb-gold-brushed p-9 md:p-11 flex flex-col justify-between transition-all duration-300 shadow-lg"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="text-[10px] uppercase tracking-[0.28em] font-bold text-[#C9A962]">
+                  Visual &amp; Dashboard CMS
+                </span>
+                <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 border border-sb-gold-brushed/40 text-sb-gold-brushed">
+                  {storage.mode === 'local' ? 'Local Mode' : `Branch: ${storage.branch}`}
+                </span>
+              </div>
+              <h2 class="font-serif text-3xl text-sb-alabaster font-light mb-4 group-hover:text-sb-gold-brushed transition-colors">
+                Website Content &amp; Photo Manager
+              </h2>
+              <p class="text-sm md:text-base text-[#E8E4DC]/85 font-light leading-relaxed mb-8">
+                Browse the live website and click directly on any headline, paragraph, button, or photo to update it—or use the structured dashboard to manage SEO, FAQs, local towns, delivery postcodes, and image uploads.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 text-xs uppercase tracking-luxury font-bold text-sb-gold-brushed group-hover:text-white transition-colors">
+              Open Content Manager <span>&rarr;</span>
+            </div>
+          </a>
+
+          <a
+            href="/studio/create-payment/"
+            class="group bg-white text-sb-charcoal border border-sb-charcoal/15 hover:border-sb-gold-brushed p-9 md:p-11 flex flex-col justify-between transition-all duration-300 shadow-sm"
+          >
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.28em] font-bold text-[#8A6B2F] block mb-5">
+                Private Client Checkout
+              </span>
+              <h2 class="font-serif text-3xl text-sb-charcoal font-light mb-4 group-hover:text-[#8A6B2F] transition-colors">
+                Client Payment Link Generator
+              </h2>
+              <p class="text-sm md:text-base text-[#2A2A2A] font-normal leading-relaxed mb-8">
+                Create a locked, personalised payment page for an individual wedding, bouquet, or corporate client, send payment links by email, and review live Shopify draft invoices.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 text-xs uppercase tracking-luxury font-bold text-sb-charcoal group-hover:text-[#8A6B2F] transition-colors">
+              Open Payment Generator <span>&rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </main>
+  )}
+</Layout>

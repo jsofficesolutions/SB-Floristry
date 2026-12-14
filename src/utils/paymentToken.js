@@ -1,5 +1,5 @@
-const DEV_PAYMENT_SECRET = 'sb-floristry-dev-secret-change-in-prod';
-const DEV_STUDIO_PASSCODE = '2508';
+import { getRuntimeEnv } from './runtimeEnv.js';
+export { getRuntimeEnv };
 
 const ALLOWED_CHECKOUT_HOSTS = [
   'myshopify.com',
@@ -11,16 +11,6 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
 /**
- * Merge Astro/Cloudflare runtime environment with process/import.meta env.
- */
-export function getRuntimeEnv(locals) {
-  const runtimeEnv = locals?.runtime?.env || {};
-  const procEnv = typeof process !== 'undefined' && process.env ? process.env : {};
-  const metaEnv = import.meta.env || {};
-  return { ...metaEnv, ...procEnv, ...runtimeEnv };
-}
-
-/**
  * Resolve HMAC signing secret, falling back to a dev-only constant when running locally.
  */
 export function getPaymentSecret(locals) {
@@ -28,8 +18,8 @@ export function getPaymentSecret(locals) {
   if (env.PAYMENT_LINK_SECRET) {
     return { secret: String(env.PAYMENT_LINK_SECRET), isDevFallback: false };
   }
-  if (import.meta.env?.DEV) {
-    return { secret: DEV_PAYMENT_SECRET, isDevFallback: true };
+  if (import.meta.env.DEV) {
+    return { secret: 'sb-floristry-dev-secret-change-in-prod', isDevFallback: true };
   }
   return { secret: null, isDevFallback: false };
 }
@@ -42,8 +32,8 @@ export function getStudioPasscode(locals) {
   if (env.STUDIO_PASSCODE) {
     return { passcode: String(env.STUDIO_PASSCODE), isDevFallback: false };
   }
-  if (import.meta.env?.DEV) {
-    return { passcode: DEV_STUDIO_PASSCODE, isDevFallback: true };
+  if (import.meta.env.DEV) {
+    return { passcode: '2508', isDevFallback: true };
   }
   return { passcode: null, isDevFallback: false };
 }
@@ -210,5 +200,50 @@ export async function verifyDraftOrderLink({ id, exp = null, sig }, secret) {
 export function buildShortClientUrl(origin, numericId, sig, exp = null) {
   const expQuery = exp ? `&e=${encodeURIComponent(String(exp))}` : '';
   return `${origin}/client-payment/?d=${encodeURIComponent(String(numericId))}${expQuery}&s=${encodeURIComponent(sig)}`;
+}
+
+/**
+ * Constant-time string comparison using SHA-256 digests.
+ */
+export async function timingSafeEqualStrings(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || !a || !b) {
+    return false;
+  }
+  const [hashABuf, hashBBuf] = await Promise.all([
+    globalThis.crypto.subtle.digest('SHA-256', encoder.encode(a)),
+    globalThis.crypto.subtle.digest('SHA-256', encoder.encode(b)),
+  ]);
+  const hashA = new Uint8Array(hashABuf);
+  const hashB = new Uint8Array(hashBBuf);
+  let diff = 0;
+  for (let i = 0; i < 32; i++) {
+    diff |= hashA[i] ^ hashB[i];
+  }
+  return diff === 0;
+}
+
+/**
+ * Validate that an emailed client payment URL points only to this site's /client-payment/ route.
+ */
+export function isAllowedClientPaymentUrl(urlStr, requestOrigin = '') {
+  if (typeof urlStr !== 'string' || !urlStr.trim()) {
+    return false;
+  }
+  try {
+    const parsed = new URL(urlStr.trim());
+    if (parsed.pathname !== '/client-payment' && !parsed.pathname.startsWith('/client-payment/')) {
+      return false;
+    }
+    const isProdDomain =
+      parsed.protocol === 'https:' &&
+      (parsed.hostname === 'www.sbfloristry.co.uk' || parsed.hostname === 'sbfloristry.co.uk');
+    const isSameRequestOrigin =
+      Boolean(requestOrigin) &&
+      parsed.origin === requestOrigin &&
+      (parsed.protocol === 'https:' || Boolean(import.meta.env.DEV));
+    return isProdDomain || isSameRequestOrigin;
+  } catch {
+    return false;
+  }
 }
 

@@ -1,46 +1,62 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import c from '../data/cms/pages/weddings-events.json';
+import siteData from '../data/cms/global/site.json';
+import { cmsText, cmsImage, cmsLink } from '../utils/cmsAttrs';
 ---
 
 <Layout
-  title="Luxury Wedding & Event Florist Essex & London | SB Floristry"
-  description="Bespoke wedding and luxury event floristry in Essex & London. Bridal bouquets, staircase installations, and gala tablescapes. Enquire for 2027 bookings."
+  title={c.seo.title}
+  description={c.seo.description}
+  ogImage={c.seo.ogImage}
 >
   <!-- Section 1: Hero -->
-  <!-- Studio Image Slot: Tall editorial photograph of a sweeping venue staircase dressed in layered seasonal blooms and trailing foliage -->
   <section class="relative min-h-[75vh] flex items-center overflow-hidden bg-sb-obsidian text-sb-alabaster">
     <div class="absolute inset-0">
       <img
-        src="/images/editorial/services-weddings-hero.jpg"
-        alt="Luxury wedding and venue floral installation across Essex and London"
+        src={c.hero.image.src}
+        alt={c.hero.image.alt}
         class="w-full h-full object-cover hero-zoom opacity-85"
         loading="eager"
+        style={`object-position: ${c.hero.image.position || '50% 50%'};`}
+        {...cmsImage('pages/weddings-events', 'hero.image', 'Weddings Hero Image')}
       />
       <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian/90 via-black/40 to-black/25"></div>
     </div>
 
     <div class="relative z-10 container mx-auto px-6 py-24 max-w-5xl text-center">
-      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
-        Essex &amp; London &bull; Now Booking 2027
+      <span
+        class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block"
+        {...cmsText('pages/weddings-events', 'hero.eyebrow', 'Hero Eyebrow')}
+      >
+        {c.hero.eyebrow}
       </span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8">
-        Luxury Wedding &amp; Event Floristry, Built Around Your Venue
+      <h1
+        class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8"
+        {...cmsText('pages/weddings-events', 'hero.heading', 'Hero Headline')}
+      >
+        {c.hero.heading}
       </h1>
-      <p class="text-base md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-3xl mx-auto mb-10">
-        From sweeping staircase installations and sculptural bridal bouquets to candlelit tablescapes for milestone private celebrations and galas. Designed and styled on-site by our mother-and-daughter studio.
+      <p
+        class="text-base md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-3xl mx-auto mb-10"
+        {...cmsText('pages/weddings-events', 'hero.subheading', 'Hero Subheading')}
+      >
+        {c.hero.subheading}
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
         <a
-          href="/contact/?service=weddings-events"
+          href={c.hero.primaryCta.href}
           class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-10 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          {...cmsLink('pages/weddings-events', 'hero.primaryCta', 'Hero Primary CTA')}
         >
-          Request a Private Consultation
+          {c.hero.primaryCta.label}
         </a>
         <a
-          href="#what-we-style"
+          href={c.hero.secondaryCta.href}
           class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/60 pb-1 hover:text-sb-gold-brushed transition-colors"
+          {...cmsLink('pages/weddings-events', 'hero.secondaryCta', 'Hero Secondary Link')}
         >
-          Explore What We Style &darr;
+          {c.hero.secondaryCta.label}
         </a>
       </div>
     </div>
@@ -49,22 +65,30 @@ import Layout from '../layouts/Layout.astro';
   <!-- Section 2: Studio Approach -->
   <section class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        The SB Approach
+      <span
+        class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/weddings-events', 'approach.eyebrow', 'Approach Eyebrow')}
+      >
+        {c.approach.eyebrow}
       </span>
-      <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-8">
-        Designed to Suit the Architecture—Never Pulled From a Template
+      <h2
+        class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-8"
+        {...cmsText('pages/weddings-events', 'approach.heading', 'Approach Heading')}
+      >
+        {c.approach.heading}
       </h2>
       <div class="space-y-5 text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed mb-12">
-        <p>
-          No two venues hold light or space in the same way. Whether we are dressing a country estate in Essex, a golf club reception such as Maylands Golf Club, or a private dining room in Central London, every wedding and event begins with the room itself.
-        </p>
-        <p>
-          Because Sonja and Biljana design side by side, our studio moves comfortably across aesthetics—from soft, garden-gathered romance with heavy-headed roses and trailing foliage to crisp, modern monochrome and bold architectural installations. We source only premium seasonal stems to order and never pad designs with cheap filler flowers.
-        </p>
+        {c.approach.paragraphs.map((para, idx) => (
+          <p {...cmsText('pages/weddings-events', `approach.paragraphs.${idx}`, `Approach Paragraph ${idx + 1}`)}>
+            {para}
+          </p>
+        ))}
       </div>
-      <p class="text-[11px] uppercase tracking-[0.2em] font-bold text-sb-stone border-y border-sb-charcoal/15 py-4">
-        Limited 2027 Commissions &nbsp;&bull;&nbsp; On-Site Studio Styling &nbsp;&bull;&nbsp; Zero Filler Stems &nbsp;&bull;&nbsp; Essex &amp; Greater London
+      <p
+        class="text-[11px] uppercase tracking-[0.2em] font-bold text-sb-stone border-y border-sb-charcoal/15 py-4"
+        {...cmsText('pages/weddings-events', 'approach.ribbon', 'Approach Ribbon')}
+      >
+        {c.approach.ribbon}
       </p>
     </div>
   </section>
@@ -73,91 +97,61 @@ import Layout from '../layouts/Layout.astro';
   <section id="what-we-style" class="py-24 md:py-32 bg-white text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Weddings &amp; Private Celebrations
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/weddings-events', 'pillars.eyebrow', 'Pillars Eyebrow')}
+        >
+          {c.pillars.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
-          Every Detail, Styled With Intention
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light"
+          {...cmsText('pages/weddings-events', 'pillars.heading', 'Pillars Heading')}
+        >
+          {c.pillars.heading}
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
-        <article class="border border-sb-charcoal/10 bg-sb-alabaster overflow-hidden reveal">
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/editorial/services-weddings-bridal.jpg"
-              alt="Bespoke bridal bouquet and personal wedding florals"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-4">The Bridal Party &amp; Personal Florals</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Your bouquet should feel like an extension of your gown—balanced in proportion, rich in texture, and comfortable to hold throughout the day. From loose, trailing silhouettes to structured hand-tied designs, we craft bespoke bridal bouquets alongside bridesmaids’ posies, wrist corsages, and neatly wired buttonholes.
-            </p>
-          </div>
-        </article>
-
-        <article class="border border-sb-charcoal/10 bg-sb-alabaster overflow-hidden reveal" style="transition-delay: 100ms;">
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/editorial/services-weddings-ceremony.jpg"
-              alt="Ceremony and sweeping staircase floral installation"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-4">Ceremony &amp; Staircase Installations</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Large-scale floral work changes the way guests experience a venue the moment they arrive. We specialise in sweeping staircase installations, free-standing meadow aisles, asymmetric ceremony arches, and abundant stone urns—built securely on-site and designed to be repurposed into your reception space wherever possible.
-            </p>
-          </div>
-        </article>
-
-        <article class="border border-sb-charcoal/10 bg-sb-alabaster overflow-hidden reveal">
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/editorial/services-weddings-tablescape.jpg"
-              alt="Reception tablescapes and floral centrepieces"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-4">Reception Tablescapes &amp; Focal Designs</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              From low, footed compote bowls that allow easy conversation across the table to tall statement centrepieces, candlelit meadow runners, and focal bar arrangements. Every stem is conditioned at our Romford studio so your tables look as fresh at midnight as they did when the doors opened.
-            </p>
-          </div>
-        </article>
-
-        <article class="border border-sb-charcoal/10 bg-sb-alabaster overflow-hidden reveal" style="transition-delay: 100ms;">
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/editorial/services-weddings-gala.jpg"
-              alt="Milestone private events and gala floral styling"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">04</span>
-            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-4">Milestone Private Events &amp; Galas</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              We bring the same studio craft to private dinners, anniversary celebrations, seasonal gatherings, and black-tie galas across Essex and London. Whether you are hosting twenty guests at home or two hundred in a private marquee, we manage delivery, full venue styling, and discreet post-event clear-down.
-            </p>
-          </div>
-        </article>
+        {c.pillars.cards.map((card, idx) => (
+          <article class="border border-sb-charcoal/10 bg-sb-alabaster overflow-hidden reveal" style={idx % 2 === 1 ? 'transition-delay: 100ms;' : undefined}>
+            <div class="aspect-[16/10] overflow-hidden reveal-image">
+              <img
+                src={card.image.src}
+                alt={card.image.alt}
+                class="w-full h-full object-cover"
+                loading="lazy"
+                style={`object-position: ${card.image.position || '50% 50%'};`}
+                {...cmsImage('pages/weddings-events', `pillars.cards.${idx}.image`, `${card.title} Image`)}
+              />
+            </div>
+            <div class="p-8 md:p-10">
+              <span
+                class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+                {...cmsText('pages/weddings-events', `pillars.cards.${idx}.number`, `Pillar ${idx + 1} Number`)}
+              >{card.number}</span>
+              <h3
+                class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-4"
+                {...cmsText('pages/weddings-events', `pillars.cards.${idx}.title`, `Pillar ${idx + 1} Title`)}
+              >{card.title}</h3>
+              <p
+                class="text-[#2A2A2A] font-normal leading-relaxed"
+                {...cmsText('pages/weddings-events', `pillars.cards.${idx}.description`, `Pillar ${idx + 1} Description`)}
+              >
+                {card.description}
+              </p>
+            </div>
+          </article>
+        ))}
       </div>
 
       <div class="mt-12 text-center reveal">
         <p class="text-sm text-[#2A2A2A] font-normal">
-          Planning a brand launch or corporate dinner? <a href="/corporate/events/" class="text-sb-charcoal font-bold border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">Explore Corporate Events &amp; Stem Bars &rarr;</a>
+          <span {...cmsText('pages/weddings-events', 'pillars.corporateNotePrefix', 'Corporate Callout Text')}>{c.pillars.corporateNotePrefix}</span>{' '}
+          <a
+            href={c.pillars.corporateLink.href}
+            class="text-sb-charcoal font-bold border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors"
+            {...cmsLink('pages/weddings-events', 'pillars.corporateLink', 'Corporate Callout Link')}
+          >{c.pillars.corporateLink.label}</a>
         </p>
       </div>
     </div>
@@ -169,29 +163,41 @@ import Layout from '../layouts/Layout.astro';
       <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/50 grid grid-cols-1 md:grid-cols-12 items-center overflow-hidden">
         <div class="md:col-span-4 h-56 md:h-full min-h-[220px] bg-black">
           <img
-            src="/images/editorial/gothic-weddings-hero.jpg"
-            alt="Candlelit gothic and dark-romantic wedding ceremony installation by SB Floristry"
+            src={c.gothicCallout.image.src}
+            alt={c.gothicCallout.image.alt}
             class="w-full h-full object-cover opacity-90"
             loading="lazy"
+            style={`object-position: ${c.gothicCallout.image.position || '50% 50%'};`}
+            {...cmsImage('pages/weddings-events', 'gothicCallout.image', 'Gothic Callout Image')}
           />
         </div>
         <div class="md:col-span-8 p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <span class="text-[#C9A962] text-[10px] tracking-[0.28em] uppercase font-bold mb-2 block">
-              The Gothic Wing &bull; Alternative &amp; Moody Weddings
+            <span
+              class="text-[#C9A962] text-[10px] tracking-[0.28em] uppercase font-bold mb-2 block"
+              {...cmsText('pages/weddings-events', 'gothicCallout.eyebrow', 'Gothic Callout Eyebrow')}
+            >
+              {c.gothicCallout.eyebrow}
             </span>
-            <h3 class="font-serif text-2xl md:text-3xl font-light text-sb-alabaster mb-2.5">
-              Planning a Gothic or Dark-Romantic Wedding?
+            <h3
+              class="font-serif text-2xl md:text-3xl font-light text-sb-alabaster mb-2.5"
+              {...cmsText('pages/weddings-events', 'gothicCallout.heading', 'Gothic Callout Heading')}
+            >
+              {c.gothicCallout.heading}
             </h3>
-            <p class="text-[#E8E4DC] font-light text-sm md:text-base leading-relaxed">
-              Black-rose bridal bouquets, dramatic ceremony arches, and candlelit manor or townhouse reception styling across Essex &amp; London.
+            <p
+              class="text-[#E8E4DC] font-light text-sm md:text-base leading-relaxed"
+              {...cmsText('pages/weddings-events', 'gothicCallout.description', 'Gothic Callout Text')}
+            >
+              {c.gothicCallout.description}
             </p>
           </div>
           <a
-            href="/edits/gothic/weddings/"
+            href={c.gothicCallout.cta.href}
             class="shrink-0 w-fit border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-7 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+            {...cmsLink('pages/weddings-events', 'gothicCallout.cta', 'Gothic Callout Button')}
           >
-            View Gothic Weddings &rarr;
+            {c.gothicCallout.cta.label}
           </a>
         </div>
       </div>
@@ -199,68 +205,63 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <!-- Section 5: Investment & Booking Guide -->
-  <!-- Pre-Launch Note: Update guide figures once Sonja & Biljana confirm final 2026/27 minimum spends -->
   <section class="py-24 bg-sb-linen text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Investment Guide
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/weddings-events', 'investment.eyebrow', 'Investment Eyebrow')}
+        >
+          {c.investment.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
-          Transparent Guides for Planning Your Budget
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5"
+          {...cmsText('pages/weddings-events', 'investment.heading', 'Investment Heading')}
+        >
+          {c.investment.heading}
         </h2>
-        <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
-          Every wedding and private event is quoted individually based on stem selection, installation scale, and venue logistics. To help you plan with clarity, our typical commissions fall into three tiers:
+        <p
+          class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed"
+          {...cmsText('pages/weddings-events', 'investment.intro', 'Investment Intro')}
+        >
+          {c.investment.intro}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 flex flex-col justify-between reveal">
-          <div>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-              Intimate &amp; Personal Florals
-            </h3>
-            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-6">
-              Guide: From £1,500
-            </p>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Ideal For: Bridal party florals, ceremony focal pieces, and refined table accents for smaller weddings and intimate celebrations.
-            </p>
+        {c.investment.tiers.map((tier, idx) => (
+          <div
+            class={`bg-white border ${tier.highlighted ? 'border-sb-gold-brushed shadow-sm' : 'border-sb-charcoal/10'} p-8 md:p-10 flex flex-col justify-between reveal`}
+            style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}
+          >
+            <div>
+              <h3
+                class="font-serif text-2xl text-sb-charcoal font-light mb-3"
+                {...cmsText('pages/weddings-events', `investment.tiers.${idx}.title`, `Tier ${idx + 1} Title`)}
+              >
+                {tier.title}
+              </h3>
+              <p
+                class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-6"
+                {...cmsText('pages/weddings-events', `investment.tiers.${idx}.guide`, `Tier ${idx + 1} Price Guide`)}
+              >
+                {tier.guide}
+              </p>
+              <p
+                class="text-[#2A2A2A] font-normal leading-relaxed"
+                {...cmsText('pages/weddings-events', `investment.tiers.${idx}.description`, `Tier ${idx + 1} Description`)}
+              >
+                {tier.description}
+              </p>
+            </div>
           </div>
-        </div>
-
-        <div class="bg-white border border-sb-gold-brushed p-8 md:p-10 flex flex-col justify-between shadow-sm reveal" style="transition-delay: 100ms;">
-          <div>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-              Full-Service Wedding &amp; Venue Styling
-            </h3>
-            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-6">
-              Guide: From £2,500 – £3,500+
-            </p>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Ideal For: Complete wedding floristry including bridal party, ceremony meadow or arch, staircase installations, reception tablescapes, and full on-site styling.
-            </p>
-          </div>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
-          <div>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-              Private Events &amp; Galas
-            </h3>
-            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-6">
-              Guide: Tailored by Proposal
-            </p>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Ideal For: Private dinners, milestone celebrations, marquee styling, and large-scale seasonal installations across Essex and London.
-            </p>
-          </div>
-        </div>
+        ))}
       </div>
 
       <div class="bg-white/80 border border-sb-charcoal/10 p-8 max-w-4xl mx-auto text-center reveal">
         <p class="text-[#2A2A2A] font-normal leading-relaxed">
-          <strong class="font-bold text-sb-charcoal">Booking &amp; Notice Note:</strong> We take on a strictly limited number of weddings and large events each year so every booking receives our undivided attention. For weddings, we recommend enquiring 6 to 12 months ahead (now welcoming 2027 dates). For private events, we ideally ask for at least one month’s notice, though we are always happy to check availability for shorter timelines.
+          <strong class="font-bold text-sb-charcoal" {...cmsText('pages/weddings-events', 'investment.noticeLabel', 'Notice Label')}>{c.investment.noticeLabel}</strong>{' '}
+          <span {...cmsText('pages/weddings-events', 'investment.noticeBody', 'Notice Body')}>{c.investment.noticeBody}</span>
         </p>
       </div>
     </div>
@@ -270,46 +271,39 @@ import Layout from '../layouts/Layout.astro';
   <section class="py-24 bg-sb-alabaster text-sb-charcoal border-t border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          The Process
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/weddings-events', 'process.eyebrow', 'Process Eyebrow')}
+        >
+          {c.process.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
-          From First Moodboard to Final Stem
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light"
+          {...cmsText('pages/weddings-events', 'process.heading', 'Process Heading')}
+        >
+          {c.process.heading}
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="border-t border-sb-gold-brushed pt-6 reveal">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-          <h3 class="font-serif text-xl text-sb-charcoal mb-3">Send Your Initial Brief</h3>
-          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
-            Share your date, venue, colour palette, approximate budget, and any inspiration images that capture the mood you love.
-          </p>
-        </div>
-
-        <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 80ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-          <h3 class="font-serif text-xl text-sb-charcoal mb-3">Private Consultation &amp; Proposal</h3>
-          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
-            We discuss your venue’s layout and priorities—by phone, video, or at a venue walk-through—before preparing a tailored visual and itemised floral proposal.
-          </p>
-        </div>
-
-        <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 160ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-          <h3 class="font-serif text-xl text-sb-charcoal mb-3">Securing Your Date &amp; Sourcing</h3>
-          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
-            A booking deposit reserves your date exclusively in our studio calendar. Ahead of your event, we hand-select your blooms directly from our specialist growers and wholesalers.
-          </p>
-        </div>
-
-        <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 240ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">04</span>
-          <h3 class="font-serif text-xl text-sb-charcoal mb-3">On-Site Styling &amp; Clear-Down</h3>
-          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
-            On the day, Biljana, Sonja, and our team deliver, build, and style every piece in place—returning after your event to collect hired vessels and clear installations cleanly.
-          </p>
-        </div>
+        {c.process.steps.map((step, idx) => (
+          <div class="border-t border-sb-gold-brushed pt-6 reveal" style={idx > 0 ? `transition-delay: ${idx * 80}ms;` : undefined}>
+            <span
+              class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+              {...cmsText('pages/weddings-events', `process.steps.${idx}.number`, `Step ${idx + 1} Number`)}
+            >{step.number}</span>
+            <h3
+              class="font-serif text-xl text-sb-charcoal mb-3"
+              {...cmsText('pages/weddings-events', `process.steps.${idx}.title`, `Step ${idx + 1} Title`)}
+            >{step.title}</h3>
+            <p
+              class="text-sm text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/weddings-events', `process.steps.${idx}.description`, `Step ${idx + 1} Description`)}
+            >
+              {step.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -317,14 +311,23 @@ import Layout from '../layouts/Layout.astro';
   <!-- Section 7: Venues & Areas We Serve -->
   <section class="py-20 bg-white text-sb-charcoal border-t border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        Essex &amp; Greater London
+      <span
+        class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/weddings-events', 'venues.eyebrow', 'Venues Eyebrow')}
+      >
+        {c.venues.eyebrow}
       </span>
-      <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-6">
-        Rooted in Romford, Styling Across Essex &amp; London
+      <h2
+        class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-6"
+        {...cmsText('pages/weddings-events', 'venues.heading', 'Venues Heading')}
+      >
+        {c.venues.heading}
       </h2>
-      <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
-        From our private studio in Romford, we style weddings and private events across Brentwood, Chigwell, Chelmsford, Epping, Upminster, and Loughton, as well as hotels, private clubs, and venues across East and Central London. We are proud to have styled celebrations at local venues including Maylands Golf Club and welcome enquiries for estates, barns, marquees, and city spaces further afield.
+      <p
+        class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed"
+        {...cmsText('pages/weddings-events', 'venues.body', 'Venues Coverage Text')}
+      >
+        {c.venues.body}
       </p>
     </div>
   </section>
@@ -332,23 +335,36 @@ import Layout from '../layouts/Layout.astro';
   <!-- Section 8: Closing Consultation Band -->
   <section class="py-24 bg-sb-obsidian text-sb-alabaster border-t border-sb-gold-brushed/25">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        2027 Bookings Now Open
+      <span
+        class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/weddings-events', 'closingCta.eyebrow', 'Closing CTA Eyebrow')}
+      >
+        {c.closingCta.eyebrow}
       </span>
-      <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6">
-        Tell Us About Your Wedding or Event
+      <h2
+        class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6"
+        {...cmsText('pages/weddings-events', 'closingCta.heading', 'Closing CTA Heading')}
+      >
+        {c.closingCta.heading}
       </h2>
-      <p class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
-        Share your date, venue, and early ideas—even if you only have a colour palette and a handful of saved photos. Biljana and Sonja review every enquiry personally and reply within 24 to 48 hours.
+      <p
+        class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10"
+        {...cmsText('pages/weddings-events', 'closingCta.body', 'Closing CTA Body')}
+      >
+        {c.closingCta.body}
       </p>
       <a
-        href="/contact/?service=weddings-events"
+        href={c.closingCta.cta.href}
         class="inline-block bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 mb-8"
+        {...cmsLink('pages/weddings-events', 'closingCta.cta', 'Closing CTA Button')}
       >
-        Request a Private Consultation
+        {c.closingCta.cta.label}
       </a>
       <p class="text-sm text-[#E8E4DC] font-light">
-        Prefer to talk through your plans? Call <a href="tel:07712707849" class="text-sb-gold-brushed hover:underline">07712 707 849</a> or email <a href="mailto:info@sbfloristry.co.uk" class="text-sb-gold-brushed hover:underline">info@sbfloristry.co.uk</a>.
+        <span {...cmsText('pages/weddings-events', 'closingCta.directPrefix', 'Direct Prefix')}>{c.closingCta.directPrefix}</span>{' '}
+        <a href={siteData.contact.phoneHref} class="text-sb-gold-brushed hover:underline">{siteData.contact.phoneDisplay}</a>{' '}
+        <span {...cmsText('pages/weddings-events', 'closingCta.directMiddle', 'Direct Middle')}>{c.closingCta.directMiddle}</span>{' '}
+        <a href={`mailto:${siteData.contact.email}`} class="text-sb-gold-brushed hover:underline">{siteData.contact.email}</a>.
       </p>
     </div>
   </section>

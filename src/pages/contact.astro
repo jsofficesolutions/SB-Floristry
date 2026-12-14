@@ -1,24 +1,36 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import c from '../data/cms/pages/contact.json';
+import siteData from '../data/cms/global/site.json';
+import { cmsText, cmsImage, cmsLink } from '../utils/cmsAttrs';
 ---
 
 <Layout
-  title="Contact & Enquiries | Luxury Florist Essex | SB Floristry"
-  description="Enquire with SB Floristry in Romford for bespoke bouquets, 2027 Essex & London weddings, corporate florals, gothic designs, and sympathy tributes."
+  title={c.seo.title}
+  description={c.seo.description}
+  ogImage={c.seo.ogImage}
   includeLocalBusinessSchema={true}
 >
   <!-- Section 1: Hero -->
-  <!-- Studio Image Slot: Clean editorial detail shot of hand-written commission notes beside secateurs, ribbon, and freshly conditioned blooms -->
   <section class="py-20 md:py-28 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-4xl text-center">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
-        Enquiries &amp; Consultations &bull; Romford Studio
+      <span
+        class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block"
+        {...cmsText('pages/contact', 'hero.eyebrow', 'Hero Eyebrow')}
+      >
+        {c.hero.eyebrow}
       </span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-charcoal leading-[1.08] mb-6">
-        Start Your Floral Enquiry
+      <h1
+        class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-charcoal leading-[1.08] mb-6"
+        {...cmsText('pages/contact', 'hero.heading', 'Hero Headline')}
+      >
+        {c.hero.heading}
       </h1>
-      <p class="text-base md:text-xl text-[#2A2A2A] font-normal leading-relaxed max-w-3xl mx-auto">
-        Whether you are planning a 2027 wedding, commissioning a bespoke or gothic bouquet, arranging a sympathy tribute, or styling a commercial venue, share the essentials below. Biljana and Sonja read every message personally.
+      <p
+        class="text-base md:text-xl text-[#2A2A2A] font-normal leading-relaxed max-w-3xl mx-auto"
+        {...cmsText('pages/contact', 'hero.subheading', 'Hero Subheading')}
+      >
+        {c.hero.subheading}
       </p>
     </div>
   </section>
@@ -30,18 +42,24 @@ import Layout from '../layouts/Layout.astro';
 
         <!-- Left Column (65%): The Commission & Consultation Form -->
         <div class="lg:col-span-8 reveal">
-          <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-4">
-            Tell Us What You Have in Mind
+          <h2
+            class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-4"
+            {...cmsText('pages/contact', 'form.heading', 'Form Heading')}
+          >
+            {c.form.heading}
           </h2>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed mb-10 text-base md:text-lg">
-            You do not need every stem decided before getting in touch. Share your date, postcode or venue, approximate budget, and any saved inspiration images—and we will reply within 24 to 48 hours.
+          <p
+            class="text-[#2A2A2A] font-normal leading-relaxed mb-10 text-base md:text-lg"
+            {...cmsText('pages/contact', 'form.intro', 'Form Intro')}
+          >
+            {c.form.intro}
           </p>
 
           <form
             id="contact-page-form"
             data-enquire-form
-            data-success-heading="Thank You — Your Enquiry Is With Us"
-            data-success-body="Your message has reached Sonja and Biljana at our Romford studio. We read every enquiry personally and will reply within 24 to 48 hours. If your enquiry is urgent—particularly regarding a funeral tribute—please call us directly on 07712 707 849."
+            data-success-heading={c.form.successHeading}
+            data-success-body={c.form.successBody}
             class="space-y-8 bg-sb-alabaster border border-sb-charcoal/15 p-8 md:p-10"
           >
             <input type="hidden" name="sourcePage" value="/contact" />
@@ -49,29 +67,37 @@ import Layout from '../layouts/Layout.astro';
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div class="space-y-2">
-                <label for="ct-name" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                  Your Name *
+                <label
+                  for="ct-name"
+                  class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+                  {...cmsText('pages/contact', 'form.nameLabel', 'Name Label')}
+                >
+                  {c.form.nameLabel}
                 </label>
                 <input
                   id="ct-name"
                   type="text"
                   name="name"
                   required
-                  placeholder="e.g. Sarah Mitchell"
+                  placeholder={c.form.namePlaceholder}
                   class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
                 />
               </div>
 
               <div class="space-y-2">
-                <label for="ct-email" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                  Email Address *
+                <label
+                  for="ct-email"
+                  class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+                  {...cmsText('pages/contact', 'form.emailLabel', 'Email Label')}
+                >
+                  {c.form.emailLabel}
                 </label>
                 <input
                   id="ct-email"
                   type="email"
                   name="email"
                   required
-                  placeholder="e.g. sarah@example.co.uk"
+                  placeholder={c.form.emailPlaceholder}
                   class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
                 />
               </div>
@@ -79,22 +105,30 @@ import Layout from '../layouts/Layout.astro';
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div class="space-y-2">
-                <label for="ct-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                  Telephone Number *
+                <label
+                  for="ct-phone"
+                  class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+                  {...cmsText('pages/contact', 'form.phoneLabel', 'Phone Label')}
+                >
+                  {c.form.phoneLabel}
                 </label>
                 <input
                   id="ct-phone"
                   type="tel"
                   name="phone"
                   required
-                  placeholder="e.g. 07700 900000"
+                  placeholder={c.form.phonePlaceholder}
                   class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
                 />
               </div>
 
               <div class="space-y-2">
-                <label for="ct-service" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                  What Are You Enquiring About? *
+                <label
+                  for="ct-service"
+                  class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+                  {...cmsText('pages/contact', 'form.serviceLabel', 'Service Label')}
+                >
+                  {c.form.serviceLabel}
                 </label>
                 <select
                   id="ct-service"
@@ -102,22 +136,21 @@ import Layout from '../layouts/Layout.astro';
                   required
                   class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
                 >
-                  <option value="Weddings & Private Events (2027 & Beyond)">Weddings &amp; Private Events (2027 &amp; Beyond)</option>
-                  <option value="Custom Bespoke Bouquet (From £120)">Custom Bespoke Bouquet (From £120)</option>
-                  <option value="The Gothic Wing — Dark Botanical Commission">The Gothic Wing — Dark Botanical Commission</option>
-                  <option value="Funerals & Sympathy Tributes">Funerals &amp; Sympathy Tributes</option>
-                  <option value="Corporate: Hotels & Luxury Boutiques">Corporate: Hotels &amp; Luxury Boutiques</option>
-                  <option value="Corporate: Spas, Clinics & Wellness">Corporate: Spas, Clinics &amp; Wellness</option>
-                  <option value="Corporate: Events, PR & Luxury Stem Bars">Corporate: Events, PR &amp; Luxury Stem Bars</option>
-                  <option value="General Studio Enquiry">General Studio Enquiry</option>
+                  {c.form.serviceOptions.map((opt) => (
+                    <option value={opt}>{opt}</option>
+                  ))}
                 </select>
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div class="space-y-2">
-                <label for="ct-date" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                  Event, Service, or Delivery Date
+                <label
+                  for="ct-date"
+                  class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+                  {...cmsText('pages/contact', 'form.dateLabel', 'Date Label')}
+                >
+                  {c.form.dateLabel}
                 </label>
                 <input
                   id="ct-date"
@@ -125,60 +158,74 @@ import Layout from '../layouts/Layout.astro';
                   name="date"
                   class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
                 />
-                <p class="text-[11px] text-gray-500 font-light">5–7 days’ notice for bouquets; 1+ month ideal for events</p>
+                <p class="text-[11px] text-gray-500 font-light" {...cmsText('pages/contact', 'form.dateHint', 'Date Hint')}>
+                  {c.form.dateHint}
+                </p>
               </div>
 
               <div class="space-y-2">
-                <label for="ct-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                  Delivery Postcode or Venue Name *
+                <label
+                  for="ct-postcode"
+                  class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+                  {...cmsText('pages/contact', 'form.postcodeLabel', 'Postcode Label')}
+                >
+                  {c.form.postcodeLabel}
                 </label>
                 <input
                   id="ct-postcode"
                   type="text"
                   name="postcode"
                   required
-                  placeholder="e.g. RM2, Brentwood, Maylands Golf Club, or Central London"
+                  placeholder={c.form.postcodePlaceholder}
                   class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
                 />
               </div>
             </div>
 
             <div class="space-y-2">
-              <label for="ct-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                Approximate Budget
+              <label
+                for="ct-budget"
+                class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+                {...cmsText('pages/contact', 'form.budgetLabel', 'Budget Label')}
+              >
+                {c.form.budgetLabel}
               </label>
               <select
                 id="ct-budget"
                 name="budget"
                 class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
               >
-                <option value="£120 – £180 (Signature Bespoke / Gothic Bouquet)">£120 – £180 (Signature Bespoke / Gothic Bouquet)</option>
-                <option value="£180 – £250+ (Statement / Grand Bouquet)">£180 – £250+ (Statement / Grand Bouquet)</option>
-                <option value="£100+/week (Corporate Weekly Rotation)">£100+/week (Corporate Weekly Rotation)</option>
-                <option value="£1,500 – £2,500 (Intimate Wedding / Event)">£1,500 – £2,500 (Intimate Wedding / Event)</option>
-                <option value="£2,500 – £3,500+ (Full-Service Wedding / Installation)">£2,500 – £3,500+ (Full-Service Wedding / Installation)</option>
-                <option value="Sympathy Tribute (Flexible / Guided)">Sympathy Tribute (Flexible / Guided)</option>
-                <option value="Unsure — Please Advise">Unsure — Please Advise</option>
+                {c.form.budgetOptions.map((opt) => (
+                  <option value={opt}>{opt}</option>
+                ))}
               </select>
             </div>
 
             <div class="space-y-2">
-              <label for="ct-details" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                Colour Palette, Style &amp; Details *
+              <label
+                for="ct-details"
+                class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+                {...cmsText('pages/contact', 'form.detailsLabel', 'Details Label')}
+              >
+                {c.form.detailsLabel}
               </label>
               <textarea
                 id="ct-details"
                 name="message"
                 rows="4"
                 required
-                placeholder="Share your preferred colours, venue mood, specific requests, or any flowers you love or prefer to avoid..."
+                placeholder={c.form.detailsPlaceholder}
                 class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400 resize-y"
               ></textarea>
             </div>
 
             <div class="space-y-2">
-              <label for="ct-photos" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-                Upload Inspiration Photos (Optional)
+              <label
+                for="ct-photos"
+                class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+                {...cmsText('pages/contact', 'form.photosLabel', 'Photos Label')}
+              >
+                {c.form.photosLabel}
               </label>
               <input
                 id="ct-photos"
@@ -188,7 +235,9 @@ import Layout from '../layouts/Layout.astro';
                 multiple
                 class="w-full text-sm text-[#2A2A2A] file:mr-4 file:py-2 file:px-4 file:border file:border-sb-charcoal/25 file:text-xs file:uppercase file:tracking-wider file:bg-white file:text-sb-charcoal hover:file:border-sb-gold-brushed cursor-pointer"
               />
-              <p class="text-[11px] text-gray-500 font-light">Up to 3 images</p>
+              <p class="text-[11px] text-gray-500 font-light" {...cmsText('pages/contact', 'form.photosHint', 'Photos Hint')}>
+                {c.form.photosHint}
+              </p>
               <p data-file-status class="hidden text-xs text-sb-gold-brushed font-medium"></p>
             </div>
 
@@ -196,13 +245,17 @@ import Layout from '../layouts/Layout.astro';
               <button
                 type="submit"
                 class="w-full md:w-auto bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+                {...cmsText('pages/contact', 'form.submitLabel', 'Submit Button Label')}
               >
-                Send Your Enquiry
+                {c.form.submitLabel}
               </button>
             </div>
 
-            <p class="text-xs text-[#2A2A2A] font-normal leading-relaxed border-t border-sb-charcoal/10 pt-5">
-              No payment is taken today. Once we confirm availability and your brief, we will send a tailored proposal or a private, secure payment link.
+            <p
+              class="text-xs text-[#2A2A2A] font-normal leading-relaxed border-t border-sb-charcoal/10 pt-5"
+              {...cmsText('pages/contact', 'form.reassurance', 'Form Reassurance Note')}
+            >
+              {c.form.reassurance}
             </p>
           </form>
         </div>
@@ -210,80 +263,102 @@ import Layout from '../layouts/Layout.astro';
         <!-- Right Column (35%): The Studio Card -->
         <aside class="lg:col-span-4 reveal" style="transition-delay: 120ms;">
           <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/35 overflow-hidden">
-            <!-- Studio Image Slot: Editorial detail shot of hand-written commission notes beside secateurs, ribbon, and freshly conditioned blooms -->
             <div class="aspect-[16/10] overflow-hidden border-b border-sb-gold-brushed/25">
               <img
-                src="/images/story-arranging.jpg"
-                alt="SB Floristry Romford studio — hand-conditioning seasonal luxury stems"
+                src={c.studioCard.image.src}
+                alt={c.studioCard.image.alt}
                 class="w-full h-full object-cover opacity-90"
                 loading="lazy"
+                style={`object-position: ${c.studioCard.image.position || '50% 50%'};`}
+                {...cmsImage('pages/contact', 'studioCard.image', 'Studio Card Image')}
               />
             </div>
             <div class="p-8 md:p-10">
-              <span class="text-sb-gold-brushed text-[10px] tracking-[0.3em] uppercase font-bold mb-3 block">
-                Direct Contact
+              <span
+                class="text-sb-gold-brushed text-[10px] tracking-[0.3em] uppercase font-bold mb-3 block"
+                {...cmsText('pages/contact', 'studioCard.eyebrow', 'Studio Card Eyebrow')}
+              >
+                {c.studioCard.eyebrow}
               </span>
-              <h3 class="font-serif text-3xl text-sb-alabaster font-light mb-8 pb-6 border-b border-sb-gold-brushed/30">
-                The Romford Studio
+              <h3
+                class="font-serif text-3xl text-sb-alabaster font-light mb-8 pb-6 border-b border-sb-gold-brushed/30"
+                {...cmsText('pages/contact', 'studioCard.heading', 'Studio Card Heading')}
+              >
+                {c.studioCard.heading}
               </h3>
 
-            <div class="space-y-8 text-sm font-light">
-              <div>
-                <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">Telephone</p>
-                <a href="tel:07712707849" class="text-lg text-sb-alabaster hover:text-sb-gold-brushed transition-colors">
-                  07712 707 849
-                </a>
-              </div>
+              <div class="space-y-8 text-sm font-light">
+                <div>
+                  <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">Telephone</p>
+                  <a href={siteData.contact.phoneHref} class="text-lg text-sb-alabaster hover:text-sb-gold-brushed transition-colors">
+                    {siteData.contact.phoneDisplay}
+                  </a>
+                </div>
 
-              <div class="border-t border-white/10 pt-6">
-                <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">Email</p>
-                <a href="mailto:info@sbfloristry.co.uk" class="text-base text-sb-alabaster hover:text-sb-gold-brushed transition-colors break-all">
-                  info@sbfloristry.co.uk
-                </a>
-              </div>
+                <div class="border-t border-white/10 pt-6">
+                  <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">Email</p>
+                  <a href={`mailto:${siteData.contact.email}`} class="text-base text-sb-alabaster hover:text-sb-gold-brushed transition-colors break-all">
+                    {siteData.contact.email}
+                  </a>
+                </div>
 
-              <div class="border-t border-white/10 pt-6">
-                <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">Location</p>
-                <p class="text-sb-alabaster font-normal mb-2">Private Design Studio — Romford, Essex</p>
-                <p class="text-[#E8E4DC] leading-relaxed mb-3">
-                  Hand-delivering bespoke bouquets within 12 miles of Romford, and styling weddings, events, corporate spaces, and sympathy tributes across Essex and Greater London.
-                </p>
-                <p class="text-xs text-gray-400 italic leading-relaxed">
-                  (Note: We are a private commission-only studio rather than a walk-in shop; studio collections and consultations are by appointment.)
-                </p>
-              </div>
+                <div class="border-t border-white/10 pt-6">
+                  <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">Location</p>
+                  <p
+                    class="text-sb-alabaster font-normal mb-2"
+                    {...cmsText('pages/contact', 'studioCard.locationTitle', 'Studio Location Title')}
+                  >{c.studioCard.locationTitle}</p>
+                  <p
+                    class="text-[#E8E4DC] leading-relaxed mb-3"
+                    {...cmsText('pages/contact', 'studioCard.locationDescription', 'Studio Coverage Description')}
+                  >
+                    {c.studioCard.locationDescription}
+                  </p>
+                  <p
+                    class="text-xs text-gray-400 italic leading-relaxed"
+                    {...cmsText('pages/contact', 'studioCard.locationNote', 'Appointment Only Note')}
+                  >
+                    {c.studioCard.locationNote}
+                  </p>
+                </div>
 
-              <div class="border-t border-white/10 pt-6">
-                <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-3">Studio Hours</p>
-                <ul class="space-y-2.5 text-[#E8E4DC]">
-                  <li class="flex justify-between gap-4 border-b border-white/10 pb-2">
-                    <span>Monday – Friday</span>
-                    <span class="text-sb-alabaster">9:00am – 5:00pm</span>
-                  </li>
-                  <li class="flex justify-between gap-4 border-b border-white/10 pb-2">
-                    <span>Saturday</span>
-                    <span class="text-sb-alabaster">9:00am – 2:00pm</span>
-                  </li>
-                  <li class="flex justify-between gap-4">
-                    <span>Sunday</span>
-                    <span class="text-gray-400">Closed (Private Event Styling Only)</span>
-                  </li>
-                </ul>
-              </div>
+                <div class="border-t border-white/10 pt-6">
+                  <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-3">Studio Hours</p>
+                  <ul class="space-y-2.5 text-[#E8E4DC]">
+                    {c.studioCard.hoursList.map((row, idx) => (
+                      <li class={`flex justify-between gap-4 ${idx < c.studioCard.hoursList.length - 1 ? 'border-b border-white/10 pb-2' : ''}`}>
+                        <span {...cmsText('pages/contact', `studioCard.hoursList.${idx}.day`, `Hours Row ${idx + 1} Day`)}>{row.day}</span>
+                        <span
+                          class={idx === c.studioCard.hoursList.length - 1 ? 'text-gray-400' : 'text-sb-alabaster'}
+                          {...cmsText('pages/contact', `studioCard.hoursList.${idx}.hours`, `Hours Row ${idx + 1} Time`)}
+                        >{row.hours}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <div class="border-t border-sb-gold-brushed/30 pt-6 bg-white/[0.03] p-5">
-                <p class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2">
-                  Sympathy Reassurance Note
-                </p>
-                <p class="text-[#E8E4DC] leading-relaxed mb-3">
-                  Arranging funeral flowers and prefer not to fill in a form? Call us directly on <a href="tel:07712707849" class="text-sb-gold-brushed font-bold hover:underline">07712 707 849</a> and we will talk everything through at your pace.
-                </p>
-                <a href="/funerals/" class="text-[11px] uppercase tracking-luxury text-sb-gold-brushed font-bold hover:underline">
-                  View Sympathy Tributes &rarr;
-                </a>
+                <div class="border-t border-sb-gold-brushed/30 pt-6 bg-white/[0.03] p-5">
+                  <p
+                    class="text-[10px] uppercase tracking-luxury text-sb-gold-brushed font-bold mb-2"
+                    {...cmsText('pages/contact', 'studioCard.sympathyEyebrow', 'Sympathy Box Eyebrow')}
+                  >
+                    {c.studioCard.sympathyEyebrow}
+                  </p>
+                  <p class="text-[#E8E4DC] leading-relaxed mb-3">
+                    <span {...cmsText('pages/contact', 'studioCard.sympathyPrefix', 'Sympathy Box Prefix')}>{c.studioCard.sympathyPrefix}</span>{' '}
+                    <a href={siteData.contact.phoneHref} class="text-sb-gold-brushed font-bold hover:underline">{siteData.contact.phoneDisplay}</a>{' '}
+                    <span {...cmsText('pages/contact', 'studioCard.sympathySuffix', 'Sympathy Box Suffix')}>{c.studioCard.sympathySuffix}</span>
+                  </p>
+                  <a
+                    href={c.studioCard.sympathyCta.href}
+                    class="text-[11px] uppercase tracking-luxury text-sb-gold-brushed font-bold hover:underline"
+                    {...cmsLink('pages/contact', 'studioCard.sympathyCta', 'Sympathy Box Link')}
+                  >
+                    {c.studioCard.sympathyCta.label}
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
           </div>
         </aside>
 
@@ -295,65 +370,52 @@ import Layout from '../layouts/Layout.astro';
   <section class="py-24 bg-sb-alabaster text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Before You Enquire
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/contact', 'leadTimes.eyebrow', 'Lead Times Eyebrow')}
+        >
+          {c.leadTimes.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light">
-          Notice Periods &amp; Delivery Areas at a Glance
+        <h2
+          class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light"
+          {...cmsText('pages/contact', 'leadTimes.heading', 'Lead Times Heading')}
+        >
+          {c.leadTimes.heading}
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal">
-          <div>
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Bespoke &amp; Gothic Bouquets</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
-              Starting from £120. Please allow 5 to 7 days’ notice so we can order fresh, luxury-grade stems specifically for your palette. Hand-delivered personally within 12 miles of Romford (Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Loughton, Epping, and Wanstead) or studio collection by appointment.
-            </p>
+        {c.leadTimes.cards.map((card, idx) => (
+          <div class="bg-white border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal" style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}>
+            <div>
+              <span
+                class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+                {...cmsText('pages/contact', `leadTimes.cards.${idx}.number`, `Lead Time ${idx + 1} Number`)}
+              >{card.number}</span>
+              <h3
+                class="font-serif text-2xl text-sb-charcoal font-light mb-4"
+                {...cmsText('pages/contact', `leadTimes.cards.${idx}.title`, `Lead Time ${idx + 1} Title`)}
+              >{card.title}</h3>
+              <p
+                class="text-[#2A2A2A] font-normal leading-relaxed mb-6"
+                {...cmsText('pages/contact', `leadTimes.cards.${idx}.description`, `Lead Time ${idx + 1} Description`)}
+              >
+                {card.description}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-4 text-[11px] uppercase tracking-luxury font-bold">
+              {card.links.map((link, lIdx) => (
+                <a
+                  href={link.href}
+                  class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors"
+                  {...cmsLink('pages/contact', `leadTimes.cards.${idx}.links.${lIdx}`, `Lead Time ${idx + 1} Link ${lIdx + 1}`)}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
           </div>
-          <div class="flex flex-wrap gap-4 text-[11px] uppercase tracking-luxury font-bold">
-            <a href="/bespoke-bouquets/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
-              Bespoke Bouquets &rarr;
-            </a>
-            <a href="/edits/gothic/bouquets/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
-              Black Rose &amp; Gothic Bouquets &rarr;
-            </a>
-          </div>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal" style="transition-delay: 100ms;">
-          <div>
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Weddings, Events &amp; Corporate</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
-              Now welcoming 2027 wedding bookings across Essex and Greater London. For private events, staircase installations, and luxury stem bars, we ideally recommend at least one month’s notice, though we are always happy to check shorter dates. Weekly corporate accounts start from £100 per week.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-4 text-[11px] uppercase tracking-luxury font-bold">
-            <a href="/weddings-events/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
-              Weddings &amp; Events &rarr;
-            </a>
-            <a href="/corporate/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
-              Corporate &amp; Hospitality &rarr;
-            </a>
-          </div>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
-          <div>
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Funerals &amp; Sympathy</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
-              Direct delivery to funeral directors and homes across Romford, Brentwood, Chigwell, Chelmsford, Epping, and Greater London. While 5 to 7 days’ notice helps us source specialist stems, we understand funeral timings move quickly—please call us even at shorter notice.
-            </p>
-          </div>
-          <div class="text-[11px] uppercase tracking-luxury font-bold">
-            <a href="/funerals/" class="text-sb-charcoal border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">
-              View Sympathy Tributes &rarr;
-            </a>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   </section>

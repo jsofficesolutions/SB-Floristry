@@ -1,0 +1,189 @@
+{
+  "seo": {
+    "title": "Luxury Corporate Florist Essex & London | SB Floristry",
+    "description": "Bespoke corporate floristry across Essex & London. Weekly reception flowers for hotels, boutiques & spas, plus PR launches and luxury stem bars.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/gallery-3.jpg"
+  },
+  "hero": {
+    "image": {
+      "src": "/images/gallery-3.jpg",
+      "alt": "Sculptural corporate and hospitality reception florals by SB Floristry",
+      "position": "50% 50%"
+    },
+    "eyebrow": "Commercial Floral Design • Essex & Greater London",
+    "heading": "Corporate & Hospitality Floristry, Styled With Quiet Authority",
+    "subheading": "Weekly floral rotations for hotels, boutiques, spas, and executive receptions—alongside statement installations and luxury stem bars for London and Essex brand launches.",
+    "primaryCta": {
+      "label": "Request a Site Visit or Proposal",
+      "href": "#corporate-enquiry"
+    },
+    "secondaryCta": {
+      "label": "Explore Commercial Sectors ↓",
+      "href": "#commercial-sectors"
+    }
+  },
+  "standards": [
+    {
+      "number": "01",
+      "title": "Punctual Weekly Swaps",
+      "description": "Scheduled around your quietest hours so fresh designs arrive before your guests or clients walk through the door."
+    },
+    {
+      "number": "02",
+      "title": "Vessel Loan Included",
+      "description": "We supply ceramic, stone, or glass vessels tailored to your interior and swap them cleanly each week."
+    },
+    {
+      "number": "03",
+      "title": "Luxury Stems Only",
+      "description": "Long-lasting, architectural blooms conditioned properly at our Romford studio—never tired supermarket stems or cheap fillers."
+    },
+    {
+      "number": "04",
+      "title": "Direct Studio Contact",
+      "description": "Work directly with founders Biljana and Sonja from initial site walkthrough to ongoing account care."
+    }
+  ],
+  "sectors": {
+    "eyebrow": "Sectors & Services",
+    "heading": "Tailored to How Your Space Works",
+    "intro": "A quiet wellness clinic needs a completely different floral mood from a bustling hotel lobby or a press launch. We design around your lighting, footfall, colour palette, and brand tone.",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Hotels & Luxury Boutiques",
+        "description": "Statement reception pieces, entrance and staircase styling, dining room accents, and weekly floral rotations that keep lobbies, showrooms, and retail counters looking sharp all year round.",
+        "image": {
+          "src": "/images/editorial/corporate-hotels-hero.jpg",
+          "alt": "Sculptural luxury floral arrangement on a stone hotel reception desk by SB Floristry",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Explore Hotels & Boutiques →",
+          "href": "/corporate/hotels-boutiques/"
+        }
+      },
+      {
+        "number": "02",
+        "title": "Spas, Clinics & Wellness",
+        "description": "Calm, pared-back botanical styling built for high-humidity spaces and serene treatment suites—using clean-lined orchids, scented eucalyptus, and sculptural foliage with reliable weekly maintenance.",
+        "image": {
+          "src": "/images/collection-signature.jpg",
+          "alt": "Calm minimalist florals for spas, clinics, and wellness retreats",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Explore Spas & Wellness →",
+          "href": "/corporate/spas-wellness/"
+        }
+      },
+      {
+        "number": "03",
+        "title": "Corporate Events, PR & Stem Bars",
+        "description": "One-off floral installations for brand launches, press previews, gala dinners, and executive hosting—plus interactive luxury stem bar activations and bespoke VIP client gifting.",
+        "image": {
+          "src": "/images/gallery-5.jpg",
+          "alt": "Corporate events, PR launches, and luxury stem bars",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Explore Events, PR & Stem Bars →",
+          "href": "/corporate/events/"
+        }
+      }
+    ]
+  },
+  "partnerships": {
+    "eyebrow": "How We Partner",
+    "heading": "Built for Consistency, Scale, and Zero Fuss",
+    "cards": [
+      {
+        "title": "Ongoing Weekly & Fortnightly Rotations",
+        "guide": "Guide: From £100 per week",
+        "description": "Ideal for hotel receptions, boutique retailers, luxury salons, aesthetic clinics, and private offices across Essex and London. We agree on a seasonal brief and vessel style during your initial walkthrough, then handle delivery, conditioning, and clean changeovers like clockwork—with simple monthly invoicing."
+      },
+      {
+        "title": "One-Off Installations, Launches & VIP Gifting",
+        "guide": "Guide: Tailored by Proposal",
+        "description": "Ideal for PR agencies, brand teams, and venue managers planning product launches, seasonal staircase installations, gala tablescapes, or luxury stem bars. We manage full design, on-site installation, and discreet post-event clear-down."
+      }
+    ],
+    "gothicBanner": {
+      "image": {
+        "src": "/images/editorial/gothic-installations-venue.jpg",
+        "alt": "Sculptural dark-botanical lobby urn installation by SB Floristry",
+        "position": "50% 50%"
+      },
+      "eyebrow": "The Gothic Wing • Commercial & Venue Styling",
+      "heading": "Dark-Botanical Lobbies, Launches & Seasonal Installations",
+      "description": "Velvety black roses, black calla lilies, and moody autumn/winter statements for hotels, boutiques, and evening press previews.",
+      "cta": {
+        "label": "View Gothic Installations →",
+        "href": "/edits/gothic/installations/"
+      }
+    }
+  },
+  "difference": {
+    "eyebrow": "The Studio Difference",
+    "heading": "Boutique Creativity Backed by Commercial Discipline",
+    "paragraphs": [
+      "Large commercial flower factories often send out repetitive, formulaic arrangements assembled on a production line. Conversely, smaller studios can sometimes struggle with timing and reliability.",
+      "At SB Floristry, you get both sides done properly. Mother-and-daughter founders Sonja Rajnovic and Biljana Stevens bring complementary design eyes—classic, abundant elegance alongside crisp modern and dark-editorial structure—paired with the organisation and punctual follow-through Biljana honed over years as a legal secretary. Every stem is conditioned to last the full week, and every invoice, schedule, and site requirement is handled cleanly."
+    ]
+  },
+  "onboarding": {
+    "eyebrow": "Simple Onboarding",
+    "heading": "From Site Walkthrough to First Delivery",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Brief & Site Walkthrough",
+        "description": "Share your location, spaces to style, and approximate budget below. For weekly contracts and large installations, we arrange a brief on-site visit to measure plinths, check lighting, and match your interior finishes."
+      },
+      {
+        "number": "02",
+        "title": "Tailored Proposal & Vessels",
+        "description": "We send a clear proposal outlining stem styles, vessel options, rotation days, and transparent monthly or project pricing."
+      },
+      {
+        "number": "03",
+        "title": "Punctual Delivery & Care",
+        "description": "Your fresh arrangements arrive on your agreed schedule—conditioned for longevity, styled in place, and refreshed without disrupting your staff or guests."
+      }
+    ]
+  },
+  "enquiryForm": {
+    "eyebrow": "Start a Conversation",
+    "heading": "Request a Site Visit or Commercial Proposal",
+    "intro": "Tell us a little about your venue, brand, or upcoming event. Biljana and Sonja review every commercial enquiry personally and reply within 24 to 48 hours.",
+    "successHeading": "Thank You — Your Commercial Proposal Request Is With Us",
+    "successBody": "Biljana and Sonja have received your commercial brief and will reply within 24 to 48 hours to arrange your site visit or proposal.",
+    "nameLabel": "Your Name & Role *",
+    "companyLabel": "Company or Venue Name *",
+    "emailLabel": "Work Email *",
+    "phoneLabel": "Direct Telephone *",
+    "postcodeLabel": "Venue Postcode / Area *",
+    "postcodeHint": "Serving Essex—Romford, Brentwood, Chigwell, Chelmsford, Epping—and Greater London",
+    "typeLabel": "What Are You Looking For? *",
+    "typeOptions": [
+      "Weekly / Fortnightly Floral Contract",
+      "Hotel or Boutique Styling",
+      "Spa, Salon or Clinic Florals",
+      "Corporate Event or Gala",
+      "Brand Activation / Luxury Stem Bar",
+      "VIP Corporate Gifting"
+    ],
+    "budgetLabel": "Approximate Budget or Number of Arrangements (Optional)",
+    "budgetPlaceholder": "e.g. 2 reception pieces weekly from £150/wk, or one-off launch event",
+    "briefLabel": "Project Brief, Spaces & Key Dates *",
+    "briefPlaceholder": "Tell us about your interior style, target start date, or event date...",
+    "submitLabel": "Request a Proposal",
+    "directPrefix": "Prefer to arrange a quick call first? Reach our studio on",
+    "directMiddle": "or email"
+  },
+  "coverage": {
+    "eyebrow": "Essex & Greater London",
+    "heading": "Local Reliability Across Essex & the Capital",
+    "body": "From our Romford design studio, we deliver weekly commercial accounts and style corporate events across Romford, Brentwood, Chigwell, Chelmsford, Epping, Loughton, Canary Wharf, the City of London, and Central London."
+  }
+}

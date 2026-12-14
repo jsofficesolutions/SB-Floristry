@@ -1,0 +1,55 @@
+{
+  "seo": {
+    "title": "Terms & Commission Policies | SB Floristry",
+    "description": "Commission-only studio terms, notice periods, delivery radius, and cancellation policies for SB Floristry in Romford, Essex.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/hero.jpg"
+  },
+  "eyebrow": "Studio Policies • Romford, Essex",
+  "heading": "Terms & Commission Policies",
+  "sections": [
+    {
+      "heading": "1. Commission-Only Studio",
+      "body": "Every bouquet, tribute, and event installation is ordered and crafted strictly to commission. Because fresh luxury blooms are procured directly from specialist growers for your specific date, no order is confirmed until we have approved availability and received payment or your booking deposit.",
+      "clauses": []
+    },
+    {
+      "heading": "2. Notice Periods",
+      "body": "We require 5 to 7 days’ notice for custom bespoke and gothic bouquets. For weddings, we recommend booking 6 to 12 months ahead; for private events, installations, and luxury stem bars, we ideally request at least one month’s notice. Funeral tributes are accommodated as quickly as possible—please call 07712 707 849 for urgent timelines.",
+      "clauses": []
+    },
+    {
+      "heading": "3. Seasonal Stem Substitutions",
+      "body": "Because we work with fresh, natural, luxury-grade blooms rather than fixed supermarket recipes, exact varieties depend on weekly grower availability. Where a specific stem is unavailable at peak quality, Sonja and Biljana reserve the right to substitute an equal or higher-grade seasonal bloom that honours your agreed colour palette and aesthetic.",
+      "clauses": []
+    },
+    {
+      "heading": "4. Bespoke Bouquet Delivery & Collection",
+      "body": "Hand-delivered bouquets cover a maximum 12-mile radius of our Romford studio. Studio collection is available by pre-arranged appointment only. If the recipient is unavailable at the agreed delivery window, we will leave the bouquet in a safe, sheltered spot or with a neighbour and notify you.",
+      "clauses": []
+    },
+    {
+      "heading": "5. Cancellations & Amendments",
+      "body": "",
+      "clauses": [
+        {
+          "label": "Bespoke & Gothic Bouquets:",
+          "detail": "Cancellations or date changes require at least 72 hours’ notice prior to delivery so grower orders can be amended. Because stems are ordered specifically to commission, cancellations within 72 hours cannot be refunded."
+        },
+        {
+          "label": "Weddings & Large Events:",
+          "detail": "Booking deposits are non-refundable and reserve your date exclusively in our studio calendar. Final balances are due 28 days prior to your event date."
+        }
+      ]
+    }
+  ],
+  "footerLinks": [
+    {
+      "label": "Enquire & Consultations →",
+      "href": "/contact/"
+    },
+    {
+      "label": "Privacy Policy →",
+      "href": "/privacy-policy/"
+    }
+  ]
+}

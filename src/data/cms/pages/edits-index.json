@@ -1,0 +1,98 @@
+{
+  "seo": {
+    "title": "The Atelier Edits | Signature Floral Styles | SB Floristry",
+    "description": "Explore The Atelier Edits from SB Floristry in Romford. Discover The Gothic Wing and future seasonal floral collections crafted for Essex & London.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/editorial/gothic-bouquet-portrait.jpg"
+  },
+  "hero": {
+    "eyebrow": "Romford Design Studio • Curated Aesthetics",
+    "heading": "The Atelier Edits",
+    "subheading": "Distinct visual worlds created by Sonja and Biljana—exploring bold floral directions from dark botanicals to sculptural modern form, crafted strictly to commission."
+  },
+  "gothicFeature": {
+    "image": {
+      "src": "/images/editorial/gothic-bouquet-portrait.jpg",
+      "alt": "The Gothic Wing — Luxury Dark Botanical and Noir Floristry",
+      "position": "50% 50%"
+    },
+    "eyebrow": "The Gothic Wing • Signature Dark Collection",
+    "heading": "Black Rose & Gothic Floristry",
+    "subheading": "Bouquets, Dark-Romantic Weddings, Installations & Tributes",
+    "body": "Led by co-founder Biljana, The Gothic Wing is dedicated to rich shadow, velvety black roses, sleek black calla lilies, and deep oxblood textures—wrapped in matte black and sealed in gold. Available for bespoke bouquets from £120, dark-romantic 2027 weddings, commercial installations, and dignified non-pastel tributes.",
+    "primaryCta": {
+      "label": "Explore Gothic Florals →",
+      "href": "/edits/gothic/"
+    },
+    "secondaryLinks": [
+      {
+        "label": "Gothic Bouquets →",
+        "href": "/edits/gothic/bouquets/"
+      },
+      {
+        "label": "Gothic Weddings →",
+        "href": "/edits/gothic/weddings/"
+      }
+    ]
+  },
+  "directions": {
+    "eyebrow": "Available to Commission Now • Dedicated Edits Coming Soon",
+    "heading": "Further Studio Directions",
+    "intro": "While The Gothic Wing is our first dedicated collection page, our studio works across a wide creative spectrum every week. Each direction below is available to commission now—and will expand into its own dedicated Edit as our seasonal archive grows.",
+    "cards": [
+      {
+        "tag": "Led by Sonja • Available by Commission",
+        "number": "01",
+        "title": "Heirloom Garden & Soft Romance",
+        "description": "Abundant, overflowing silhouettes built with heavy-headed garden roses, seasonal peonies, hydrangeas, and trailing greenery. Soft blushes, warm ivories, and timeless romantic movement for weddings and classic bouquets.",
+        "image": {
+          "src": "/images/editorial/services-bouquets-romantic.jpg",
+          "alt": "Heirloom garden roses, peonies, and soft romantic florals",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Explore Weddings & Bouquets →",
+          "href": "/weddings-events/"
+        }
+      },
+      {
+        "tag": "Studio Direction • Available by Commission",
+        "number": "02",
+        "title": "Sculptural & Modern Minimalist",
+        "description": "Architectural stems, deliberate negative space, and striking single-variety studies—designed for contemporary homes, design-led venues, and clients who prefer clean gallery lines over traditional posies.",
+        "image": {
+          "src": "/images/product-pure-elegance.jpg",
+          "alt": "Sculptural minimalist white calla lily and Phalaenopsis orchid arrangement",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Brief a Sculptural Bouquet →",
+          "href": "/bespoke-bouquets/"
+        }
+      },
+      {
+        "tag": "Seasonal Direction • Available by Commission",
+        "number": "03",
+        "title": "Autumn & Winter Statement Installations",
+        "description": "Rich berries, deep foliage, twisted branches, and warm candlelit textures crafted for sweeping venue staircases, boutique entrances, and private seasonal gatherings across Essex and London.",
+        "image": {
+          "src": "/images/editorial/services-weddings-gala.jpg",
+          "alt": "Autumn and winter statement floral installation with rich candlelit tones",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Discuss a Seasonal Installation →",
+          "href": "/contact/"
+        }
+      }
+    ]
+  },
+  "closingCta": {
+    "eyebrow": "Bespoke by Nature",
+    "heading": "Have a Mood All Your Own?",
+    "body": "You never have to fit into a fixed style. Share your colour palette, a few saved inspiration images, and your budget—and we will design something built strictly around your brief.",
+    "cta": {
+      "label": "Start an Enquiry",
+      "href": "/contact/"
+    }
+  }
+}

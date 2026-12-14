@@ -1,0 +1,169 @@
+{
+  "seo": {
+    "title": "Hotel & Boutique Florist Essex & London | SB Floristry",
+    "description": "Weekly hotel reception flowers, boutique showroom displays, and staircase installations across Essex & London. Vessel loan included. Arrange a visit.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/editorial/corporate-hotels-hero.jpg"
+  },
+  "hero": {
+    "image": {
+      "src": "/images/editorial/corporate-hotels-hero.jpg",
+      "alt": "Sculptural luxury floral arrangement on a stone hotel reception desk by SB Floristry",
+      "position": "50% 50%"
+    },
+    "breadcrumbParent": {
+      "label": "Corporate & Hospitality",
+      "href": "/corporate/"
+    },
+    "breadcrumbCurrent": "Hotels & Boutiques",
+    "eyebrow": "Hospitality & Luxury Retail • Essex & London",
+    "heading": "Weekly Florals & Installations for Hotels and Luxury Boutiques",
+    "subheading": "Fresh, architectural reception displays, boutique window styling, and seasonal staircase installations—delivered and rotated cleanly each week by our mother-and-daughter studio.",
+    "primaryCta": {
+      "label": "Arrange a Venue Walkthrough",
+      "href": "/contact/?service=hotels-boutiques"
+    },
+    "secondaryCta": {
+      "label": "See What We Style ↓",
+      "href": "#spaces-we-dress"
+    }
+  },
+  "reality": {
+    "eyebrow": "First Impressions That Last All Week",
+    "heading": "Designed Around Your Space, Lighting, and Footfall",
+    "paragraphs": [
+      "Guests and shoppers notice tired flowers immediately. Wilting petals on a reception desk or generic supermarket bunches on a boutique counter undermine the care you have put into the rest of your interior.",
+      "At SB Floristry, we style hotels, private members’ lounges, fashion boutiques, and luxury showrooms across Essex and London with long-lasting, luxury-grade stems conditioned properly at our Romford studio. Every arrangement is proportioned to your exact desk, plinth, or dining table—never copied from a mass-produced catalogue—and rotated on a quiet, punctual weekly schedule so your space always looks freshly dressed."
+    ],
+    "pillars": [
+      {
+        "title": "Quiet-Hours Changeovers",
+        "description": "Scheduled before breakfast service or store opening so your guests are never disturbed."
+      },
+      {
+        "title": "Vessel Loan Included",
+        "description": "We supply ceramic, stoneware, or glass vessels matched to your interior and swap them cleanly each week."
+      },
+      {
+        "title": "7-Day Stem Longevity",
+        "description": "Conditioned architectural blooms chosen to hold their structure in warm lobbies and bright retail windows."
+      },
+      {
+        "title": "Simple Monthly Invoicing",
+        "description": "Clear account terms and direct studio contact with Biljana and Sonja."
+      }
+    ]
+  },
+  "spaces": {
+    "eyebrow": "Spaces We Dress",
+    "heading": "From Grand Lobbies to Intimate Retail Counters",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Hotel Lobbies, Receptions & Concierge Desks",
+        "description": "Tall, sculptural focal arrangements that anchor your entrance without blocking sightlines or desk space. We balance height, seasonal movement, and lasting blooms so your lobby feels welcoming from Monday morning through Sunday evening.",
+        "image": {
+          "src": "/images/editorial/home-lookbook-installations.jpg",
+          "alt": "Grand townhouse and hotel lobby floral installation by SB Floristry",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "02",
+        "title": "Luxury Boutiques, Showrooms & Window Displays",
+        "description": "Refined counter pieces, fitting-room accents, and seasonal window installations for independent boutiques, jewellers, bridal ateliers, and interior showrooms. Styled to complement your merchandise and colour stories without overpowering them.",
+        "image": {
+          "src": "/images/editorial/home-lookbook-arrangements.jpg",
+          "alt": "Sculptural boutique showroom arrangement in a dark stoneware urn on a travertine plinth",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "03",
+        "title": "Dining Rooms, Bars & Private Suites",
+        "description": "Low, considered bud-vase groupings for fine-dining tables, statement bar-end florals, and bespoke welcome bouquets for VIP guest suites—designed to sit comfortably alongside glassware and table service.",
+        "image": {
+          "src": "/images/editorial/services-weddings-tablescape.jpg",
+          "alt": "Fine-dining restaurant tablescape and hotel bar floral accents",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "04",
+        "title": "Seasonal Entrance & Staircase Installations",
+        "description": "Looking to mark a change of season or draw footfall from the street? We design full entrance arches, sweeping staircase installations, and dramatic foyer statements built securely on-site and cleared down cleanly when the season turns.",
+        "image": {
+          "src": "/images/editorial/services-weddings-hero.jpg",
+          "alt": "Seasonal hotel staircase and entrance floral installation",
+          "position": "50% 50%"
+        }
+      }
+    ],
+    "gothicBanner": {
+      "image": {
+        "src": "/images/editorial/gothic-installations-venue.jpg",
+        "alt": "Moody dark-botanical hotel lobby and staircase urn display",
+        "position": "50% 50%"
+      },
+      "eyebrow": "The Gothic Wing • Hospitality & Retail",
+      "heading": "Moody Hotel Lobbies & Autumn/Winter Window Displays",
+      "description": "Architectural dark-botanical urns, black calla lilies, and deep claret blooms styled for luxury hotels and boutiques.",
+      "cta": {
+        "label": "View Gothic Installations →",
+        "href": "/edits/gothic/installations/"
+      }
+    }
+  },
+  "mechanics": {
+    "eyebrow": "Account Mechanics",
+    "heading": "Zero Admin for Your Front-of-House Team",
+    "steps": [
+      {
+        "number": "01",
+        "title": "On-Site Walkthrough",
+        "description": "We visit your hotel or boutique to measure reception desks and plinths, check natural light and air-conditioning vents, and agree on your colour palette and vessel finishes."
+      },
+      {
+        "number": "02",
+        "title": "Tailored Weekly Proposal",
+        "description": "We send a straightforward proposal outlining placement locations, vessel styles, rotation day, and transparent monthly pricing (weekly accounts start from £100 per week)."
+      },
+      {
+        "number": "03",
+        "title": "Clean Weekly Swaps",
+        "description": "Every week, we arrive at your agreed quiet window, remove the previous vessel, place your freshly conditioned arrangement, and leave zero mess behind."
+      }
+    ]
+  },
+  "coverage": {
+    "eyebrow": "Essex & Greater London",
+    "heading": "Serving Local Venues & London Addresses",
+    "body": "From our Romford studio, we manage weekly hotel and boutique accounts across Romford, Brentwood, Chigwell, Chelmsford, Epping, Loughton, Canary Wharf, the City of London, and Central London.",
+    "crossLinks": [
+      {
+        "prefix": "Also styling a hotel spa or treatment wing?",
+        "link": {
+          "label": "Explore Spas & Wellness →",
+          "href": "/corporate/spas-wellness/"
+        }
+      },
+      {
+        "prefix": "Hosting a press preview, launch party, or VIP client evening?",
+        "link": {
+          "label": "Explore Corporate Events & Luxury Stem Bars →",
+          "href": "/corporate/events/"
+        }
+      }
+    ]
+  },
+  "closingCta": {
+    "eyebrow": "Start Your Account",
+    "heading": "Arrange a Venue Walkthrough",
+    "body": "Invite Biljana and Sonja to walk your space—or send us photos of your reception desk, showroom, or staircase for an initial guide proposal. We respond to all commercial enquiries within 24 to 48 hours.",
+    "cta": {
+      "label": "Arrange a Venue Walkthrough",
+      "href": "/contact/?service=hotels-boutiques"
+    },
+    "directPrefix": "Prefer to speak directly? Call",
+    "directMiddle": "or email"
+  }
+}

@@ -1,16 +1,17 @@
 export const prerender = false;
 
-import { getRuntimeEnv, getStudioPasscode } from '../../../utils/paymentToken.js';
+import { cmsJsonResponse, requireStudioApiAuth } from '../../../utils/cmsApi';
+import { getRuntimeEnv, getStudioPasscode, timingSafeEqualStrings } from '../../../utils/paymentToken.js';
 import { deleteShopifyDraftOrder } from '../../../utils/shopifyAdmin.js';
 
 function jsonResponse(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  });
+  return cmsJsonResponse(data, status);
 }
 
 export async function POST({ request, locals }) {
+  const { errorResponse } = await requireStudioApiAuth(request, locals);
+  if (errorResponse) return errorResponse;
+
   const { passcode: studioPasscode } = getStudioPasscode(locals);
   if (!studioPasscode) {
     return jsonResponse({ error: 'Server configuration missing: STUDIO_PASSCODE is not set.' }, 500);
@@ -23,8 +24,14 @@ export async function POST({ request, locals }) {
     return jsonResponse({ error: 'Invalid JSON request body.' }, 400);
   }
 
-  const providedPasscode = typeof body?.passcode === 'string' ? body.passcode.trim() : '';
-  if (!providedPasscode || providedPasscode !== studioPasscode) {
+  const authHeader = request.headers.get('authorization') || '';
+  const bearerPasscode = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const providedPasscode =
+    typeof body?.passcode === 'string' && body.passcode.trim()
+      ? body.passcode.trim()
+      : bearerPasscode;
+
+  if (!(await timingSafeEqualStrings(providedPasscode, studioPasscode))) {
     return jsonResponse({ error: 'Invalid studio passcode.' }, 401);
   }
 

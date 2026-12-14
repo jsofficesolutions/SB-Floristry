@@ -1,0 +1,218 @@
+{
+  "seo": {
+    "title": "Black Rose & Gothic Bouquets Romford & Essex | SB Floristry",
+    "description": "Commission a bespoke black rose and gothic bouquet from £120. Real dark luxury stems, matte-black & gold presentation, hand-delivered within 12 miles of Romford.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/editorial/gothic-hero.jpg"
+  },
+  "hero": {
+    "image": {
+      "src": "/images/editorial/gothic-hero.jpg",
+      "alt": "Luxury black rose and dark calla lily gothic bouquet wrapped in matte black",
+      "position": "50% 50%"
+    },
+    "breadcrumbParent": {
+      "label": "The Gothic Wing",
+      "href": "/edits/gothic/"
+    },
+    "breadcrumbCurrent": "Gothic Bouquets",
+    "eyebrow": "The Gothic Wing • Bespoke Dark Bouquets",
+    "heading": "Black Rose & Gothic Bouquets, Crafted to Order",
+    "subheading": "Real velvety black roses, sleek black calla lilies, and deep oxblood blooms—conditioned in water, wrapped in matte black, and hand-delivered personally from £120.",
+    "primaryCta": {
+      "label": "Begin Your Gothic Bouquet",
+      "href": "#step-gothic-mood"
+    },
+    "secondaryCta": {
+      "label": "How It Works ↓",
+      "href": "#gothic-bouquet-journey"
+    },
+    "ribbon": "From £120  •  Real Fresh Stems  •  5–7 Days’ Notice  •  12-Mile Romford Delivery"
+  },
+  "journeySteps": [
+    {
+      "number": "01",
+      "title": "Choose a Dark Mood",
+      "description": "Pick a noir direction and scale below—no flower knowledge needed."
+    },
+    {
+      "number": "02",
+      "title": "Personal Studio Review",
+      "description": "Biljana & Sonja confirm availability within 24–48 hrs. No payment today."
+    },
+    {
+      "number": "03",
+      "title": "Sourced Fresh (5–7 Days)",
+      "description": "Rare black roses and dark stems are reserved directly from specialist growers."
+    },
+    {
+      "number": "04",
+      "title": "Hand-Delivered in Water",
+      "description": "Wrapped in matte black, sealed in gold, with a handwritten card to the door."
+    }
+  ],
+  "moodStep": {
+    "eyebrow": "Step 01 of 03 • Noir Direction",
+    "heading": "Choose Your Dark Palette",
+    "intro": "Select a palette below to guide your brief, or describe your own monochrome or gothic colour blend below.",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Pure Noir & Velvet",
+        "description": "Velvety black roses, sleek black calla lilies, dark-centred anemones, and midnight foliage.",
+        "presetValue": "Pure Noir & Velvet — black roses, black calla lilies & dark foliage",
+        "buttonLabel": "Select This Mood →",
+        "image": {
+          "src": "/images/editorial/gothic-bouquet-portrait.jpg",
+          "alt": "Pure Noir velvet black roses and black calla lilies bouquet wrapped in matte black",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "02",
+        "title": "Crimson, Black & Architectural",
+        "description": "Scarlet and blackened-crimson roses, dark calla lilies, architectural spires, and trailing burgundy amaranthus.",
+        "presetValue": "Crimson, Black & Architectural — crimson & blackened roses, dark calla lilies & trailing amaranthus",
+        "buttonLabel": "Select This Mood →",
+        "image": {
+          "src": "/images/editorial/services-bouquets-sculptural.jpg",
+          "alt": "Crimson and blackened roses with black calla lilies, leucadendron spire, and trailing burgundy amaranthus",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "03",
+        "title": "Moody Plum & Oxblood",
+        "description": "Deep burgundy dahlias, smoky plum ranunculus, claret blooms, and rich shadow textures.",
+        "presetValue": "Moody Plum & Oxblood — deep burgundy dahlias, smoky plum & claret tones",
+        "buttonLabel": "Select This Mood →",
+        "image": {
+          "src": "/images/editorial/services-bouquets-jewel.jpg",
+          "alt": "Moody plum and oxblood dahlias, garden roses, and berry blooms in matte black wrap",
+          "position": "50% 50%"
+        }
+      }
+    ]
+  },
+  "scaleStep": {
+    "eyebrow": "Step 02 of 03 • Proportions & Investment",
+    "heading": "Select Your Noir Scale",
+    "intro": "Every scale includes specialist dark-stem sourcing, water-conditioned matte-black & gold packaging, and a handwritten card.",
+    "tiers": [
+      {
+        "title": "The Signature Noir",
+        "price": "From £120",
+        "description": "A generous dark hand-tied bouquet featuring black roses, calla lilies, and seasonal foliage.",
+        "features": [
+          "Fresh specialist dark focal stems",
+          "Matte-black & gold water-conditioned bag",
+          "Handwritten luxury studio card"
+        ],
+        "selectValue": "The Signature Noir (£120 – £175)",
+        "tierLabel": "The Signature Noir (From £120)",
+        "buttonLabel": "Choose Signature Noir ↓",
+        "badge": "",
+        "highlighted": false
+      },
+      {
+        "title": "The Statement Noir",
+        "price": "From £180",
+        "description": "Expanded stem density, dramatic height, and rare dark blooms built to command the room.",
+        "features": [
+          "Higher stem count & sculptural movement",
+          "Dramatic proportions for milestone gifts",
+          "Matte-black & gold water-conditioned bag"
+        ],
+        "selectValue": "The Statement Noir (£180 – £245)",
+        "tierLabel": "The Statement Noir (From £180)",
+        "buttonLabel": "Choose Statement Noir ↓",
+        "badge": "Most Requested",
+        "highlighted": true
+      },
+      {
+        "title": "The Grand Noir",
+        "price": "£250+",
+        "description": "An extraordinary, oversized dark-botanical showpiece with our rarest weekly stems.",
+        "features": [
+          "Showstopping gallery-scale volume",
+          "Priority rare dark grower varieties",
+          "Optional dark stoneware vessel styling"
+        ],
+        "selectValue": "The Grand Noir (£250+)",
+        "tierLabel": "The Grand Noir (£250+)",
+        "buttonLabel": "Choose Grand Noir ↓",
+        "badge": "",
+        "highlighted": false
+      }
+    ]
+  },
+  "briefForm": {
+    "eyebrow": "Step 03 of 03 • Your Personal Brief",
+    "heading": "Complete Your Gothic Bouquet Brief",
+    "intro": "Share your date, mood, and postcode—Biljana and Sonja will reply within 24–48 hours.",
+    "assurances": [
+      {
+        "title": "5–7 Days’ Notice",
+        "subtitle": "Rare dark stems sourced fresh"
+      },
+      {
+        "title": "12-Mile Hand-Delivery",
+        "subtitle": "Romford & surrounds, or Collection"
+      },
+      {
+        "title": "Zero Upfront Payment",
+        "subtitle": "Private link sent once confirmed"
+      }
+    ],
+    "successHeading": "Thank You — Your Gothic Bouquet Brief Is With Us",
+    "successBody": "Biljana and Sonja have received your Gothic Bouquet brief and will confirm dark-stem availability within 24 to 48 hours.",
+    "part1Heading": "01 • Scale & Dark Palette",
+    "budgetLabel": "Preferred Scale *",
+    "paletteLabel": "Dark Palette & Mood *",
+    "palettePlaceholder": "e.g. Black roses & black calla lilies, crimson & blackened roses, or black & ivory contrast...",
+    "photosLabel": "Inspiration Photos (Optional)",
+    "photosHint": "Up to 3 images (5MB each)",
+    "part2Heading": "02 • Delivery & Personal Touch",
+    "dateLabel": "Preferred Delivery or Collection Date *",
+    "dateHint": "Please allow 5–7 days’ notice",
+    "postcodeLabel": "Delivery Postcode (or “Studio Collection”) *",
+    "postcodeHint": "Hand-delivery within 12 miles of Romford",
+    "notesLabel": "Handwritten Card Note or Stem Preferences (Optional)",
+    "notesPlaceholder": "Your handwritten card message, favourite dark stems, or anything to avoid...",
+    "part3Heading": "03 • Your Contact Details",
+    "nameLabel": "Your Name *",
+    "emailLabel": "Email Address *",
+    "phoneLabel": "Mobile Number *",
+    "submitLabel": "Send My Gothic Bouquet Brief",
+    "reassurancePrefix": "No payment is taken today. Once Biljana & Sonja confirm availability, we send your private payment link (Apple Pay, Shop Pay, or card). Prefer to speak with us first? Call"
+  },
+  "faq": {
+    "eyebrow": "Good to Know",
+    "heading": "Gothic Bouquet FAQs",
+    "items": [
+      {
+        "question": "Are your black roses real fresh flowers?",
+        "answer": "Yes—every bouquet uses fresh, luxury-grade stems sourced from specialist growers. We combine velvety black roses and sleek black calla lilies with deep burgundy, plum, and dark foliage—never artificial flowers or cheap fillers."
+      },
+      {
+        "question": "What if I don’t know specific dark stem names?",
+        "answer": "You never need to know stem names. Simply pick one of the moods above or tell us the colours and occasion, and Biljana and Sonja will curate the best dark blooms on the market that week."
+      },
+      {
+        "question": "Which areas do you hand-deliver to (and can I collect)?",
+        "answer": "We hand-deliver personally within 12 miles of Romford (covering Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Loughton, Epping, and Wanstead) to protect tall callas and delicate petals—never via postal courier vans. Collection by appointment from our Romford studio is also welcome."
+      },
+      {
+        "question": "How does payment work?",
+        "answer": "Nothing is charged when you submit your brief. Once Biljana and Sonja confirm stem availability for your date, we email you a private, secure SB Floristry checkout link supporting Apple Pay, Shop Pay, and all major cards."
+      }
+    ],
+    "backLink": {
+      "label": "← Back to The Gothic Wing",
+      "href": "/edits/gothic/"
+    },
+    "classicLink": {
+      "label": "View Classic & Romantic Bouquets →",
+      "href": "/bespoke-bouquets/"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Privacy Policy | SB Floristry",
+    "description": "UK GDPR privacy notice explaining how SB Floristry in Romford handles enquiry data, consultations, and private client payments.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/hero.jpg"
+  },
+  "eyebrow": "UK GDPR Notice • Romford, Essex",
+  "heading": "Privacy Policy",
+  "sections": [
+    {
+      "heading": "1. Who We Are",
+      "body": "SB Floristry is a private luxury floral design studio operated by Sonja Rajnovic and Biljana Stevens in Romford, Essex, serving clients across Essex and Greater London. If you have any questions about this privacy notice or how we handle your information, please email info@sbfloristry.co.uk or call 07712 707 849."
+    },
+    {
+      "heading": "2. Information We Collect",
+      "body": "When you submit an enquiry or commission brief through our website, we collect the contact and event details you choose to provide—such as your name, email address, telephone number, venue or delivery postcode, preferred date, colour palette, budget guide, and any optional inspiration photographs you upload."
+    },
+    {
+      "heading": "3. How We Use Your Information",
+      "body": "We use your information strictly to review availability, prepare your tailored floral proposal or quote, coordinate deliveries with your venue or funeral director, and process confirmed commission payments via Shopify Secure Checkout on our private client payment portal. We never sell, rent, or share your personal details for third-party marketing."
+    },
+    {
+      "heading": "4. Service Providers & Data Security",
+      "body": "Enquiry submissions are transmitted securely to our studio inbox using Resend, and our website is hosted via Cloudflare Pages. Where you complete payment for a confirmed commission, payment processing is handled securely by Shopify Payments (including Apple Pay, Shop Pay, and major card networks); SB Floristry does not store your card details directly."
+    },
+    {
+      "heading": "5. Data Retention & Your UK GDPR Rights",
+      "body": "We retain enquiry and commission records only for as long as necessary to fulfil your floristry booking and comply with UK tax and accounting obligations. Under UK GDPR, you have the right to request access to, correction of, or deletion of your personal data by emailing info@sbfloristry.co.uk, as well as the right to raise a concern with the Information Commissioner’s Office (ICO)."
+    }
+  ],
+  "footerLinks": [
+    {
+      "label": "Terms & Commissions →",
+      "href": "/terms/"
+    },
+    {
+      "label": "Contact Studio →",
+      "href": "/contact/"
+    }
+  ]
+}

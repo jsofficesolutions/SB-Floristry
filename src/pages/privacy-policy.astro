@@ -1,76 +1,57 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import c from '../data/cms/pages/privacy-policy.json';
+import { cmsText, cmsLink } from '../utils/cmsAttrs';
 ---
 
 <Layout
-  title="Privacy Policy | SB Floristry"
-  description="UK GDPR privacy notice explaining how SB Floristry in Romford handles enquiry data, consultations, and private client payments."
+  title={c.seo.title}
+  description={c.seo.description}
+  ogImage={c.seo.ogImage}
   robots="noindex, follow"
 >
   <section class="py-20 md:py-28 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-4xl">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        UK GDPR Notice • Romford, Essex
+      <span
+        class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/privacy-policy', 'eyebrow', 'Privacy Policy Eyebrow')}
+      >
+        {c.eyebrow}
       </span>
-      <h1 class="font-serif text-4xl md:text-5xl text-sb-charcoal font-light mb-6">
-        Privacy Policy
+      <h1
+        class="font-serif text-4xl md:text-5xl text-sb-charcoal font-light mb-6"
+        {...cmsText('pages/privacy-policy', 'heading', 'Privacy Policy Heading')}
+      >
+        {c.heading}
       </h1>
       <div class="w-16 h-px bg-sb-gold-brushed mb-12"></div>
 
       <div class="space-y-8 text-[#2A2A2A] font-normal leading-relaxed text-base md:text-lg">
-        <div>
-          <h2 class="font-serif text-2xl text-sb-charcoal font-normal mb-3">
-            1. Who We Are
-          </h2>
-          <p>
-            SB Floristry is a private luxury floral design studio operated by Sonja Rajnovic and Biljana Stevens in Romford, Essex, serving clients across Essex and Greater London. If you have any questions about this privacy notice or how we handle your information, please email <a href="mailto:info@sbfloristry.co.uk" class="text-sb-charcoal font-normal underline decoration-sb-gold-brushed underline-offset-4">info@sbfloristry.co.uk</a> or call <a href="tel:07712707849" class="text-sb-charcoal font-normal underline decoration-sb-gold-brushed underline-offset-4">07712 707 849</a>.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="font-serif text-2xl text-sb-charcoal font-normal mb-3">
-            2. Information We Collect
-          </h2>
-          <p>
-            When you submit an enquiry or commission brief through our website, we collect the contact and event details you choose to provide—such as your name, email address, telephone number, venue or delivery postcode, preferred date, colour palette, budget guide, and any optional inspiration photographs you upload.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="font-serif text-2xl text-sb-charcoal font-normal mb-3">
-            3. How We Use Your Information
-          </h2>
-          <p>
-            We use your information strictly to review availability, prepare your tailored floral proposal or quote, coordinate deliveries with your venue or funeral director, and process confirmed commission payments via Shopify Secure Checkout on our private client payment portal. We never sell, rent, or share your personal details for third-party marketing.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="font-serif text-2xl text-sb-charcoal font-normal mb-3">
-            4. Service Providers &amp; Data Security
-          </h2>
-          <p>
-            Enquiry submissions are transmitted securely to our studio inbox using Resend, and our website is hosted via Cloudflare Pages. Where you complete payment for a confirmed commission, payment processing is handled securely by Shopify Payments (including Apple Pay, Shop Pay, and major card networks); SB Floristry does not store your card details directly.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="font-serif text-2xl text-sb-charcoal font-normal mb-3">
-            5. Data Retention &amp; Your UK GDPR Rights
-          </h2>
-          <p>
-            We retain enquiry and commission records only for as long as necessary to fulfil your floristry booking and comply with UK tax and accounting obligations. Under UK GDPR, you have the right to request access to, correction of, or deletion of your personal data by emailing <a href="mailto:info@sbfloristry.co.uk" class="text-sb-charcoal font-normal underline decoration-sb-gold-brushed underline-offset-4">info@sbfloristry.co.uk</a>, as well as the right to raise a concern with the Information Commissioner’s Office (ICO).
-          </p>
-        </div>
+        {c.sections.map((section, idx) => (
+          <div>
+            <h2
+              class="font-serif text-2xl text-sb-charcoal font-normal mb-3"
+              {...cmsText('pages/privacy-policy', `sections.${idx}.heading`, `Section ${idx + 1} Heading`)}
+            >
+              {section.heading}
+            </h2>
+            <p {...cmsText('pages/privacy-policy', `sections.${idx}.body`, `Section ${idx + 1} Body`)}>
+              {section.body}
+            </p>
+          </div>
+        ))}
       </div>
 
       <div class="mt-14 pt-8 border-t border-sb-charcoal/10 flex flex-wrap gap-6 text-xs uppercase tracking-luxury font-bold">
-        <a href="/terms/" class="text-sb-charcoal hover:text-sb-gold-brushed transition-colors">
-          Terms &amp; Commissions &rarr;
-        </a>
-        <a href="/contact/" class="text-gray-500 hover:text-sb-charcoal transition-colors">
-          Contact Studio &rarr;
-        </a>
+        {c.footerLinks.map((link, idx) => (
+          <a
+            href={link.href}
+            class={idx === 0 ? 'text-sb-charcoal hover:text-sb-gold-brushed transition-colors' : 'text-gray-500 hover:text-sb-charcoal transition-colors'}
+            {...cmsLink('pages/privacy-policy', `footerLinks.${idx}`, `Policy Footer Link ${idx + 1}`)}
+          >
+            {link.label}
+          </a>
+        ))}
       </div>
     </div>
   </section>

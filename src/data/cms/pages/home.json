@@ -1,0 +1,225 @@
+{
+  "seo": {
+    "title": "SB Floristry | Luxury Bespoke Florist in Essex & London",
+    "description": "Mother-and-daughter luxury floral studio in Romford. Bespoke bouquets, weddings, corporate styling, sympathy & gothic florals in Essex & London.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/hero.jpg"
+  },
+  "hero": {
+    "image": {
+      "src": "/images/hero.jpg",
+      "alt": "Sculptural luxury floral arrangement styled by SB Floristry in Romford",
+      "position": "50% 55%"
+    },
+    "eyebrow": "Romford Studio • Essex & London",
+    "heading": "Bespoke Floral Design, Crafted to Commission",
+    "subheading": "A mother-and-daughter studio creating luxury weddings, custom bouquets, corporate florals, and dignified sympathy tributes.",
+    "primaryCta": {
+      "label": "Enquire About a Commission",
+      "href": "/contact/"
+    },
+    "secondaryCta": {
+      "label": "Explore Our Services ↓",
+      "href": "#pillars"
+    }
+  },
+  "standards": [
+    {
+      "number": "01",
+      "title": "Commission-Only",
+      "description": "Designed strictly to your brief."
+    },
+    {
+      "number": "02",
+      "title": "Zero Cheap Fillers",
+      "description": "Luxury-grade stems sourced to order."
+    },
+    {
+      "number": "03",
+      "title": "Mother & Daughter",
+      "description": "Personally finished by Sonja & Biljana."
+    },
+    {
+      "number": "04",
+      "title": "Black & Gold",
+      "description": "Matte-black wrap and gold seal."
+    }
+  ],
+  "pillarsSection": {
+    "eyebrow": "What We Create",
+    "headingLine1": "Designed Around Your Space,",
+    "headingHighlight": "Your Palette & Occasion.",
+    "intro": "Whether dressing a sweeping venue staircase, styling a hotel reception, or creating a deeply personal tribute, we work closely with every client from first brief to final placement.",
+    "cards": [
+      {
+        "title": "Weddings & Private Events",
+        "description": "Sweeping staircase installations, romantic bridal bouquets, and candlelit tablescapes across Essex & London. Now booking 2027.",
+        "image": {
+          "src": "/images/editorial/services-weddings-hero.jpg",
+          "alt": "Luxury wedding and venue floral installation by SB Floristry",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Explore Weddings & Events →",
+          "href": "/weddings-events/"
+        }
+      },
+      {
+        "title": "Custom Bespoke Bouquets",
+        "description": "Florist-designed luxury bouquets in our signature black-and-gold wrap. Hand-delivered within 12 miles of Romford. From £120.",
+        "image": {
+          "src": "/images/editorial/services-bouquets-hero.jpg",
+          "alt": "Custom bespoke luxury hand-tied bouquet in matte black and gold packaging",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Commission a Bouquet →",
+          "href": "/bespoke-bouquets/"
+        }
+      },
+      {
+        "title": "Corporate & Hospitality",
+        "description": "Weekly floral rotations for hotels, boutiques, and spas, plus brand launch installations and luxury stem bars.",
+        "image": {
+          "src": "/images/gallery-3.jpg",
+          "alt": "Corporate and hospitality floral styling in Essex and London",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Explore Commercial Styling →",
+          "href": "/corporate/"
+        }
+      },
+      {
+        "title": "Funerals & Sympathy",
+        "description": "Warm, unhurried guidance and nature-led coffin sprays, wreaths, and sheaves, delivered directly to your funeral director.",
+        "image": {
+          "src": "/images/collection-sympathy.jpg",
+          "alt": "Dignified nature-led funeral and sympathy floral tribute",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "View Sympathy Tributes →",
+          "href": "/funerals/"
+        }
+      }
+    ]
+  },
+  "lookbook": [
+    {
+      "caption": "Bespoke Arrangements",
+      "image": {
+        "src": "/images/editorial/home-lookbook-arrangements.jpg",
+        "alt": "Sculptural bespoke luxury floral arrangement in a stoneware vessel from the SB Floristry studio",
+        "position": "50% 50%"
+      }
+    },
+    {
+      "caption": "Hand-Conditioned Stems",
+      "image": {
+        "src": "/images/editorial/home-lookbook-conditioning.jpg",
+        "alt": "Florist hand-conditioning luxury garden roses and seasonal stems in the Romford studio",
+        "position": "50% 50%"
+      }
+    },
+    {
+      "caption": "Seasonal Installations",
+      "image": {
+        "src": "/images/editorial/home-lookbook-installations.jpg",
+        "alt": "Architectural seasonal floral installation styled for a luxury Essex and London venue",
+        "position": "50% 50%"
+      }
+    }
+  ],
+  "gothicSpotlight": {
+    "image": {
+      "src": "/images/editorial/gothic-bouquet-portrait.jpg",
+      "alt": "The Gothic Wing — Dark botanical and black rose floral design",
+      "position": "50% 50%"
+    },
+    "eyebrow": "The Gothic Wing • Signature Dark-Botanical Collection",
+    "heading": "Black Rose & Luxury Gothic Florals",
+    "subheading": "Bouquets, Weddings, Venue Installations & Tributes",
+    "body": "Led by co-founder Biljana, The Gothic Wing crafts velvety black roses, sleek black calla lilies, and sculptural dark foliage—wrapped in matte black and sealed in gold. Available for bespoke bouquets from £120, dark-romantic weddings, dramatic venue installations, and dignified non-pastel tributes.",
+    "primaryCta": {
+      "label": "Explore Gothic Florals →",
+      "href": "/edits/gothic/"
+    },
+    "secondaryLinks": [
+      {
+        "label": "Gothic Bouquets →",
+        "href": "/edits/gothic/bouquets/"
+      },
+      {
+        "label": "Gothic Weddings →",
+        "href": "/edits/gothic/weddings/"
+      }
+    ]
+  },
+  "founders": {
+    "eyebrow": "The Studio Behind the Stems",
+    "headingLine1": "Two Distinct Eyes.",
+    "headingHighlight": "One Family Studio.",
+    "paragraphs": [
+      "SB Floristry is led by mother-and-daughter duo Sonja Rajnovic and Biljana Stevens from our private design studio in Romford, Essex.",
+      "Sonja brings a timeless eye for abundant, romantic florals; Biljana—a former legal secretary—brings quiet precision and an instinct for sculptural, dark-editorial design. Together, we cover classic elegance and modern drama without ever compromising on stem quality."
+    ],
+    "pullQuote": "Classic elegance. Modern drama.",
+    "cta": {
+      "label": "Read Our Story",
+      "href": "/our-story/"
+    },
+    "mainImage": {
+      "src": "/images/story-mother-daughter.jpg",
+      "alt": "Sonja Rajnovic and Biljana Stevens at their Romford floral studio",
+      "position": "50% 50%"
+    },
+    "mainImageCaption": "The Creative Eyes Behind SB Floristry",
+    "sideImageTop": {
+      "src": "/images/collection-weddings.jpg",
+      "alt": "Luxury wedding florals by SB Floristry",
+      "position": "50% 50%"
+    },
+    "sideImageBottom": {
+      "src": "/images/gallery-5.jpg",
+      "alt": "Seasonal bridal and event stems",
+      "position": "50% 50%"
+    }
+  },
+  "process": {
+    "eyebrow": "Our Process",
+    "headingLine1": "How a Commission",
+    "headingHighlight": "Takes Shape.",
+    "intro": "We do our best work when you share the mood you love—and trust our studio to source the finest stems of the week.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Share Your Brief",
+        "description": "Share your colour palette, date, budget, and any saved inspiration photos.",
+        "meta": "Palette • Date • Postcode • Budget"
+      },
+      {
+        "number": "02",
+        "title": "Market Sourcing",
+        "description": "We source luxury-grade seasonal stems to order specifically for your date.",
+        "meta": "5–7 Days Bouquets • 1+ Month Events"
+      },
+      {
+        "number": "03",
+        "title": "Personal Delivery",
+        "description": "Hand-delivered in signature black-and-gold wrap, or styled on-site by our team.",
+        "meta": "Romford Studio • Essex & London"
+      }
+    ]
+  },
+  "closingCta": {
+    "eyebrow": "Begin Your Enquiry",
+    "heading": "Planning a 2027 Wedding, Event, or Bespoke Commission?",
+    "body": "Every enquiry is read personally by Biljana and Sonja, with a considered reply within 24 to 48 hours. Share your date, venue, or brief—and let us bring it to life.",
+    "cta": {
+      "label": "Send an Enquiry",
+      "href": "/contact/"
+    },
+    "directPrefix": "Prefer to speak directly? Call our Romford studio on",
+    "directMiddle": "or email"
+  }
+}

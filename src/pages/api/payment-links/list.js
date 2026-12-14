@@ -1,22 +1,24 @@
 export const prerender = false;
 
+import { cmsJsonResponse, requireStudioApiAuth } from '../../../utils/cmsApi';
 import {
   buildShortClientUrl,
   getPaymentSecret,
   getRuntimeEnv,
   getStudioPasscode,
   signDraftOrderLink,
+  timingSafeEqualStrings,
 } from '../../../utils/paymentToken.js';
 import { listShopifyStudioDraftOrders } from '../../../utils/shopifyAdmin.js';
 
 function jsonResponse(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  });
+  return cmsJsonResponse(data, status);
 }
 
 export async function POST({ request, locals }) {
+  const { errorResponse } = await requireStudioApiAuth(request, locals);
+  if (errorResponse) return errorResponse;
+
   const { passcode: studioPasscode } = getStudioPasscode(locals);
   const { secret: paymentSecret } = getPaymentSecret(locals);
 
@@ -44,7 +46,7 @@ export async function POST({ request, locals }) {
       ? body.passcode.trim()
       : bearerPasscode;
 
-  if (!providedPasscode || providedPasscode !== studioPasscode) {
+  if (!(await timingSafeEqualStrings(providedPasscode, studioPasscode))) {
     return jsonResponse({ error: 'Invalid studio passcode.' }, 401);
   }
 

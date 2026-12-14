@@ -1,53 +1,65 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
-import heroImg from '../../public/images/hero.jpg';
-
-const SHOW_TESTIMONIALS = false;
+import Testimonials from '../components/Testimonials.astro';
+import c from '../data/cms/pages/home.json';
+import siteData from '../data/cms/global/site.json';
+import testimonialsData from '../data/cms/global/testimonials.json';
+import { cmsText, cmsImage, cmsLink } from '../utils/cmsAttrs';
 ---
 
 <Layout
-  title="SB Floristry | Luxury Bespoke Florist in Essex & London"
-  description="Mother-and-daughter luxury floral studio in Romford. Bespoke bouquets, weddings, corporate styling, sympathy & gothic florals in Essex & London."
+  title={c.seo.title}
+  description={c.seo.description}
+  ogImage={c.seo.ogImage}
   includeLocalBusinessSchema={true}
 >
   <!-- Section 1: Hero -->
-  <!-- Studio Image Slot: Full-bleed editorial photograph of an abundant, sculptural studio arrangement styled in a dark stoneware vessel with matte-black and gold studio details -->
   <section class="relative min-h-[92vh] flex items-center overflow-hidden bg-sb-obsidian text-sb-alabaster">
     <div class="absolute inset-0">
-      <Image
-        src={heroImg}
-        alt="Sculptural luxury floral arrangement styled by SB Floristry in Romford"
+      <img
+        src={c.hero.image.src}
+        alt={c.hero.image.alt}
         class="w-full h-full object-cover hero-zoom opacity-95"
         loading="eager"
-        quality="high"
-        style="object-position: center 55%;"
+        style={`object-position: ${c.hero.image.position || '50% 55%'};`}
+        {...cmsImage('pages/home', 'hero.image', 'Homepage Hero Photograph')}
       />
       <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian/85 via-black/35 to-black/20"></div>
     </div>
 
     <div class="relative z-10 container mx-auto px-6 py-24 md:py-32 max-w-5xl text-center">
-      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-6 block animate-fade-in">
-        Romford Studio &bull; Essex &amp; London
+      <span
+        class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-6 block animate-fade-in"
+        {...cmsText('pages/home', 'hero.eyebrow', 'Hero Eyebrow')}
+      >
+        {c.hero.eyebrow}
       </span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-[5rem] leading-[1.08] font-normal text-sb-alabaster mb-8 animate-fade-in-up">
-        Bespoke Floral Design, Crafted to Commission
+      <h1
+        class="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-[5rem] leading-[1.08] font-normal text-sb-alabaster mb-8 animate-fade-in-up"
+        {...cmsText('pages/home', 'hero.heading', 'Hero Headline')}
+      >
+        {c.hero.heading}
       </h1>
-      <p class="text-[17px] md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-xl mx-auto mb-10 animate-fade-in">
-        A mother-and-daughter studio creating luxury weddings, custom bouquets, corporate florals, and dignified sympathy tributes.
+      <p
+        class="text-[17px] md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-xl mx-auto mb-10 animate-fade-in"
+        {...cmsText('pages/home', 'hero.subheading', 'Hero Subheading')}
+      >
+        {c.hero.subheading}
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-6 animate-fade-in">
         <a
-          href="/contact/"
+          href={c.hero.primaryCta.href}
           class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-10 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          {...cmsLink('pages/home', 'hero.primaryCta', 'Hero Primary Button')}
         >
-          Enquire About a Commission
+          {c.hero.primaryCta.label}
         </a>
         <a
-          href="#pillars"
+          href={c.hero.secondaryCta.href}
           class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/60 pb-1 hover:text-sb-gold-brushed transition-colors"
+          {...cmsLink('pages/home', 'hero.secondaryCta', 'Hero Secondary Link')}
         >
-          Explore Our Services &darr;
+          {c.hero.secondaryCta.label}
         </a>
       </div>
     </div>
@@ -57,29 +69,22 @@ const SHOW_TESTIMONIALS = false;
   <section class="bg-sb-alabaster text-sb-charcoal border-y border-sb-charcoal/15">
     <div class="container mx-auto px-6 max-w-7xl">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-sb-charcoal/15">
-        <div class="py-10 md:px-8 first:md:pl-0 last:md:pr-0 reveal">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">01</span>
-          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Commission-Only</p>
-          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">Designed strictly to your brief.</p>
-        </div>
-
-        <div class="py-10 md:px-8 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 80ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">02</span>
-          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Zero Cheap Fillers</p>
-          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">Luxury-grade stems sourced to order.</p>
-        </div>
-
-        <div class="py-10 md:px-8 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 160ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">03</span>
-          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Mother &amp; Daughter</p>
-          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">Personally finished by Sonja &amp; Biljana.</p>
-        </div>
-
-        <div class="py-10 md:px-8 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 240ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">04</span>
-          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Black &amp; Gold</p>
-          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">Matte-black wrap and gold seal.</p>
-        </div>
+        {c.standards.map((std, idx) => (
+          <div class="py-10 md:px-8 first:md:pl-0 last:md:pr-0 reveal" style={idx > 0 ? `transition-delay: ${idx * 80}ms;` : undefined}>
+            <span
+              class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2"
+              {...cmsText('pages/home', `standards.${idx}.number`, `Standard ${idx + 1} Number`)}
+            >{std.number}</span>
+            <p
+              class="font-serif text-xl text-sb-charcoal font-light mb-2"
+              {...cmsText('pages/home', `standards.${idx}.title`, `Standard ${idx + 1} Title`)}
+            >{std.title}</p>
+            <p
+              class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/home', `standards.${idx}.description`, `Standard ${idx + 1} Text`)}
+            >{std.description}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -88,130 +93,65 @@ const SHOW_TESTIMONIALS = false;
   <section id="pillars" class="py-24 md:py-32 bg-sb-alabaster text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-7xl">
       <div class="text-center max-w-xl mx-auto mb-16 md:mb-20 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          What We Create
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/home', 'pillarsSection.eyebrow', 'Services Eyebrow')}
+        >
+          {c.pillarsSection.eyebrow}
         </span>
         <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6 leading-tight">
-          Designed Around Your Space,
-          <span class="italic text-[#8A6B2F] block">Your Palette &amp; Occasion.</span>
+          <span {...cmsText('pages/home', 'pillarsSection.headingLine1', 'Services Heading Line 1')}>{c.pillarsSection.headingLine1}</span>
+          <span
+            class="italic text-[#8A6B2F] block"
+            {...cmsText('pages/home', 'pillarsSection.headingHighlight', 'Services Heading Highlight')}
+          >{c.pillarsSection.headingHighlight}</span>
         </h2>
-        <p class="text-[#2A2A2A] font-light text-[17px] leading-relaxed">
-          Whether dressing a sweeping venue staircase, styling a hotel reception, or creating a deeply personal tribute, we work closely with every client from first brief to final placement.
+        <p
+          class="text-[#2A2A2A] font-light text-[17px] leading-relaxed"
+          {...cmsText('pages/home', 'pillarsSection.intro', 'Services Intro Paragraph')}
+        >
+          {c.pillarsSection.intro}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
-        <!-- Card 1: Weddings & Private Events -->
-        <article class="group flex flex-col reveal">
-          <a href="/weddings-events/" class="block relative aspect-[4/3] overflow-hidden bg-sb-linen reveal-image">
-            <img
-              src="/images/editorial/services-weddings-hero.jpg"
-              alt="Luxury wedding and venue floral installation by SB Floristry"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </a>
-          <div class="pt-7 flex flex-col flex-grow justify-between">
-            <div>
-              <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-4">
-                Weddings &amp; Private Events
-              </h3>
-              <p class="text-[#2A2A2A] font-light leading-relaxed mb-6">
-                Sweeping staircase installations, romantic bridal bouquets, and candlelit tablescapes across Essex &amp; London. Now booking 2027.
-              </p>
-            </div>
-            <a
-              href="/weddings-events/"
-              class="inline-flex items-center text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
-            >
-              Explore Weddings &amp; Events &rarr;
+        {c.pillarsSection.cards.map((card, idx) => (
+          <article class="group flex flex-col reveal" style={idx % 2 === 1 ? 'transition-delay: 100ms;' : undefined}>
+            <a href={card.cta.href} class="block relative aspect-[4/3] overflow-hidden bg-sb-linen reveal-image">
+              <img
+                src={card.image.src}
+                alt={card.image.alt}
+                class="w-full h-full object-cover"
+                loading="lazy"
+                style={`object-position: ${card.image.position || '50% 50%'};`}
+                {...cmsImage('pages/home', `pillarsSection.cards.${idx}.image`, `${card.title} Photo`)}
+              />
             </a>
-          </div>
-        </article>
-
-        <!-- Card 2: Custom Bespoke Bouquets -->
-        <article class="group flex flex-col reveal" style="transition-delay: 100ms;">
-          <a href="/bespoke-bouquets/" class="block relative aspect-[4/3] overflow-hidden bg-sb-linen reveal-image">
-            <img
-              src="/images/editorial/services-bouquets-hero.jpg"
-              alt="Custom bespoke luxury hand-tied bouquet in matte black and gold packaging"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </a>
-          <div class="pt-7 flex flex-col flex-grow justify-between">
-            <div>
-              <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-4">
-                Custom Bespoke Bouquets
-              </h3>
-              <p class="text-[#2A2A2A] font-light leading-relaxed mb-6">
-                Florist-designed luxury bouquets in our signature black-and-gold wrap. Hand-delivered within 12 miles of Romford. From £120.
-              </p>
+            <div class="pt-7 flex flex-col flex-grow justify-between">
+              <div>
+                <h3
+                  class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-4"
+                  {...cmsText('pages/home', `pillarsSection.cards.${idx}.title`, `Pillar ${idx + 1} Title`)}
+                >
+                  {card.title}
+                </h3>
+                <p
+                  class="text-[#2A2A2A] font-light leading-relaxed mb-6"
+                  {...cmsText('pages/home', `pillarsSection.cards.${idx}.description`, `Pillar ${idx + 1} Description`)}
+                >
+                  {card.description}
+                </p>
+              </div>
+              <a
+                href={card.cta.href}
+                class="inline-flex items-center text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
+                {...cmsLink('pages/home', `pillarsSection.cards.${idx}.cta`, `Pillar ${idx + 1} CTA`)}
+              >
+                {card.cta.label}
+              </a>
             </div>
-            <a
-              href="/bespoke-bouquets/"
-              class="inline-flex items-center text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
-            >
-              Commission a Bouquet &rarr;
-            </a>
-          </div>
-        </article>
-
-        <!-- Card 3: Corporate & Hospitality -->
-        <article class="group flex flex-col reveal">
-          <a href="/corporate/" class="block relative aspect-[4/3] overflow-hidden bg-sb-linen reveal-image">
-            <img
-              src="/images/gallery-3.jpg"
-              alt="Corporate and hospitality floral styling in Essex and London"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </a>
-          <div class="pt-7 flex flex-col flex-grow justify-between">
-            <div>
-              <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-4">
-                Corporate &amp; Hospitality
-              </h3>
-              <p class="text-[#2A2A2A] font-light leading-relaxed mb-6">
-                Weekly floral rotations for hotels, boutiques, and spas, plus brand launch installations and luxury stem bars.
-              </p>
-            </div>
-            <a
-              href="/corporate/"
-              class="inline-flex items-center text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
-            >
-              Explore Commercial Styling &rarr;
-            </a>
-          </div>
-        </article>
-
-        <!-- Card 4: Funerals & Sympathy -->
-        <article class="group flex flex-col reveal" style="transition-delay: 100ms;">
-          <a href="/funerals/" class="block relative aspect-[4/3] overflow-hidden bg-sb-linen reveal-image">
-            <img
-              src="/images/collection-sympathy.jpg"
-              alt="Dignified nature-led funeral and sympathy floral tribute"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </a>
-          <div class="pt-7 flex flex-col flex-grow justify-between">
-            <div>
-              <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-4">
-                Funerals &amp; Sympathy
-              </h3>
-              <p class="text-[#2A2A2A] font-light leading-relaxed mb-6">
-                Warm, unhurried guidance and nature-led coffin sprays, wreaths, and sheaves, delivered directly to your funeral director.
-              </p>
-            </div>
-            <a
-              href="/funerals/"
-              class="inline-flex items-center text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
-            >
-              View Sympathy Tributes &rarr;
-            </a>
-          </div>
-        </article>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -220,125 +160,133 @@ const SHOW_TESTIMONIALS = false;
   <section class="pb-24 md:pb-32 bg-sb-alabaster">
     <div class="container mx-auto px-6 max-w-7xl">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
-        <div class="md:col-span-5">
-          <div class="aspect-[4/5] overflow-hidden bg-sb-linen reveal-image">
-            <img
-              src="/images/editorial/home-lookbook-arrangements.jpg"
-              alt="Sculptural bespoke luxury floral arrangement in a stoneware vessel from the SB Floristry studio"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <p class="mt-3 text-[10px] uppercase tracking-[0.22em] italic text-[#8A6B2F]">Bespoke Arrangements</p>
-        </div>
-        <div class="md:col-span-4">
-          <div class="aspect-[4/5] overflow-hidden bg-sb-linen reveal-image" style="--delay: 100ms;">
-            <img
-              src="/images/editorial/home-lookbook-conditioning.jpg"
-              alt="Florist hand-conditioning luxury garden roses and seasonal stems in the Romford studio"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <p class="mt-3 text-[10px] uppercase tracking-[0.22em] italic text-[#8A6B2F]">Hand-Conditioned Stems</p>
-        </div>
-        <div class="md:col-span-3">
-          <div class="aspect-[4/5] overflow-hidden bg-sb-linen reveal-image" style="--delay: 200ms;">
-            <img
-              src="/images/editorial/home-lookbook-installations.jpg"
-              alt="Architectural seasonal floral installation styled for a luxury Essex and London venue"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <p class="mt-3 text-[10px] uppercase tracking-[0.22em] italic text-[#8A6B2F]">Seasonal Installations</p>
-        </div>
+        {c.lookbook.map((item, idx) => {
+          const colClass = idx === 0 ? 'md:col-span-5' : idx === 1 ? 'md:col-span-4' : 'md:col-span-3';
+          return (
+            <div class={colClass}>
+              <div class="aspect-[4/5] overflow-hidden bg-sb-linen reveal-image" style={idx > 0 ? `--delay: ${idx * 100}ms;` : undefined}>
+                <img
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                  style={`object-position: ${item.image.position || '50% 50%'};`}
+                  {...cmsImage('pages/home', `lookbook.${idx}.image`, `Lookbook Photo ${idx + 1}`)}
+                />
+              </div>
+              <p
+                class="mt-3 text-[10px] uppercase tracking-[0.22em] italic text-[#8A6B2F]"
+                {...cmsText('pages/home', `lookbook.${idx}.caption`, `Lookbook Caption ${idx + 1}`)}
+              >{item.caption}</p>
+            </div>
+          );
+        })}
       </div>
     </div>
   </section>
 
-  <!-- Section 4: Dedicated Feature Band — The Gothic Wing (Dark-Mode Editorial Shift) -->
+  <!-- Section 4: Dedicated Feature Band — The Gothic Wing -->
   <section class="py-24 md:py-32 bg-sb-obsidian text-sb-alabaster border-y border-sb-gold-brushed/30">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
         <div class="lg:col-span-5">
-          <!-- Studio Image Slot: Replace with dedicated dark-botanical studio shot of black roses & black calla lilies in matte-black wrap -->
           <div class="aspect-[4/5] overflow-hidden border bg-black reveal-gothic-image">
             <img
-              src="/images/editorial/gothic-bouquet-portrait.jpg"
-              alt="The Gothic Wing — Dark botanical and black rose floral design"
+              src={c.gothicSpotlight.image.src}
+              alt={c.gothicSpotlight.image.alt}
               class="w-full h-full object-cover opacity-90"
               loading="lazy"
+              style={`object-position: ${c.gothicSpotlight.image.position || '50% 50%'};`}
+              {...cmsImage('pages/home', 'gothicSpotlight.image', 'Gothic Spotlight Portrait')}
             />
           </div>
         </div>
 
         <div class="lg:col-span-7">
-          <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-            The Gothic Wing &bull; Signature Dark-Botanical Collection
+          <span
+            class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+            {...cmsText('pages/home', 'gothicSpotlight.eyebrow', 'Gothic Eyebrow')}
+          >
+            {c.gothicSpotlight.eyebrow}
           </span>
-          <h2 class="font-serif text-4xl md:text-5xl text-sb-alabaster font-light mb-3 reveal-gothic-title">
-            Black Rose &amp; Luxury Gothic Florals
+          <h2
+            class="font-serif text-4xl md:text-5xl text-sb-alabaster font-light mb-3 reveal-gothic-title"
+            {...cmsText('pages/home', 'gothicSpotlight.heading', 'Gothic Heading')}
+          >
+            {c.gothicSpotlight.heading}
           </h2>
-          <p class="font-serif italic text-xl text-[#C9A962] mb-6">
-            Bouquets, Weddings, Venue Installations &amp; Tributes
+          <p
+            class="font-serif italic text-xl text-[#C9A962] mb-6"
+            {...cmsText('pages/home', 'gothicSpotlight.subheading', 'Gothic Subheading')}
+          >
+            {c.gothicSpotlight.subheading}
           </p>
-          <p class="text-[#E8E4DC] font-light leading-relaxed text-[17px] md:text-lg mb-9">
-            Led by co-founder Biljana, The Gothic Wing crafts velvety black roses, sleek black calla lilies, and sculptural dark foliage—wrapped in matte black and sealed in gold. Available for bespoke bouquets from £120, dark-romantic weddings, dramatic venue installations, and dignified non-pastel tributes.
+          <p
+            class="text-[#E8E4DC] font-light leading-relaxed text-[17px] md:text-lg mb-9"
+            {...cmsText('pages/home', 'gothicSpotlight.body', 'Gothic Description')}
+          >
+            {c.gothicSpotlight.body}
           </p>
           <div class="flex flex-wrap items-center gap-6">
             <a
-              href="/edits/gothic/"
+              href={c.gothicSpotlight.primaryCta.href}
               class="inline-block border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-9 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+              {...cmsLink('pages/home', 'gothicSpotlight.primaryCta', 'Gothic Primary CTA')}
             >
-              Explore Gothic Florals &rarr;
+              {c.gothicSpotlight.primaryCta.label}
             </a>
-            <a
-              href="/edits/gothic/bouquets/"
-              class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/60 pb-1 hover:text-sb-gold-brushed transition-colors"
-            >
-              Gothic Bouquets &rarr;
-            </a>
-            <a
-              href="/edits/gothic/weddings/"
-              class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/60 pb-1 hover:text-sb-gold-brushed transition-colors"
-            >
-              Gothic Weddings &rarr;
-            </a>
+            {c.gothicSpotlight.secondaryLinks.map((link, idx) => (
+              <a
+                href={link.href}
+                class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/60 pb-1 hover:text-sb-gold-brushed transition-colors"
+                {...cmsLink('pages/home', `gothicSpotlight.secondaryLinks.${idx}`, `Gothic Secondary Link ${idx + 1}`)}
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 5: The Founders (Editorial 2-Column + Photo Collage) -->
+  <!-- Section 5: The Founders -->
   <section class="py-24 md:py-32 bg-sb-linen text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-7xl">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div class="lg:col-span-5 reveal">
-          <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-            The Studio Behind the Stems
+          <span
+            class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+            {...cmsText('pages/home', 'founders.eyebrow', 'Founders Eyebrow')}
+          >
+            {c.founders.eyebrow}
           </span>
           <h2 class="font-serif text-4xl md:text-5xl text-sb-charcoal font-light mb-8 leading-tight">
-            Two Distinct Eyes.
-            <span class="italic text-[#8A6B2F] block">One Family Studio.</span>
+            <span {...cmsText('pages/home', 'founders.headingLine1', 'Founders Heading Line 1')}>{c.founders.headingLine1}</span>
+            <span
+              class="italic text-[#8A6B2F] block"
+              {...cmsText('pages/home', 'founders.headingHighlight', 'Founders Heading Highlight')}
+            >{c.founders.headingHighlight}</span>
           </h2>
           <div class="space-y-5 text-[#2A2A2A] font-light leading-relaxed text-[17px] mb-8">
-            <p>
-              SB Floristry is led by mother-and-daughter duo Sonja Rajnovic and Biljana Stevens from our private design studio in Romford, Essex.
-            </p>
-            <p>
-              Sonja brings a timeless eye for abundant, romantic florals; Biljana—a former legal secretary—brings quiet precision and an instinct for sculptural, dark-editorial design. Together, we cover classic elegance and modern drama without ever compromising on stem quality.
-            </p>
+            {c.founders.paragraphs.map((para, idx) => (
+              <p {...cmsText('pages/home', `founders.paragraphs.${idx}`, `Founders Paragraph ${idx + 1}`)}>
+                {para}
+              </p>
+            ))}
           </div>
-          <p class="border-l-2 border-[#8A6B2F] pl-4 font-serif italic text-lg text-sb-charcoal mb-8">
-            Classic elegance. Modern drama.
+          <p
+            class="border-l-2 border-[#8A6B2F] pl-4 font-serif italic text-lg text-sb-charcoal mb-8"
+            {...cmsText('pages/home', 'founders.pullQuote', 'Founders Pull Quote')}
+          >
+            {c.founders.pullQuote}
           </p>
           <a
-            href="/our-story/"
+            href={c.founders.cta.href}
             class="inline-flex items-center gap-3 text-xs uppercase tracking-luxury font-medium text-sb-charcoal border-b border-[#8A6B2F] pb-1.5 hover:text-[#8A6B2F] transition-colors"
+            {...cmsLink('pages/home', 'founders.cta', 'Founders Read Our Story Link')}
           >
-            Read Our Story <span>&#8599;</span>
+            {c.founders.cta.label} <span>&#8599;</span>
           </a>
         </div>
 
@@ -347,31 +295,40 @@ const SHOW_TESTIMONIALS = false;
             <div class="col-span-7">
               <div class="aspect-[4/5] overflow-hidden bg-white reveal-image">
                 <img
-                  src="/images/story-mother-daughter.jpg"
-                  alt="Sonja Rajnovic and Biljana Stevens at their Romford floral studio"
+                  src={c.founders.mainImage.src}
+                  alt={c.founders.mainImage.alt}
                   class="w-full h-full object-cover"
                   loading="lazy"
+                  style={`object-position: ${c.founders.mainImage.position || '50% 50%'};`}
+                  {...cmsImage('pages/home', 'founders.mainImage', 'Founders Main Portrait')}
                 />
               </div>
-              <p class="mt-3 text-[10px] uppercase tracking-[0.2em] italic text-[#8A6B2F]">
-                The Creative Eyes Behind SB Floristry
+              <p
+                class="mt-3 text-[10px] uppercase tracking-[0.2em] italic text-[#8A6B2F]"
+                {...cmsText('pages/home', 'founders.mainImageCaption', 'Founders Photo Caption')}
+              >
+                {c.founders.mainImageCaption}
               </p>
             </div>
             <div class="col-span-5 grid gap-4">
               <div class="aspect-square overflow-hidden bg-white reveal-image" style="--delay: 120ms;">
                 <img
-                  src="/images/collection-weddings.jpg"
-                  alt="Luxury wedding florals by SB Floristry"
+                  src={c.founders.sideImageTop.src}
+                  alt={c.founders.sideImageTop.alt}
                   class="w-full h-full object-cover"
                   loading="lazy"
+                  style={`object-position: ${c.founders.sideImageTop.position || '50% 50%'};`}
+                  {...cmsImage('pages/home', 'founders.sideImageTop', 'Founders Top Side Image')}
                 />
               </div>
               <div class="aspect-square overflow-hidden bg-white reveal-image" style="--delay: 240ms;">
                 <img
-                  src="/images/gallery-5.jpg"
-                  alt="Seasonal bridal and event stems"
+                  src={c.founders.sideImageBottom.src}
+                  alt={c.founders.sideImageBottom.alt}
                   class="w-full h-full object-cover"
                   loading="lazy"
+                  style={`object-position: ${c.founders.sideImageBottom.position || '50% 50%'};`}
+                  {...cmsImage('pages/home', 'founders.sideImageBottom', 'Founders Bottom Side Image')}
                 />
               </div>
             </div>
@@ -385,145 +342,93 @@ const SHOW_TESTIMONIALS = false;
   <section class="py-24 md:py-28 bg-sb-alabaster text-sb-charcoal border-t border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-xl mx-auto mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Our Process
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/home', 'process.eyebrow', 'Process Eyebrow')}
+        >
+          {c.process.eyebrow}
         </span>
         <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5 leading-tight">
-          How a Commission
-          <span class="italic text-[#8A6B2F] block">Takes Shape.</span>
+          <span {...cmsText('pages/home', 'process.headingLine1', 'Process Heading Line 1')}>{c.process.headingLine1}</span>
+          <span
+            class="italic text-[#8A6B2F] block"
+            {...cmsText('pages/home', 'process.headingHighlight', 'Process Heading Highlight')}
+          >{c.process.headingHighlight}</span>
         </h2>
-        <p class="text-[#2A2A2A] font-normal text-[17px] leading-relaxed">
-          We do our best work when you share the mood you love—and trust our studio to source the finest stems of the week.
+        <p
+          class="text-[#2A2A2A] font-normal text-[17px] leading-relaxed"
+          {...cmsText('pages/home', 'process.intro', 'Process Intro')}
+        >
+          {c.process.intro}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-        <div class="border-t border-[#8A6B2F]/40 pt-8 reveal">
-          <span class="font-serif italic text-3xl md:text-4xl text-[#8A6B2F] block mb-4">01</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-            Share Your Brief
-          </h3>
-          <p class="text-[#2A2A2A] font-normal text-[17px] leading-relaxed mb-5">
-            Share your colour palette, date, budget, and any saved inspiration photos.
-          </p>
-          <p class="text-[11px] uppercase tracking-[0.2em] font-medium text-[#8A6B2F]">
-            Palette &bull; Date &bull; Postcode &bull; Budget
-          </p>
-        </div>
-
-        <div class="border-t border-[#8A6B2F]/40 pt-8 reveal" style="transition-delay: 100ms;">
-          <span class="font-serif italic text-3xl md:text-4xl text-[#8A6B2F] block mb-4">02</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-            Market Sourcing
-          </h3>
-          <p class="text-[#2A2A2A] font-normal text-[17px] leading-relaxed mb-5">
-            We source luxury-grade seasonal stems to order specifically for your date.
-          </p>
-          <p class="text-[11px] uppercase tracking-[0.2em] font-medium text-[#8A6B2F]">
-            5–7 Days Bouquets &bull; 1+ Month Events
-          </p>
-        </div>
-
-        <div class="border-t border-[#8A6B2F]/40 pt-8 reveal" style="transition-delay: 200ms;">
-          <span class="font-serif italic text-3xl md:text-4xl text-[#8A6B2F] block mb-4">03</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-            Personal Delivery
-          </h3>
-          <p class="text-[#2A2A2A] font-normal text-[17px] leading-relaxed mb-5">
-            Hand-delivered in signature black-and-gold wrap, or styled on-site by our team.
-          </p>
-          <p class="text-[11px] uppercase tracking-[0.2em] font-medium text-[#8A6B2F]">
-            Romford Studio &bull; Essex &amp; London
-          </p>
-        </div>
+        {c.process.steps.map((step, idx) => (
+          <div class="border-t border-[#8A6B2F]/40 pt-8 reveal" style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}>
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-[#8A6B2F] block mb-4"
+              {...cmsText('pages/home', `process.steps.${idx}.number`, `Step ${idx + 1} Number`)}
+            >{step.number}</span>
+            <h3
+              class="font-serif text-2xl text-sb-charcoal font-light mb-3"
+              {...cmsText('pages/home', `process.steps.${idx}.title`, `Step ${idx + 1} Title`)}
+            >
+              {step.title}
+            </h3>
+            <p
+              class="text-[#2A2A2A] font-normal text-[17px] leading-relaxed mb-5"
+              {...cmsText('pages/home', `process.steps.${idx}.description`, `Step ${idx + 1} Description`)}
+            >
+              {step.description}
+            </p>
+            <p
+              class="text-[11px] uppercase tracking-[0.2em] font-medium text-[#8A6B2F]"
+              {...cmsText('pages/home', `process.steps.${idx}.meta`, `Step ${idx + 1} Meta`)}
+            >
+              {step.meta}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Section 7: Client Words (Social Proof Slot) -->
-  <!-- Pre-Launch Slot: Replace the 3 placeholder cards below with verified Google Reviews once collected -->
-  {SHOW_TESTIMONIALS && (
-  <section class="py-24 bg-white text-sb-charcoal border-t border-sb-charcoal/10">
-    <div class="container mx-auto px-6 max-w-6xl">
-      <div class="text-center mb-16 reveal">
-        <span class="text-sb-gold-brushed text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-4 block">
-          Client Words
-        </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
-          Trusted Across Essex &amp; London
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <!-- Review Slot 1: Bespoke Bouquet Google Review Placeholder -->
-        <div class="bg-sb-alabaster border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal">
-          <div>
-            <span class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-4 block">
-              Verified Review Slot &bull; Bespoke Bouquet
-            </span>
-            <p class="text-gray-600 font-light italic leading-relaxed mb-6">
-              &ldquo;[Insert verified bespoke bouquet review — ideally referencing stem size, longevity, or the black-and-gold presentation.]&rdquo;
-            </p>
-          </div>
-          <p class="font-serif text-lg text-sb-charcoal">
-            &mdash; [First Name &amp; Initial], Romford
-          </p>
-        </div>
-
-        <!-- Review Slot 2: Event / Wedding Google Review Placeholder -->
-        <div class="bg-sb-alabaster border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal" style="transition-delay: 100ms;">
-          <div>
-            <span class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-4 block">
-              Verified Review Slot &bull; Weddings &amp; Events
-            </span>
-            <p class="text-gray-600 font-light italic leading-relaxed mb-6">
-              &ldquo;[Insert verified event/wedding review — e.g., Maylands Golf Club event styling.]&rdquo;
-            </p>
-          </div>
-          <p class="font-serif text-lg text-sb-charcoal">
-            &mdash; [First Name &amp; Initial], Essex
-          </p>
-        </div>
-
-        <!-- Review Slot 3: Sympathy Tribute Google Review Placeholder -->
-        <div class="bg-sb-alabaster border border-sb-charcoal/10 p-8 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
-          <div>
-            <span class="text-[10px] uppercase tracking-luxury font-bold text-sb-gold-brushed mb-4 block">
-              Verified Review Slot &bull; Sympathy Tribute
-            </span>
-            <p class="text-gray-600 font-light italic leading-relaxed mb-6">
-              &ldquo;[Insert verified sympathy tribute review — referencing gentle service and bespoke wreath quality.]&rdquo;
-            </p>
-          </div>
-          <p class="font-serif text-lg text-sb-charcoal">
-            &mdash; [First Name &amp; Initial], Brentwood
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-  )}
+  {testimonialsData.showOnHome && <Testimonials />}
 
   <!-- Section 8: Closing Consultation Band -->
   <section class="py-24 md:py-32 bg-sb-obsidian text-sb-alabaster border-t border-sb-gold-brushed/25">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        Begin Your Enquiry
+      <span
+        class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/home', 'closingCta.eyebrow', 'Closing CTA Eyebrow')}
+      >
+        {c.closingCta.eyebrow}
       </span>
-      <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6">
-        Planning a 2027 Wedding, Event, or Bespoke Commission?
+      <h2
+        class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6"
+        {...cmsText('pages/home', 'closingCta.heading', 'Closing CTA Heading')}
+      >
+        {c.closingCta.heading}
       </h2>
-      <p class="text-[#E8E4DC] font-light text-[17px] md:text-lg leading-relaxed max-w-xl mx-auto mb-10">
-        Every enquiry is read personally by Biljana and Sonja, with a considered reply within 24 to 48 hours. Share your date, venue, or brief—and let us bring it to life.
+      <p
+        class="text-[#E8E4DC] font-light text-[17px] md:text-lg leading-relaxed max-w-xl mx-auto mb-10"
+        {...cmsText('pages/home', 'closingCta.body', 'Closing CTA Body')}
+      >
+        {c.closingCta.body}
       </p>
       <a
-        href="/contact/"
+        href={c.closingCta.cta.href}
         class="inline-block bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 mb-8"
+        {...cmsLink('pages/home', 'closingCta.cta', 'Closing CTA Button')}
       >
-        Send an Enquiry
+        {c.closingCta.cta.label}
       </a>
       <p class="text-sm text-gray-300 font-light">
-        Prefer to speak directly? Call our Romford studio on <a href="tel:07712707849" class="text-sb-gold-brushed hover:underline">07712 707 849</a> or email <a href="mailto:info@sbfloristry.co.uk" class="text-sb-gold-brushed hover:underline">info@sbfloristry.co.uk</a>.
+        <span {...cmsText('pages/home', 'closingCta.directPrefix', 'Closing Direct Prefix')}>{c.closingCta.directPrefix}</span>{' '}
+        <a href={siteData.contact.phoneHref} class="text-sb-gold-brushed hover:underline">{siteData.contact.phoneDisplay}</a>{' '}
+        <span {...cmsText('pages/home', 'closingCta.directMiddle', 'Closing Direct Middle')}>{c.closingCta.directMiddle}</span>{' '}
+        <a href={`mailto:${siteData.contact.email}`} class="text-sb-gold-brushed hover:underline">{siteData.contact.email}</a>.
       </p>
     </div>
   </section>

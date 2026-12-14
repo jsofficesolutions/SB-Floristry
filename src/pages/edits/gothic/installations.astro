@@ -1,58 +1,85 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import c from '../../../data/cms/pages/gothic-installations.json';
+import siteData from '../../../data/cms/global/site.json';
+import { cmsText, cmsImage, cmsLink } from '../../../utils/cmsAttrs';
+
+const journeyClasses = [
+  'py-10 md:px-7 md:pl-0 reveal',
+  'py-10 md:px-7 md:pr-0 lg:pr-7 md:border-l lg:border-l-0 border-sb-gold-brushed/20 reveal',
+  'py-10 md:px-7 md:pl-0 lg:pl-7 reveal',
+  'py-10 md:px-7 md:pr-0 md:border-l lg:border-l-0 border-sb-gold-brushed/20 reveal',
+];
 ---
 
 <Layout
-  title="Dark Botanical Venue, Hotel & Brand Installations | SB Floristry"
-  description="Luxury gothic and dark-botanical floral installations for hotels, boutiques, PR launches, and staircases across Essex & London."
+  title={c.seo.title}
+  description={c.seo.description}
+  ogImage={c.seo.ogImage}
   theme="dark"
 >
   <!-- Section 1: Hero -->
   <section class="relative min-h-[76vh] flex items-center overflow-hidden bg-sb-obsidian text-sb-alabaster border-b border-sb-gold-brushed/25">
     <div class="absolute inset-0">
       <img
-        src="/images/editorial/gothic-installations-venue.jpg"
-        alt="Sculptural dark-botanical lobby urn installation beside a limestone staircase"
+        src={c.hero.image.src}
+        alt={c.hero.image.alt}
         class="w-full h-full object-cover hero-zoom opacity-65"
         loading="eager"
+        style={`object-position: ${c.hero.image.position || '50% 50%'};`}
+        {...cmsImage('pages/gothic-installations', 'hero.image', 'Gothic Installations Hero Image')}
       />
       <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian via-black/55 to-black/30"></div>
     </div>
 
     <div class="relative z-10 container mx-auto px-6 py-24 max-w-4xl text-center">
       <nav aria-label="Breadcrumb" class="text-[10px] tracking-luxury uppercase font-bold text-gray-400 mb-6 flex justify-center items-center gap-2">
-        <a href="/edits/gothic/" class="hover:text-sb-gold-brushed transition-colors">The Gothic Wing</a>
+        <a href={c.hero.breadcrumbParent.href} class="hover:text-sb-gold-brushed transition-colors" {...cmsLink('pages/gothic-installations', 'hero.breadcrumbParent', 'Breadcrumb Parent')}>{c.hero.breadcrumbParent.label}</a>
         <span>/</span>
-        <span class="text-sb-gold-brushed">Venue &amp; Brand Installations</span>
+        <span class="text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'hero.breadcrumbCurrent', 'Breadcrumb Current')}>{c.hero.breadcrumbCurrent}</span>
       </nav>
 
-      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        Hotels, Boutiques, PR Launches &amp; Private Spaces &bull; Essex &amp; London
+      <span
+        class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/gothic-installations', 'hero.eyebrow', 'Hero Eyebrow')}
+      >
+        {c.hero.eyebrow}
       </span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-7 reveal-gothic-title">
-        Dark-Botanical Venue &amp; Brand Installations
+      <h1
+        class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-7 reveal-gothic-title"
+        {...cmsText('pages/gothic-installations', 'hero.heading', 'Hero Headline')}
+      >
+        {c.hero.heading}
       </h1>
-      <p class="text-[17px] md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-2xl mx-auto mb-10">
-        Architectural black calla lilies, velvety black and claret roses, and moody seasonal branches—styled in matte-black stone urns and bespoke structures across Essex and London.
+      <p
+        class="text-[17px] md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-2xl mx-auto mb-10"
+        {...cmsText('pages/gothic-installations', 'hero.subheading', 'Hero Subheading')}
+      >
+        {c.hero.subheading}
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-10">
         <a
-          href="#gothic-installation-brief"
+          href={c.hero.primaryCta.href}
           class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-10 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          {...cmsLink('pages/gothic-installations', 'hero.primaryCta', 'Hero Primary CTA')}
         >
-          Request a Site Visit or Proposal
+          {c.hero.primaryCta.label}
         </a>
         <a
-          href="#installation-formats"
+          href={c.hero.secondaryCta.href}
           class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/50 pb-1 hover:text-sb-gold-brushed transition-colors"
+          {...cmsLink('pages/gothic-installations', 'hero.secondaryCta', 'Hero Secondary Link')}
         >
-          Explore Formats &darr;
+          {c.hero.secondaryCta.label}
         </a>
       </div>
 
-      <p class="text-[11px] uppercase tracking-[0.2em] text-[#C9A962] font-bold">
-        Weekly Rotations From £120/wk &nbsp;&bull;&nbsp; Evening Launches &amp; PR &nbsp;&bull;&nbsp; Vessel Loan &amp; Clear-Down Included
+      <p
+        class="text-[11px] uppercase tracking-[0.2em] text-[#C9A962] font-bold"
+        {...cmsText('pages/gothic-installations', 'hero.ribbon', 'Hero Assurance Strip')}
+      >
+        {c.hero.ribbon}
       </p>
     </div>
   </section>
@@ -60,38 +87,25 @@ import Layout from '../../../layouts/Layout.astro';
   <!-- Section 2: 4-Step Commercial Concierge Ribbon -->
   <section class="bg-sb-obsidian text-sb-alabaster border-b border-sb-gold-brushed/25">
     <div class="container mx-auto px-6 max-w-7xl">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-sb-gold-brushed/20">
-        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#C9A962] block mb-2">01</span>
-          <p class="font-serif text-xl text-sb-alabaster font-light mb-2">Brief or Walkthrough</p>
-          <p class="text-[15px] text-[#E8E4DC]/85 font-light leading-relaxed">
-            Share your space, launch date, or rotation needs—on-site visits available.
-          </p>
-        </div>
-
-        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 80ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#C9A962] block mb-2">02</span>
-          <p class="font-serif text-xl text-sb-alabaster font-light mb-2">Tailored Visual Proposal</p>
-          <p class="text-[15px] text-[#E8E4DC]/85 font-light leading-relaxed">
-            Itemised quote matched to your interior finishes, lighting, and palette.
-          </p>
-        </div>
-
-        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 160ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#C9A962] block mb-2">03</span>
-          <p class="font-serif text-xl text-sb-alabaster font-light mb-2">Discreet Installation</p>
-          <p class="text-[15px] text-[#E8E4DC]/85 font-light leading-relaxed">
-            Styled on-site out of hours or ahead of guest and press arrival.
-          </p>
-        </div>
-
-        <div class="py-10 md:px-7 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 240ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#C9A962] block mb-2">04</span>
-          <p class="font-serif text-xl text-sb-alabaster font-light mb-2">Vessel Loan &amp; Clear-Down</p>
-          <p class="text-[15px] text-[#E8E4DC]/85 font-light leading-relaxed">
-            Matte-black urns and plinth vessels supplied and collected cleanly.
-          </p>
-        </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 lg:divide-x divide-sb-gold-brushed/20">
+        {c.journeySteps.map((step, idx) => (
+          <div class={journeyClasses[idx % 4]} style={idx > 0 ? `transition-delay: ${idx * 80}ms;` : undefined}>
+            <span
+              class="font-serif italic text-2xl md:text-3xl text-[#C9A962] block mb-2"
+              {...cmsText('pages/gothic-installations', `journeySteps.${idx}.number`, `Step ${idx + 1} Number`)}
+            >{step.number}</span>
+            <p
+              class="font-serif text-xl text-sb-alabaster font-light mb-2"
+              {...cmsText('pages/gothic-installations', `journeySteps.${idx}.title`, `Step ${idx + 1} Title`)}
+            >{step.title}</p>
+            <p
+              class="text-[15px] text-[#E8E4DC]/85 font-light leading-relaxed"
+              {...cmsText('pages/gothic-installations', `journeySteps.${idx}.description`, `Step ${idx + 1} Text`)}
+            >
+              {step.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -100,119 +114,82 @@ import Layout from '../../../layouts/Layout.astro';
   <section id="installation-formats" class="py-24 bg-[#121212] text-sb-alabaster border-b border-sb-gold-brushed/20">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Commercial &amp; Event Formats
+        <span
+          class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/gothic-installations', 'formats.eyebrow', 'Formats Eyebrow')}
+        >
+          {c.formats.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-4 reveal-gothic-title">
-          Select Your Installation Format
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-4 reveal-gothic-title"
+          {...cmsText('pages/gothic-installations', 'formats.heading', 'Formats Heading')}
+        >
+          {c.formats.heading}
         </h2>
-        <p class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed">
-          From weekly hotel reception urns to high-impact brand launches and seasonal architectural statements.
+        <p
+          class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed"
+          {...cmsText('pages/gothic-installations', 'formats.intro', 'Formats Intro')}
+        >
+          {c.formats.intro}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <article class="border border-sb-gold-brushed/30 bg-sb-obsidian overflow-hidden flex flex-col justify-between reveal">
-          <div>
-            <div class="aspect-[4/3] overflow-hidden border-b border-sb-gold-brushed/20 reveal-image">
-              <img
-                src="/images/editorial/gothic-installations-venue.jpg"
-                alt="Hotel lobby dark-botanical stone pedestal urn installation"
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
+        {c.formats.cards.map((card, idx) => (
+          <article
+            class={`border ${card.highlighted ? 'border-sb-gold-brushed' : 'border-sb-gold-brushed/30'} bg-sb-obsidian overflow-hidden flex flex-col justify-between reveal`}
+            style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}
+          >
+            <div>
+              <div class="aspect-[4/3] overflow-hidden border-b border-sb-gold-brushed/20 reveal-image">
+                <img
+                  src={card.image.src}
+                  alt={card.image.alt}
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                  style={`object-position: ${card.image.position || '50% 50%'};`}
+                  {...cmsImage('pages/gothic-installations', `formats.cards.${idx}.image`, `${card.title} Image`)}
+                />
+              </div>
+              <div class="p-8">
+                <span
+                  class="font-serif italic text-3xl text-[#C9A962] block mb-2"
+                  {...cmsText('pages/gothic-installations', `formats.cards.${idx}.number`, `Format ${idx + 1} Number`)}
+                >{card.number}</span>
+                <h3
+                  class="font-serif text-2xl text-sb-alabaster font-light mb-2"
+                  {...cmsText('pages/gothic-installations', `formats.cards.${idx}.title`, `Format ${idx + 1} Title`)}
+                >
+                  {card.title}
+                </h3>
+                <p
+                  class="text-[11px] uppercase tracking-[0.18em] text-[#C9A962] font-bold mb-4"
+                  {...cmsText('pages/gothic-installations', `formats.cards.${idx}.meta`, `Format ${idx + 1} Meta`)}
+                >
+                  {card.meta}
+                </p>
+                <p
+                  class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed mb-6"
+                  {...cmsText('pages/gothic-installations', `formats.cards.${idx}.description`, `Format ${idx + 1} Description`)}
+                >
+                  {card.description}
+                </p>
+              </div>
             </div>
-            <div class="p-8">
-              <span class="font-serif italic text-3xl text-[#C9A962] block mb-2">01</span>
-              <h3 class="font-serif text-2xl text-sb-alabaster font-light mb-2">
-                Hotel Lobbies &amp; Weekly Dark Rotations
-              </h3>
-              <p class="text-[11px] uppercase tracking-[0.18em] text-[#C9A962] font-bold mb-4">
-                From £120 / week &nbsp;&bull;&nbsp; Vessel Loan Included
-              </p>
-              <p class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed mb-6">
-                Punctual weekly floral swaps for boutique hotels, private members&rsquo; clubs, and luxury retail counters with zero front-of-house hassle.
-              </p>
+            <div class="px-8 pb-8">
+              <button
+                type="button"
+                data-select-inst={card.selectValue}
+                class={card.highlighted
+                  ? 'w-full bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer'
+                  : 'w-full border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer'}
+                {...cmsText('pages/gothic-installations', `formats.cards.${idx}.buttonLabel`, `Format ${idx + 1} Button`)}
+              >
+                {card.buttonLabel}
+              </button>
             </div>
-          </div>
-          <div class="px-8 pb-8">
-            <button
-              type="button"
-              data-select-inst="Weekly Dark-Botanical Hotel / Boutique Rotation"
-              class="w-full border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
-            >
-              Select Weekly Rotation &darr;
-            </button>
-          </div>
-        </article>
-
-        <article class="border border-sb-gold-brushed bg-sb-obsidian overflow-hidden flex flex-col justify-between reveal" style="transition-delay: 100ms;">
-          <div>
-            <div class="aspect-[4/3] overflow-hidden border-b border-sb-gold-brushed/20 reveal-image">
-              <img
-                src="/images/editorial/services-weddings-gala.jpg"
-                alt="Candlelit dark-botanical brand launch and evening dinner tablescape"
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-8">
-              <span class="font-serif italic text-3xl text-[#C9A962] block mb-2">02</span>
-              <h3 class="font-serif text-2xl text-sb-alabaster font-light mb-2">
-                Brand Launches, PR &amp; Evening Dinners
-              </h3>
-              <p class="text-[11px] uppercase tracking-[0.18em] text-[#C9A962] font-bold mb-4">
-                Tailored by Proposal &nbsp;&bull;&nbsp; Essex &amp; London
-              </p>
-              <p class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed mb-6">
-                After-dark fragrance, fashion, and luxury spirit previews, candlelit press dinners, and interactive Noir Stem Bars for VIP gifting.
-              </p>
-            </div>
-          </div>
-          <div class="px-8 pb-8">
-            <button
-              type="button"
-              data-select-inst="Dark-Botanical Brand Launch / PR Event"
-              class="w-full bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
-            >
-              Select Launch / PR Event &darr;
-            </button>
-          </div>
-        </article>
-
-        <article class="border border-sb-gold-brushed/30 bg-sb-obsidian overflow-hidden flex flex-col justify-between reveal" style="transition-delay: 200ms;">
-          <div>
-            <div class="aspect-[4/3] overflow-hidden border-b border-sb-gold-brushed/20 reveal-image">
-              <img
-                src="/images/editorial/gothic-hero.jpg"
-                alt="Architectural dark-botanical staircase and seasonal display"
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <div class="p-8">
-              <span class="font-serif italic text-3xl text-[#C9A962] block mb-2">03</span>
-              <h3 class="font-serif text-2xl text-sb-alabaster font-light mb-2">
-                Seasonal Staircases, Entrances &amp; Windows
-              </h3>
-              <p class="text-[11px] uppercase tracking-[0.18em] text-[#C9A962] font-bold mb-4">
-                1+ Month Notice Ideal
-              </p>
-              <p class="text-[#E8E4DC]/85 text-[15px] font-light leading-relaxed mb-6">
-                Dramatic autumn/winter retail windows, townhouse staircase cascades, and bespoke private evening installations built on-site.
-              </p>
-            </div>
-          </div>
-          <div class="px-8 pb-8">
-            <button
-              type="button"
-              data-select-inst="Seasonal Dark Staircase / Window Installation"
-              class="w-full border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-6 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
-            >
-              Select Seasonal Installation &darr;
-            </button>
-          </div>
-        </article>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -221,14 +198,23 @@ import Layout from '../../../layouts/Layout.astro';
   <section id="gothic-installation-brief" class="py-24 bg-sb-obsidian text-sb-alabaster border-b border-sb-gold-brushed/20 scroll-mt-20">
     <div class="container mx-auto px-6 max-w-3xl">
       <div class="text-center mb-12 reveal">
-        <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Commercial &amp; Venue Brief
+        <span
+          class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/gothic-installations', 'briefForm.eyebrow', 'Form Eyebrow')}
+        >
+          {c.briefForm.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-4 reveal-gothic-title">
-          Request a Site Visit or Proposal
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-4 reveal-gothic-title"
+          {...cmsText('pages/gothic-installations', 'briefForm.heading', 'Form Heading')}
+        >
+          {c.briefForm.heading}
         </h2>
-        <p class="text-[#E8E4DC] font-light leading-relaxed">
-          Share your venue, timeline, and brief below—Biljana and Sonja reply personally within 24 to 48 hours.
+        <p
+          class="text-[#E8E4DC] font-light leading-relaxed"
+          {...cmsText('pages/gothic-installations', 'briefForm.intro', 'Form Intro')}
+        >
+          {c.briefForm.intro}
         </p>
       </div>
 
@@ -236,8 +222,8 @@ import Layout from '../../../layouts/Layout.astro';
         id="gothic-installation-form"
         data-enquire-form
         data-dark-form="true"
-        data-success-heading="Thank You — Your Installation Brief Is With Us"
-        data-success-body="Biljana and Sonja have received your commercial installation brief and will reply within 24 to 48 hours to arrange a site visit or tailored proposal."
+        data-success-heading={c.briefForm.successHeading}
+        data-success-body={c.briefForm.successBody}
         class="space-y-8 border border-sb-gold-brushed/40 bg-[#121212] p-8 md:p-12 reveal"
       >
         <input type="hidden" name="sourcePage" value="/edits/gothic/installations" />
@@ -245,8 +231,8 @@ import Layout from '../../../layouts/Layout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="ginst-name" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Your Name &amp; Role *
+            <label for="ginst-name" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'briefForm.nameLabel', 'Name Label')}>
+              {c.briefForm.nameLabel}
             </label>
             <input
               id="ginst-name"
@@ -258,8 +244,8 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="ginst-company" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Company, Hotel or Venue Name *
+            <label for="ginst-company" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'briefForm.companyLabel', 'Company Label')}>
+              {c.briefForm.companyLabel}
             </label>
             <input
               id="ginst-company"
@@ -273,8 +259,8 @@ import Layout from '../../../layouts/Layout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="ginst-email" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Work Email *
+            <label for="ginst-email" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'briefForm.emailLabel', 'Email Label')}>
+              {c.briefForm.emailLabel}
             </label>
             <input
               id="ginst-email"
@@ -286,8 +272,8 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="ginst-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Direct Telephone *
+            <label for="ginst-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'briefForm.phoneLabel', 'Phone Label')}>
+              {c.briefForm.phoneLabel}
             </label>
             <input
               id="ginst-phone"
@@ -301,8 +287,8 @@ import Layout from '../../../layouts/Layout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="ginst-type" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Installation Format *
+            <label for="ginst-type" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'briefForm.typeLabel', 'Format Label')}>
+              {c.briefForm.typeLabel}
             </label>
             <select
               id="ginst-type"
@@ -310,15 +296,15 @@ import Layout from '../../../layouts/Layout.astro';
               required
               class="w-full bg-[#121212] border-b border-white/25 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-alabaster text-base"
             >
-              <option value="Weekly Dark-Botanical Hotel / Boutique Rotation">Weekly Dark-Botanical Hotel / Boutique Rotation</option>
-              <option value="Dark-Botanical Brand Launch / PR Event">Dark-Botanical Brand Launch / PR Event</option>
-              <option value="Seasonal Dark Staircase / Window Installation">Seasonal Dark Staircase / Window Installation</option>
+              {c.formats.cards.map((card) => (
+                <option value={card.selectValue}>{card.selectValue}</option>
+              ))}
             </select>
           </div>
 
           <div class="space-y-2">
-            <label for="ginst-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Approximate Budget *
+            <label for="ginst-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'briefForm.budgetLabel', 'Budget Label')}>
+              {c.briefForm.budgetLabel}
             </label>
             <select
               id="ginst-budget"
@@ -326,17 +312,17 @@ import Layout from '../../../layouts/Layout.astro';
               required
               class="w-full bg-[#121212] border-b border-white/25 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-alabaster text-base"
             >
-              <option value="£120 – £250/wk Weekly Rotation">£120 – £250/wk Weekly Rotation</option>
-              <option value="£750 – £2,000 Single Launch / Display">£750 – £2,000 Single Launch / Display</option>
-              <option value="£2,000 – £5,000+ Full Venue / Staircase Production">£2,000 – £5,000+ Full Venue / Staircase Production</option>
+              {c.briefForm.budgetOptions.map((opt) => (
+                <option value={opt}>{opt}</option>
+              ))}
             </select>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="ginst-date" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Target Launch or Start Date
+            <label for="ginst-date" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'briefForm.dateLabel', 'Date Label')}>
+              {c.briefForm.dateLabel}
             </label>
             <input
               id="ginst-date"
@@ -347,37 +333,37 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="ginst-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-              Venue Postcode / Area *
+            <label for="ginst-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'briefForm.postcodeLabel', 'Postcode Label')}>
+              {c.briefForm.postcodeLabel}
             </label>
             <input
               id="ginst-postcode"
               type="text"
               name="postcode"
               required
-              placeholder="e.g. Mayfair W1, Shoreditch E1, or Brentwood CM14"
+              placeholder={c.briefForm.postcodePlaceholder}
               class="w-full bg-transparent border-b border-white/25 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-alabaster text-base placeholder-gray-500"
             />
           </div>
         </div>
 
         <div class="space-y-2">
-          <label for="ginst-palette" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-            Space &amp; Aesthetic Brief *
+          <label for="ginst-palette" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'briefForm.paletteLabel', 'Brief Label')}>
+            {c.briefForm.paletteLabel}
           </label>
           <textarea
             id="ginst-palette"
             name="palette"
             rows="2"
             required
-            placeholder="e.g. Lobby plinth urns, dark autumn/winter boutique window, candlelit press dinner for 30..."
+            placeholder={c.briefForm.palettePlaceholder}
             class="w-full bg-transparent border-b border-white/25 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-alabaster text-base placeholder-gray-500 resize-y"
           ></textarea>
         </div>
 
         <div class="space-y-2">
-          <label for="ginst-photos" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-            Site Photos or Moodboard (Optional)
+          <label for="ginst-photos" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'briefForm.photosLabel', 'Photos Label')}>
+            {c.briefForm.photosLabel}
           </label>
           <input
             id="ginst-photos"
@@ -387,19 +373,21 @@ import Layout from '../../../layouts/Layout.astro';
             multiple
             class="w-full text-sm text-[#E8E4DC] file:mr-4 file:py-2 file:px-4 file:border file:border-sb-gold-brushed/40 file:text-xs file:uppercase file:tracking-wider file:bg-sb-obsidian file:text-sb-gold-brushed hover:file:bg-sb-gold-brushed hover:file:text-sb-obsidian cursor-pointer"
           />
-          <p class="text-[11px] text-gray-400 font-light">Up to 3 images (5MB each)</p>
+          <p class="text-[11px] text-gray-400 font-light" {...cmsText('pages/gothic-installations', 'briefForm.photosHint', 'Photos Hint')}>
+            {c.briefForm.photosHint}
+          </p>
           <p data-file-status class="hidden text-xs text-sb-gold-brushed font-medium"></p>
         </div>
 
         <div class="space-y-2">
-          <label for="ginst-notes" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed">
-            Access Times or Additional Notes (Optional)
+          <label for="ginst-notes" class="block text-[10px] font-bold tracking-luxury uppercase text-sb-gold-brushed" {...cmsText('pages/gothic-installations', 'briefForm.notesLabel', 'Notes Label')}>
+            {c.briefForm.notesLabel}
           </label>
           <textarea
             id="ginst-notes"
             name="message"
             rows="2"
-            placeholder="Loading bay access, out-of-hours setup windows, or invoicing requirements..."
+            placeholder={c.briefForm.notesPlaceholder}
             class="w-full bg-transparent border-b border-white/25 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-alabaster text-base placeholder-gray-500 resize-y"
           ></textarea>
         </div>
@@ -408,13 +396,17 @@ import Layout from '../../../layouts/Layout.astro';
           <button
             type="submit"
             class="w-full md:w-auto bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 cursor-pointer"
+            {...cmsText('pages/gothic-installations', 'briefForm.submitLabel', 'Submit Button Label')}
           >
-            Request Site Visit / Proposal
+            {c.briefForm.submitLabel}
           </button>
         </div>
 
         <p class="text-xs text-gray-400 font-light leading-relaxed border-t border-white/10 pt-5">
-          Prefer to discuss your brief directly? Call Biljana &amp; Sonja on <a href="tel:+447712707849" class="text-sb-gold-brushed hover:underline">07712 707 849</a> or email <a href="mailto:info@sbfloristry.co.uk" class="text-sb-gold-brushed hover:underline">info@sbfloristry.co.uk</a>.
+          <span {...cmsText('pages/gothic-installations', 'briefForm.directPrefix', 'Direct Prefix')}>{c.briefForm.directPrefix}</span>{' '}
+          <a href={siteData.contact.phoneHref} class="text-sb-gold-brushed hover:underline">{siteData.contact.phoneDisplay}</a>{' '}
+          <span {...cmsText('pages/gothic-installations', 'briefForm.directMiddle', 'Direct Middle')}>{c.briefForm.directMiddle}</span>{' '}
+          <a href={`mailto:${siteData.contact.email}`} class="text-sb-gold-brushed hover:underline">{siteData.contact.email}</a>.
         </p>
       </form>
     </div>
@@ -424,70 +416,56 @@ import Layout from '../../../layouts/Layout.astro';
   <section class="py-20 bg-[#121212] text-sb-alabaster">
     <div class="container mx-auto px-6 max-w-3xl">
       <div class="text-center mb-12 reveal">
-        <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-3 block">
-          Good to Know
+        <span
+          class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-3 block"
+          {...cmsText('pages/gothic-installations', 'faq.eyebrow', 'FAQ Eyebrow')}
+        >
+          {c.faq.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-4xl text-sb-alabaster font-light reveal-gothic-title">
-          Commercial &amp; Installation FAQs
+        <h2
+          class="font-serif text-3xl md:text-4xl text-sb-alabaster font-light reveal-gothic-title"
+          {...cmsText('pages/gothic-installations', 'faq.heading', 'FAQ Heading')}
+        >
+          {c.faq.heading}
         </h2>
       </div>
 
       <div class="border-t border-white/15 reveal">
-        <details class="group border-b border-white/15">
-          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="font-serif text-xl text-sb-alabaster font-light group-hover:text-[#C9A962] transition-colors">
-              Can you install and refresh displays out of hours?
-            </span>
-            <span class="text-2xl font-light text-[#C9A962] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
-          </summary>
-          <p class="pb-6 pr-8 text-[15px] text-[#E8E4DC]/90 font-light leading-relaxed">
-            Yes. We schedule early-morning or quiet-window installations and weekly rotations so your reception, boutique floor, or event team experiences zero disruption before guests or press arrive.
-          </p>
-        </details>
-
-        <details class="group border-b border-white/15">
-          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="font-serif text-xl text-sb-alabaster font-light group-hover:text-[#C9A962] transition-colors">
-              Are matte-black urns and vessels included?
-            </span>
-            <span class="text-2xl font-light text-[#C9A962] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
-          </summary>
-          <p class="pb-6 pr-8 text-[15px] text-[#E8E4DC]/90 font-light leading-relaxed">
-            Yes—our weekly contracts and event installations include loan of matte-black stoneware urns, plinths, and dark vessels tailored to your interior finishes, with discreet post-event clear-down included.
-          </p>
-        </details>
-
-        <details class="group border-b border-white/15">
-          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="font-serif text-xl text-sb-alabaster font-light group-hover:text-[#C9A962] transition-colors">
-              Which areas across Essex and London do you cover?
-            </span>
-            <span class="text-2xl font-light text-[#C9A962] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
-          </summary>
-          <p class="pb-6 pr-8 text-[15px] text-[#E8E4DC]/90 font-light leading-relaxed">
-            From our Romford studio, we service commercial clients and event venues across Essex (Brentwood, Chigwell, Chelmsford, Epping, Romford) and throughout Central and East London.
-          </p>
-        </details>
-
-        <details class="group border-b border-white/15">
-          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="font-serif text-xl text-sb-alabaster font-light group-hover:text-[#C9A962] transition-colors">
-              How do invoicing and account scheduling work?
-            </span>
-            <span class="text-2xl font-light text-[#C9A962] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
-          </summary>
-          <p class="pb-6 pr-8 text-[15px] text-[#E8E4DC]/90 font-light leading-relaxed">
-            Biljana manages all commercial scheduling, itemised proposals, and clean consolidated invoicing (supporting corporate card or GoCardless/bank transfer) so your finance and front-of-house teams have zero admin friction.
-          </p>
-        </details>
+        {c.faq.items.map((item, idx) => (
+          <details class="group border-b border-white/15">
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <span
+                class="font-serif text-xl text-sb-alabaster font-light group-hover:text-[#C9A962] transition-colors"
+                {...cmsText('pages/gothic-installations', `faq.items.${idx}.question`, `FAQ ${idx + 1} Question`)}
+              >
+                {item.question}
+              </span>
+              <span class="text-2xl font-light text-[#C9A962] transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
+            </summary>
+            <p
+              class="pb-6 pr-8 text-[15px] text-[#E8E4DC]/90 font-light leading-relaxed"
+              {...cmsText('pages/gothic-installations', `faq.items.${idx}.answer`, `FAQ ${idx + 1} Answer`)}
+            >
+              {item.answer}
+            </p>
+          </details>
+        ))}
       </div>
 
       <div class="mt-10 flex flex-wrap justify-center gap-8 text-xs uppercase tracking-luxury font-bold">
-        <a href="/edits/gothic/" class="text-sb-gold-brushed border-b border-sb-gold-brushed/50 pb-1 hover:text-white transition-colors">
-          &larr; Back to The Gothic Wing
+        <a
+          href={c.faq.backLink.href}
+          class="text-sb-gold-brushed border-b border-sb-gold-brushed/50 pb-1 hover:text-white transition-colors"
+          {...cmsLink('pages/gothic-installations', 'faq.backLink', 'Back to Gothic Wing Link')}
+        >
+          {c.faq.backLink.label}
         </a>
-        <a href="/corporate/" class="text-sb-gold-brushed border-b border-sb-gold-brushed/50 pb-1 hover:text-white transition-colors">
-          View All Corporate &amp; Hospitality Services &rarr;
+        <a
+          href={c.faq.corporateLink.href}
+          class="text-sb-gold-brushed border-b border-sb-gold-brushed/50 pb-1 hover:text-white transition-colors"
+          {...cmsLink('pages/gothic-installations', 'faq.corporateLink', 'Corporate Hub Link')}
+        >
+          {c.faq.corporateLink.label}
         </a>
       </div>
     </div>

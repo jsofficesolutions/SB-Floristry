@@ -1,0 +1,113 @@
+{
+  "seo": {
+    "title": "Our Story | Luxury Florists in Romford | SB Floristry",
+    "description": "Meet Sonja Rajnovic and Biljana Stevens, the mother-and-daughter florists behind SB Floristry in Romford—crafting bespoke florals for Essex & London.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/story-mother-daughter.jpg"
+  },
+  "hero": {
+    "image": {
+      "src": "/images/story-mother-daughter.jpg",
+      "alt": "Sonja Rajnovic and Biljana Stevens at their Romford floral studio",
+      "position": "50% 50%"
+    },
+    "eyebrow": "Romford Private Studio • Essex & London",
+    "heading": "Two Distinct Eyes. One Mother-and-Daughter Studio.",
+    "subheading": "SB Floristry was built on a shared love of extraordinary flowers, a refusal to cut corners on stem quality, and the quiet precision that comes from working side by side as family."
+  },
+  "beginning": {
+    "eyebrow": "Our Beginning",
+    "heading": "Built From Passion, Proven by the Work",
+    "paragraphs": [
+      "SB Floristry began not as a corporate business plan, but as a leap of faith. After years working as a legal secretary, Biljana made the decision to step away from the desk to raise her son, Leo, and build a creative life alongside her mother, Sonja.",
+      "What started with a shared appreciation for garden blooms and sculptural stems quickly grew into a dedicated Romford design studio. We chose from the very beginning not to run a conventional high-street flower shop stuffed with buckets of cheap filler stems. Instead, we built a commission-only studio—ordering every bloom specifically for the brief in front of us and letting the scale, texture, and finish of our work speak for itself."
+    ],
+    "image": {
+      "src": "/images/story-arranging.jpg",
+      "alt": "Fresh seasonal stems prepared on the SB Floristry studio bench",
+      "position": "50% 50%"
+    }
+  },
+  "foundersSection": {
+    "eyebrow": "The People Behind the Stems",
+    "heading": "Why Our Two Styles Work Better Together",
+    "intro": "Most florists lean strictly one way—either soft and classic, or sharp and contemporary. Because there are two of us at the bench, SB Floristry naturally spans both worlds.",
+    "portrait": {
+      "src": "/images/founders-studio.jpg",
+      "alt": "Biljana Stevens (left) and Sonja Rajnovic (right) in the SB Floristry Romford studio",
+      "position": "50% 28%"
+    },
+    "biljana": {
+      "name": "Biljana Stevens — Co-Founder & Floral Designer",
+      "signature": "Style Signature: Dark Botanicals, Architectural Scale & Studio Precision",
+      "bio": "Biljana brings two things that rarely sit under the same roof: an unapologetic instinct for dark, editorial floristry and the calm, detail-driven organisation honed during her years as a legal secretary. Leading our Gothic Wing, she thrives on deep textures, velvety black roses, sleek black calla lilies, and bold statement bouquets—while making sure every venue schedule, delivery window, and client brief runs like clockwork.",
+      "cta": {
+        "label": "Explore Biljana’s Black-Rose & Gothic Florals →",
+        "href": "/edits/gothic/"
+      }
+    },
+    "sonja": {
+      "name": "Sonja Rajnovic — Co-Founder & Floral Designer",
+      "signature": "Style Signature: Classic Romance, Garden Abundance & Soft Luxury",
+      "bio": "With formal floristry training and a lifelong instinct for natural elegance, Sonja is the heart of our classic, romantic work. She is drawn to generous, overflowing silhouettes—heavy-headed garden roses, lush seasonal peonies, airy foliage, and layered pastel or jewel palettes that feel timeless and deeply personal. Whether crafting a bridal bouquet or an abundant funeral wreath, Sonja brings patience, grace, and classical balance to every stem."
+    }
+  },
+  "standards": {
+    "eyebrow": "Studio Standards",
+    "heading": "Four Promises Behind Every Commission",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Luxury Stems Only, Zero Cheap Fillers",
+        "description": "We source premium, heavy-headed seasonal flowers directly from specialist growers and wholesalers for every order. We never pad arrangements out with inexpensive carnations or generic supermarket fillers unless a client specifically asks for them."
+      },
+      {
+        "number": "02",
+        "title": "Creative Freedom, Guided by Your Brief",
+        "description": "We do our finest work when you share your colour palette, budget, and a few inspiration images—then trust us to select the most striking stems on the market that week. No rigid catalogues, and no two pieces ever repeated."
+      },
+      {
+        "number": "03",
+        "title": "Signature Black & Gold Presentation",
+        "description": "Every bespoke bouquet leaves our Romford studio conditioned in water, wrapped in matte-black paper, and carried in a structured black studio bag sealed with our shiny gold logo—ready to make an impression the moment it arrives."
+      },
+      {
+        "number": "04",
+        "title": "Personal Care From First Message to Final Placement",
+        "description": "You will never be passed to a call centre or a junior production line. Sonja and Biljana read every enquiry, condition every stem, and personally inspect every bouquet, installation, and sympathy tribute before it leaves the studio."
+      }
+    ]
+  },
+  "future": {
+    "eyebrow": "Essex, London & 2027",
+    "heading": "From Signature Bouquets to Sweeping Venue Installations",
+    "paragraphs": [
+      "Over the past two years, our proudest moments have come from the pieces clients still talk about—from oversized, deep-purple statement bouquets and velvety gothic commissions to deeply personal luxury funeral wreaths and event styling at local venues including Maylands Golf Club.",
+      "As we look ahead to 2027, we are expanding our focus into large-scale wedding floristry, dramatic staircase installations, and ongoing floral partnerships for hotels, boutiques, spas, and brand launches across Essex and Greater London—while keeping the exact same personal, mother-and-daughter standard that built our studio."
+    ],
+    "links": [
+      {
+        "label": "Explore 2027 Weddings & Events →",
+        "href": "/weddings-events/"
+      },
+      {
+        "label": "Commission a Bespoke Bouquet →",
+        "href": "/bespoke-bouquets/"
+      },
+      {
+        "label": "View Sympathy & Funeral Tributes →",
+        "href": "/funerals/"
+      }
+    ]
+  },
+  "closingCta": {
+    "eyebrow": "Begin Your Commission",
+    "heading": "Work With Our Studio",
+    "body": "Whether you are planning a 2027 wedding, commissioning a statement bouquet, styling a commercial space, or arranging a personal farewell tribute, we would love to hear what you have in mind.",
+    "cta": {
+      "label": "Work With Our Studio",
+      "href": "/contact/"
+    },
+    "directPrefix": "Call our Romford studio on",
+    "directMiddle": "or email"
+  }
+}

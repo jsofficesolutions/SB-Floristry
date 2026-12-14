@@ -1,83 +1,99 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import c from '../../data/cms/pages/trade-funeral-directors.json';
+import siteData from '../../data/cms/global/site.json';
+import { cmsText, cmsImage, cmsLink } from '../../utils/cmsAttrs';
 ---
 
 <Layout
-  title="White-Label Trade Funeral Florist Essex | SB Floristry"
-  description="Anonymous white-label overflow funeral floristry for independent funeral directors across RM & CM postcodes. Guaranteed pre-8:30am delivery & 48hr SOS."
+  title={c.seo.title}
+  description={c.seo.description}
+  ogImage={c.seo.ogImage}
   robots="index, follow"
 >
   <!-- Top Utility Bar -->
   <div class="bg-sb-charcoal text-[#E8E4DC] border-b border-white/10 py-3 px-6 text-xs">
     <div class="container mx-auto max-w-6xl flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
-      <p class="font-medium tracking-wide">
-        Trade Channel &bull; Reserved Strictly for Independent Funeral Directors (RM &amp; CM Postcodes)
+      <p
+        class="font-medium tracking-wide"
+        {...cmsText('pages/trade-funeral-directors', 'utilityBar.notice', 'Trade Utility Notice')}
+      >
+        {c.utilityBar.notice}
       </p>
       <a
-        href="/funerals/"
+        href={c.utilityBar.familyLink.href}
         class="text-sb-gold-brushed hover:text-white transition-colors underline underline-offset-4"
+        {...cmsLink('pages/trade-funeral-directors', 'utilityBar.familyLink', 'Family Sympathy Link')}
       >
-        Arranging flowers for a family service? Visit our Family Sympathy Page &rarr;
+        {c.utilityBar.familyLink.label}
       </a>
     </div>
   </div>
 
   <!-- Section 1: Hero -->
-  <!-- Studio Image Slot: Quiet, high-craft studio photograph of a double-ended luxury seasonal coffin spray resting on a clean worktable with no retail branding -->
   <section class="relative overflow-hidden py-20 md:py-28 bg-sb-obsidian text-sb-alabaster border-b border-white/10">
     <div class="absolute inset-0">
       <img
-        src="/images/collection-sympathy.jpg"
-        alt="Unbranded luxury white-label funeral floral tribute on studio worktable"
+        src={c.hero.image.src}
+        alt={c.hero.image.alt}
         class="w-full h-full object-cover opacity-25"
         loading="eager"
+        style={`object-position: ${c.hero.image.position || '50% 50%'};`}
+        {...cmsImage('pages/trade-funeral-directors', 'hero.image', 'Trade Hero Background')}
       />
       <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian via-sb-obsidian/85 to-sb-obsidian/70"></div>
     </div>
     <div class="relative z-10 container mx-auto px-6 max-w-5xl text-center">
-      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
-        SB Floristry &bull; White-Label Trade Supply
+      <span
+        class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block"
+        {...cmsText('pages/trade-funeral-directors', 'hero.eyebrow', 'Hero Eyebrow')}
+      >
+        {c.hero.eyebrow}
       </span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal text-sb-alabaster leading-[1.1] mb-8">
-        Anonymous White-Label Overflow Floristry for Independent Funeral Directors
+      <h1
+        class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal text-sb-alabaster leading-[1.1] mb-8"
+        {...cmsText('pages/trade-funeral-directors', 'hero.heading', 'Hero Headline')}
+      >
+        {c.hero.heading}
       </h1>
-      <p class="text-base md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-3xl mx-auto mb-10">
-        A reliable, completely unbranded trade partner protecting your branch capacity across Romford, Brentwood, Chelmsford, and the wider RM &amp; CM postcodes when your primary florist reaches capacity or faces short-notice pressure.
+      <p
+        class="text-base md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-3xl mx-auto mb-10"
+        {...cmsText('pages/trade-funeral-directors', 'hero.subheading', 'Hero Subheading')}
+      >
+        {c.hero.subheading}
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-5 mb-14">
         <a
-          href="#trade-registration"
+          href={c.hero.primaryCta.href}
           class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-9 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          {...cmsLink('pages/trade-funeral-directors', 'hero.primaryCta', 'Hero Primary CTA')}
         >
-          Register for Trade Priority Access
+          {c.hero.primaryCta.label}
         </a>
         <a
-          href="tel:07712707849"
+          href={siteData.contact.phoneHref}
           class="border border-white/30 text-sb-alabaster hover:border-sb-gold-brushed hover:text-sb-gold-brushed px-8 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          {...cmsText('pages/trade-funeral-directors', 'hero.sosLabel', 'Emergency SOS Button')}
         >
-          48-Hour Emergency SOS: Call 07712 707 849
+          {c.hero.sosLabel}
         </a>
       </div>
 
       <!-- Operational Guarantee Strip -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left border-t border-white/15 pt-10">
-        <div>
-          <p class="text-xs uppercase tracking-wider font-bold text-sb-gold-brushed mb-1.5">100% White-Label</p>
-          <p class="text-sm text-[#E8E4DC] font-light">Zero logos, zero tags, zero retail presence.</p>
-        </div>
-        <div>
-          <p class="text-xs uppercase tracking-wider font-bold text-sb-gold-brushed mb-1.5">0% Self-Promotion</p>
-          <p class="text-sm text-[#E8E4DC] font-light">No care cards, QR codes, or brand markers ever enter your chapel.</p>
-        </div>
-        <div>
-          <p class="text-xs uppercase tracking-wider font-bold text-sb-gold-brushed mb-1.5">Pre-8:30am Delivery</p>
-          <p class="text-sm text-[#E8E4DC] font-light">Guaranteed early-morning chapel arrival ahead of service times.</p>
-        </div>
-        <div>
-          <p class="text-xs uppercase tracking-wider font-bold text-sb-gold-brushed mb-1.5">48-Hour Emergency SOS</p>
-          <p class="text-sm text-[#E8E4DC] font-light">Rapid-response studio capacity when urgent orders arise.</p>
-        </div>
+        {c.hero.guarantees.map((item, idx) => (
+          <div>
+            <p
+              class="text-xs uppercase tracking-wider font-bold text-sb-gold-brushed mb-1.5"
+              {...cmsText('pages/trade-funeral-directors', `hero.guarantees.${idx}.title`, `Guarantee ${idx + 1} Title`)}
+            >{item.title}</p>
+            <p
+              class="text-sm text-[#E8E4DC] font-light"
+              {...cmsText('pages/trade-funeral-directors', `hero.guarantees.${idx}.description`, `Guarantee ${idx + 1} Text`)}
+            >{item.description}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -86,46 +102,46 @@ import Layout from '../../layouts/Layout.astro';
   <section class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Protecting Your Client Relationships
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/trade-funeral-directors', 'discretion.eyebrow', 'Discretion Eyebrow')}
+        >
+          {c.discretion.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6">
-          Your Reputation Stays Front and Centre. We Stay Invisible.
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6"
+          {...cmsText('pages/trade-funeral-directors', 'discretion.heading', 'Discretion Heading')}
+        >
+          {c.discretion.heading}
         </h2>
         <div class="space-y-5 text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
-          <p>
-            Many retail florists treat a funeral home delivery as a chance to advertise—slipping branded care cards into tributes, printing phone numbers on transit boxes, or arriving in sign-written vans.
-          </p>
-          <p>
-            We operate on a strict trade-only code. When you place an overflow commission with SB Floristry, every tribute leaves our Romford studio as an extension of your own funeral home. Your families never see our name, and your client relationship remains completely yours.
-          </p>
+          {c.discretion.paragraphs.map((para, idx) => (
+            <p {...cmsText('pages/trade-funeral-directors', `discretion.paragraphs.${idx}`, `Discretion Paragraph ${idx + 1}`)}>
+              {para}
+            </p>
+          ))}
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Unmarked Delivery Vehicles</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Every trade commission is delivered to your chapel of rest or branch office in a completely unmarked vehicle by our studio team—never a third-party courier or sign-written van.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 100ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Zero Brand Markers or Care Cards</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            All transit boxes, water wells, cellophane, and structural wraps are 100% plain and unbranded. We never attach business cards, promotional tags, or studio stickers.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 200ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Your Cards Only</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            We attach only your funeral home’s own branded sympathy cards—or leave cards completely blank and ready for your branch team to complete by hand.
-          </p>
-        </div>
+        {c.discretion.cards.map((card, idx) => (
+          <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}>
+            <span
+              class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+              {...cmsText('pages/trade-funeral-directors', `discretion.cards.${idx}.number`, `Discretion Card ${idx + 1} Number`)}
+            >{card.number}</span>
+            <h3
+              class="font-serif text-2xl text-sb-charcoal font-light mb-3"
+              {...cmsText('pages/trade-funeral-directors', `discretion.cards.${idx}.title`, `Discretion Card ${idx + 1} Title`)}
+            >{card.title}</h3>
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/trade-funeral-directors', `discretion.cards.${idx}.description`, `Discretion Card ${idx + 1} Description`)}
+            >
+              {card.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -134,93 +150,57 @@ import Layout from '../../layouts/Layout.astro';
   <section class="py-24 bg-white text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Trade Craft &amp; Quality
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/trade-funeral-directors', 'tributes.eyebrow', 'Tributes Eyebrow')}
+        >
+          {c.tributes.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
-          Tributes Built to Uphold Your Branch’s Standard
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5"
+          {...cmsText('pages/trade-funeral-directors', 'tributes.heading', 'Tributes Heading')}
+        >
+          {c.tributes.heading}
         </h2>
-        <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
-          Overflow should never look like a fallback option. Mother-and-daughter florists Sonja Rajnovic and Biljana Stevens craft every trade piece personally using fresh, luxury-grade seasonal stems—never tired stock or thinly padded foam blocks.
+        <p
+          class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed"
+          {...cmsText('pages/trade-funeral-directors', 'tributes.intro', 'Tributes Intro')}
+        >
+          {c.tributes.intro}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
-          <!-- Studio Image Slot: Unbranded double-ended seasonal coffin spray on studio worktable -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/collection-sympathy.jpg"
-              alt="Unbranded double-ended coffin and casket floral spray"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Double-Ended Coffin &amp; Casket Sprays</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Full, balanced sprays built to your exact length and colour specification, conditioned thoroughly so blooms stay crisp from morning chapel placement through to the service.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
-          <!-- Studio Image Slot: Unbranded luxury circular funeral wreath on moss base -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/product-pure-elegance.jpg"
-              alt="Unbranded luxury funeral wreath and heart floral tribute"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Luxury Wreaths &amp; Hearts</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Generous circular wreaths and heart tributes finished with dense, layered seasonal flowers and fresh foliage—available on traditional or natural moss bases.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
-          <!-- Studio Image Slot: Foam-free hand-tied sympathy sheaf -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/editorial/services-bouquets-romantic.jpg"
-              alt="Unbranded hand-tied sympathy sheaf and family posy"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Tied Sheaves, Posies &amp; Sprays</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Cleanly finished hand-tied sheaves, family posies, and natural foam-free arrangements suitable for crematoriums, traditional burials, and woodland services.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
-          <!-- Studio Image Slot: Bespoke floral lettering tribute with seasonal spray -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/gallery-6.jpg"
-              alt="Bespoke personalised floral lettering and seasonal spray tribute"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">04</span>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Personalised Floral Lettering &amp; Bespoke Shapes</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Neatly based floral tributes (such as MUM, DAD, or custom names) finished with crisp ribbon edging and seasonal floral sprays tailored to family colour requests.
-            </p>
-          </div>
-        </article>
+        {c.tributes.cards.map((card, idx) => (
+          <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style={idx % 2 === 1 ? 'transition-delay: 80ms;' : undefined}>
+            <div class="aspect-[16/10] overflow-hidden reveal-image">
+              <img
+                src={card.image.src}
+                alt={card.image.alt}
+                class="w-full h-full object-cover"
+                loading="lazy"
+                style={`object-position: ${card.image.position || '50% 50%'};`}
+                {...cmsImage('pages/trade-funeral-directors', `tributes.cards.${idx}.image`, `${card.title} Image`)}
+              />
+            </div>
+            <div class="p-8 md:p-10">
+              <span
+                class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+                {...cmsText('pages/trade-funeral-directors', `tributes.cards.${idx}.number`, `Tribute ${idx + 1} Number`)}
+              >{card.number}</span>
+              <h3
+                class="font-serif text-2xl text-sb-charcoal font-light mb-3"
+                {...cmsText('pages/trade-funeral-directors', `tributes.cards.${idx}.title`, `Tribute ${idx + 1} Title`)}
+              >{card.title}</h3>
+              <p
+                class="text-[#2A2A2A] font-normal leading-relaxed"
+                {...cmsText('pages/trade-funeral-directors', `tributes.cards.${idx}.description`, `Tribute ${idx + 1} Description`)}
+              >
+                {card.description}
+              </p>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -229,46 +209,58 @@ import Layout from '../../layouts/Layout.astro';
   <section class="py-24 bg-sb-linen text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          RM &amp; CM Postcodes
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/trade-funeral-directors', 'logistics.eyebrow', 'Logistics Eyebrow')}
+        >
+          {c.logistics.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
-          Guaranteed Pre-8:30am Chapel Delivery Across Local Branches
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5"
+          {...cmsText('pages/trade-funeral-directors', 'logistics.heading', 'Logistics Heading')}
+        >
+          {c.logistics.heading}
         </h2>
-        <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
-          Operating from our private Romford studio puts us minutes from the A12, A127, and M25—allowing punctual, stress-free early-morning runs to independent branches and chapels of rest before your funeral directors depart.
+        <p
+          class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed"
+          {...cmsText('pages/trade-funeral-directors', 'logistics.intro', 'Logistics Intro')}
+        >
+          {c.logistics.intro}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
         <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-6">
-            Primary Trade Postcodes Covered:
+          <h3
+            class="font-serif text-2xl text-sb-charcoal font-light mb-6"
+            {...cmsText('pages/trade-funeral-directors', 'logistics.postcodesHeading', 'Postcodes Box Heading')}
+          >
+            {c.logistics.postcodesHeading}
           </h3>
           <div class="space-y-5 text-[#2A2A2A] font-normal leading-relaxed">
-            <p>
-              <strong class="font-bold text-sb-charcoal">RM Postcodes:</strong> Romford (RM1–RM7), Gidea Park, Hornchurch, Upminster, Rainham, and surrounding Havering branches (RM11–RM14).
-            </p>
-            <p>
-              <strong class="font-bold text-sb-charcoal">CM Postcodes:</strong> Brentwood, Shenfield, Hutton, Ingatestone (CM13–CM15), Chelmsford (CM1–CM3), and neighbouring Essex branches.
-            </p>
+            {c.logistics.postcodeRows.map((row, idx) => (
+              <p>
+                <strong class="font-bold text-sb-charcoal" {...cmsText('pages/trade-funeral-directors', `logistics.postcodeRows.${idx}.label`, `Postcode Row ${idx + 1} Label`)}>{row.label}</strong>{' '}
+                <span {...cmsText('pages/trade-funeral-directors', `logistics.postcodeRows.${idx}.detail`, `Postcode Row ${idx + 1} Detail`)}>{row.detail}</span>
+              </p>
+            ))}
           </div>
         </div>
 
         <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 100ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-6">
-            Reliable Trade Terms:
+          <h3
+            class="font-serif text-2xl text-sb-charcoal font-light mb-6"
+            {...cmsText('pages/trade-funeral-directors', 'logistics.termsHeading', 'Terms Box Heading')}
+          >
+            {c.logistics.termsHeading}
           </h3>
           <div class="space-y-5 text-[#2A2A2A] font-normal leading-relaxed">
-            <p>
-              <strong class="font-bold text-sb-charcoal">Pre-8:30am Arrival:</strong> Guaranteed delivery before 8:30am on the morning of the service (or afternoon prior, by arrangement).
-            </p>
-            <p>
-              <strong class="font-bold text-sb-charcoal">No Minimum Volume:</strong> Register once and use us strictly when you need overflow support—with zero monthly retainer or minimum order commitment.
-            </p>
-            <p>
-              <strong class="font-bold text-sb-charcoal">Direct Studio Communication:</strong> Speak directly with Biljana or Sonja for instant confirmation on stem availability, timings, and bespoke requests.
-            </p>
+            {c.logistics.termRows.map((row, idx) => (
+              <p>
+                <strong class="font-bold text-sb-charcoal" {...cmsText('pages/trade-funeral-directors', `logistics.termRows.${idx}.label`, `Term Row ${idx + 1} Label`)}>{row.label}</strong>{' '}
+                <span {...cmsText('pages/trade-funeral-directors', `logistics.termRows.${idx}.detail`, `Term Row ${idx + 1} Detail`)}>{row.detail}</span>
+              </p>
+            ))}
           </div>
         </div>
       </div>
@@ -279,62 +271,70 @@ import Layout from '../../layouts/Layout.astro';
   <section class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Simple Setup
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/trade-funeral-directors', 'onboarding.eyebrow', 'Onboarding Eyebrow')}
+        >
+          {c.onboarding.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
-          Three Steps to Protected Capacity
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light"
+          {...cmsText('pages/trade-funeral-directors', 'onboarding.heading', 'Onboarding Heading')}
+        >
+          {c.onboarding.heading}
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-        <div class="border-t border-sb-gold-brushed pt-6 reveal">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Register for Trade Access</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Complete the short registration form below. We will verify your branch details and send our confidential Trade Rate Card within 24 hours.
-          </p>
-        </div>
-
-        <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 100ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Place Overflow or 48-Hour SOS Orders</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Email or phone through your family’s brief, colour palette, and card wording whenever your primary florist is at capacity—including 48-hour emergency SOS requests.
-          </p>
-        </div>
-
-        <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 200ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Discreet Pre-8:30am Delivery &amp; Billing</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            We deliver unbranded tributes directly to your chapel before 8:30am and issue straightforward trade invoices to your accounts team.
-          </p>
-        </div>
+        {c.onboarding.steps.map((step, idx) => (
+          <div class="border-t border-sb-gold-brushed pt-6 reveal" style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}>
+            <span
+              class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+              {...cmsText('pages/trade-funeral-directors', `onboarding.steps.${idx}.number`, `Onboarding Step ${idx + 1} Number`)}
+            >{step.number}</span>
+            <h3
+              class="font-serif text-2xl text-sb-charcoal font-light mb-3"
+              {...cmsText('pages/trade-funeral-directors', `onboarding.steps.${idx}.title`, `Onboarding Step ${idx + 1} Title`)}
+            >{step.title}</h3>
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/trade-funeral-directors', `onboarding.steps.${idx}.description`, `Onboarding Step ${idx + 1} Description`)}
+            >
+              {step.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Section 6: Inline Trade Registration & Emergency SOS Form (#trade-registration) -->
+  <!-- Section 6: Inline Trade Registration & Emergency SOS Form -->
   <section id="trade-registration" class="py-24 bg-white text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-3xl">
       <div class="text-center mb-12 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Trade Priority Access
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/trade-funeral-directors', 'registrationForm.eyebrow', 'Form Eyebrow')}
+        >
+          {c.registrationForm.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
-          Register Your Funeral Home or Activate 48-Hour SOS
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5"
+          {...cmsText('pages/trade-funeral-directors', 'registrationForm.heading', 'Form Heading')}
+        >
+          {c.registrationForm.heading}
         </h2>
         <p class="text-[#2A2A2A] font-normal leading-relaxed">
-          Register your branch below to receive our confidential Trade Rate Card and priority overflow line. For an urgent 48-hour SOS requirement, please call Biljana and Sonja directly on <a href="tel:07712707849" class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4">07712 707 849</a>.
+          <span {...cmsText('pages/trade-funeral-directors', 'registrationForm.introPrefix', 'Form Intro')}>{c.registrationForm.introPrefix}</span>{' '}
+          <a href={siteData.contact.phoneHref} class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4">{siteData.contact.phoneDisplay}</a>.
         </p>
       </div>
 
       <form
         id="trade-registration-form"
         data-enquire-form
-        data-success-heading="Trade Registration Received"
-        data-success-body="Thank you. Sonja and Biljana have received your branch details and will verify and send your confidential Trade Rate Card within 24 hours. For urgent 48-hour SOS requests, please call 07712 707 849."
+        data-success-heading={c.registrationForm.successHeading}
+        data-success-body={c.registrationForm.successBody}
         class="space-y-8 bg-sb-alabaster border border-sb-charcoal/15 p-8 md:p-12 reveal"
       >
         <input type="hidden" name="sourcePage" value="/trade/funeral-directors" />
@@ -342,8 +342,8 @@ import Layout from '../../layouts/Layout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="tr-name" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Your Name &amp; Role *
+            <label for="tr-name" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/trade-funeral-directors', 'registrationForm.nameLabel', 'Name Label')}>
+              {c.registrationForm.nameLabel}
             </label>
             <input
               id="tr-name"
@@ -355,8 +355,8 @@ import Layout from '../../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="tr-branch" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Funeral Director / Branch Name *
+            <label for="tr-branch" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/trade-funeral-directors', 'registrationForm.branchLabel', 'Branch Label')}>
+              {c.registrationForm.branchLabel}
             </label>
             <input
               id="tr-branch"
@@ -370,8 +370,8 @@ import Layout from '../../layouts/Layout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="tr-email" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Direct Trade Email *
+            <label for="tr-email" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/trade-funeral-directors', 'registrationForm.emailLabel', 'Email Label')}>
+              {c.registrationForm.emailLabel}
             </label>
             <input
               id="tr-email"
@@ -383,8 +383,8 @@ import Layout from '../../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="tr-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Direct Branch Telephone *
+            <label for="tr-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/trade-funeral-directors', 'registrationForm.phoneLabel', 'Phone Label')}>
+              {c.registrationForm.phoneLabel}
             </label>
             <input
               id="tr-phone"
@@ -398,22 +398,22 @@ import Layout from '../../layouts/Layout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="tr-postcodes" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Branch Postcode(s) *
+            <label for="tr-postcodes" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/trade-funeral-directors', 'registrationForm.postcodesLabel', 'Postcodes Label')}>
+              {c.registrationForm.postcodesLabel}
             </label>
             <input
               id="tr-postcodes"
               type="text"
               name="postcode"
               required
-              placeholder="e.g. RM1, RM2, CM14, CM1"
+              placeholder={c.registrationForm.postcodesPlaceholder}
               class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
             />
           </div>
 
           <div class="space-y-2">
-            <label for="tr-type" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Enquiry Type *
+            <label for="tr-type" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/trade-funeral-directors', 'registrationForm.typeLabel', 'Enquiry Type Label')}>
+              {c.registrationForm.typeLabel}
             </label>
             <select
               id="tr-type"
@@ -421,22 +421,22 @@ import Layout from '../../layouts/Layout.astro';
               required
               class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
             >
-              <option value="Register for Trade Priority Access & Rate Card">Register for Trade Priority Access &amp; Rate Card</option>
-              <option value="Activate 48-Hour Emergency SOS">Activate 48-Hour Emergency SOS</option>
-              <option value="Arrange a Brief Introductory Call">Arrange a Brief Introductory Call</option>
+              {c.registrationForm.typeOptions.map((opt) => (
+                <option value={opt}>{opt}</option>
+              ))}
             </select>
           </div>
         </div>
 
         <div class="space-y-2">
-          <label for="tr-notes" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-            Notes or Urgent Order Details (Optional)
+          <label for="tr-notes" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/trade-funeral-directors', 'registrationForm.notesLabel', 'Notes Label')}>
+            {c.registrationForm.notesLabel}
           </label>
           <textarea
             id="tr-notes"
             name="message"
             rows="4"
-            placeholder="Share any typical tribute types, branch delivery preferences, or urgent service dates..."
+            placeholder={c.registrationForm.notesPlaceholder}
             class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400 resize-y"
           ></textarea>
         </div>
@@ -445,13 +445,17 @@ import Layout from '../../layouts/Layout.astro';
           <button
             type="submit"
             class="w-full md:w-auto bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+            {...cmsText('pages/trade-funeral-directors', 'registrationForm.submitLabel', 'Submit Button Label')}
           >
-            Request Trade Priority Access
+            {c.registrationForm.submitLabel}
           </button>
         </div>
 
-        <p class="text-xs text-[#2A2A2A] font-normal border-t border-sb-charcoal/10 pt-5">
-          All branch enquiries and trade rate cards are handled in strict confidence.
+        <p
+          class="text-xs text-[#2A2A2A] font-normal border-t border-sb-charcoal/10 pt-5"
+          {...cmsText('pages/trade-funeral-directors', 'registrationForm.reassurance', 'Form Reassurance Note')}
+        >
+          {c.registrationForm.reassurance}
         </p>
       </form>
     </div>
@@ -461,50 +465,37 @@ import Layout from '../../layouts/Layout.astro';
   <section class="py-24 bg-sb-alabaster text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-4xl">
       <div class="text-center mb-14 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Operational Details
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/trade-funeral-directors', 'faq.eyebrow', 'FAQ Eyebrow')}
+        >
+          {c.faq.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light">
-          Frequently Asked Trade Questions
+        <h2
+          class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light"
+          {...cmsText('pages/trade-funeral-directors', 'faq.heading', 'FAQ Heading')}
+        >
+          {c.faq.heading}
         </h2>
       </div>
 
       <div class="space-y-8">
-        <div class="border-b border-sb-charcoal/15 pb-6 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            Is there a minimum monthly spend or contract tie-in?
-          </h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            No. Once your branch is registered, you can call on SB Floristry strictly as needed—whether for a single busy week, seasonal spikes, or urgent 48-hour overflow.
-          </p>
-        </div>
-
-        <div class="border-b border-sb-charcoal/15 pb-6 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            How does the 48-Hour Emergency SOS work?
-          </h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            If a primary supplier lets you down or a family adds a last-minute tribute, call us directly on <a href="tel:07712707849" class="text-sb-charcoal font-normal underline decoration-sb-gold-brushed underline-offset-4">07712 707 849</a>. We confirm immediately whether we can fulfil the brief from our wholesale network and guarantee pre-8:30am delivery on the morning of the service.
-          </p>
-        </div>
-
-        <div class="border-b border-sb-charcoal/15 pb-6 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            Will your name or logo appear anywhere on the flowers or paperwork?
-          </h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Never. All wraps, boxes, water wells, and delivery vehicles are completely unbranded. Invoices are sent directly to your branch accounts email—never placed inside the delivery.
-          </p>
-        </div>
-
-        <div class="pb-2 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            Can we supply our own branded sympathy cards for you to use?
-          </h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Yes. Registered partner branches can leave a stack of branded sympathy cards with our studio, or we can leave cards blank for your staff to write on arrival.
-          </p>
-        </div>
+        {c.faq.items.map((item, idx) => (
+          <div class={`${idx < c.faq.items.length - 1 ? 'border-b border-sb-charcoal/15 pb-6' : 'pb-2'} reveal`}>
+            <h3
+              class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3"
+              {...cmsText('pages/trade-funeral-directors', `faq.items.${idx}.question`, `FAQ ${idx + 1} Question`)}
+            >
+              {item.question}
+            </h3>
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/trade-funeral-directors', `faq.items.${idx}.answer`, `FAQ ${idx + 1} Answer`)}
+            >
+              {item.answer}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>

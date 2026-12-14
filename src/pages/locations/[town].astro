@@ -1,47 +1,68 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { locations, type LocationData } from '../../data/locations';
+import locData from '../../data/cms/pages/locations.json';
+import { cmsText, resolveTemplate } from '../../utils/cmsAttrs';
 
 export async function getStaticPaths() {
-  return locations.map((loc) => ({
+  return locations.map((loc, idx) => ({
     params: { town: loc.slug },
-    props: { location: loc },
+    props: { location: loc, townIndex: idx },
   }));
 }
 
 interface Props {
   location: LocationData;
+  townIndex: number;
 }
 
-const { location } = Astro.props;
-const { slug, town, countyOrRegion, withinBouquetRadius, localNote } = location;
+const { location, townIndex } = Astro.props;
+const { slug, town, countyOrRegion, withinBouquetRadius, postcodes, localNote } = location;
+const t = locData.template;
+const vars = { town, countyOrRegion, postcodes };
 
-const metaTitle = `Luxury Florist in ${town} | Bespoke Floral Studio | SB Floristry`;
-const metaDescription = withinBouquetRadius
-  ? `Mother-and-daughter luxury florist serving ${town}. Bespoke & gothic bouquets from £120, 2027 weddings, corporate florals & dignified funeral tributes.`
-  : `Luxury floral design studio serving ${town}. Bespoke 2027 weddings, staircase installations, corporate floral contracts, and dignified funeral tributes.`;
+const metaTitle = resolveTemplate(t.metaTitlePattern, vars);
+const metaDescription = resolveTemplate(
+  withinBouquetRadius ? t.metaDescriptionWithinRadius : t.metaDescriptionOutsideRadius,
+  vars
+);
 ---
 
 <Layout title={metaTitle} description={metaDescription}>
   <!-- Section 1: Hero -->
   <section class="py-24 md:py-32 bg-sb-obsidian text-sb-alabaster border-b border-sb-gold-brushed/25">
     <div class="container mx-auto px-6 max-w-4xl text-center">
-      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
-        Serving {town}, {countyOrRegion} &bull; Romford Design Studio
+      <span
+        class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block"
+        {...cmsText('pages/locations', 'template.heroEyebrowPattern', 'Location Hero Eyebrow Template')}
+      >
+        {resolveTemplate(t.heroEyebrowPattern, vars)}
       </span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8">
-        Luxury Bespoke Florist Serving {town}
+      <h1
+        class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8"
+        {...cmsText('pages/locations', 'template.heroHeadingPattern', 'Location Hero Heading Template')}
+      >
+        {resolveTemplate(t.heroHeadingPattern, vars)}
       </h1>
-      <p class="text-base md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-3xl mx-auto mb-10">
-        {withinBouquetRadius
-          ? `From our private Romford studio just minutes away, mother-and-daughter florists Sonja and Biljana craft custom bespoke bouquets, velvety gothic florals, 2027 wedding installations, corporate contracts, and dignified funeral tributes for clients across ${town}.`
-          : `From our private Essex design studio, mother-and-daughter florists Sonja and Biljana design luxury 2027 weddings, sweeping staircase installations, corporate floral contracts, and personal funeral tributes for venues and families across ${town}.`}
+      <p
+        class="text-base md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-3xl mx-auto mb-10"
+        {...cmsText(
+          'pages/locations',
+          withinBouquetRadius ? 'template.heroIntroWithinRadius' : 'template.heroIntroOutsideRadius',
+          'Location Hero Intro Template'
+        )}
+      >
+        {resolveTemplate(
+          withinBouquetRadius ? t.heroIntroWithinRadius : t.heroIntroOutsideRadius,
+          vars
+        )}
       </p>
       <a
         href={`/contact/?location=${slug}`}
         class="inline-block bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-10 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+        {...cmsText('pages/locations', 'template.heroCtaPattern', 'Location Hero Button Template')}
       >
-        Enquire for {town}
+        {resolveTemplate(t.heroCtaPattern, vars)}
       </a>
     </div>
   </section>
@@ -50,11 +71,17 @@ const metaDescription = withinBouquetRadius
   <section class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Bespoke Commissions &bull; {town}
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/locations', 'template.servicesEyebrowPattern', 'Services Eyebrow Template')}
+        >
+          {resolveTemplate(t.servicesEyebrowPattern, vars)}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
-          Floral Design Services Available in {town}
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light"
+          {...cmsText('pages/locations', 'template.servicesHeadingPattern', 'Services Heading Template')}
+        >
+          {resolveTemplate(t.servicesHeadingPattern, vars)}
         </h2>
       </div>
 
@@ -62,25 +89,33 @@ const metaDescription = withinBouquetRadius
         {withinBouquetRadius && (
           <article class="bg-white border border-sb-charcoal/10 p-8 md:p-10 flex flex-col justify-between reveal">
             <div>
-              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-                Custom Bespoke &amp; Gothic Bouquets in {town}
+              <h3
+                class="font-serif text-2xl text-sb-charcoal font-light mb-4"
+                {...cmsText('pages/locations', 'template.bouquetsTitlePattern', 'Bouquets Card Title Template')}
+              >
+                {resolveTemplate(t.bouquetsTitlePattern, vars)}
               </h3>
-              <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
-                Florist-designed hand-tied bouquets from £120 with zero cheap fillers, wrapped in matte black and gold and hand-delivered personally to {town} addresses. Please allow 5–7 days’ notice.
+              <p
+                class="text-[#2A2A2A] font-normal leading-relaxed mb-6"
+                {...cmsText('pages/locations', 'template.bouquetsDescriptionPattern', 'Bouquets Card Text Template')}
+              >
+                {resolveTemplate(t.bouquetsDescriptionPattern, vars)}
               </p>
             </div>
             <div class="flex flex-wrap gap-5 text-xs uppercase tracking-luxury font-bold">
               <a
                 href="/bespoke-bouquets/"
                 class="text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-sb-gold-brushed transition-colors"
+                {...cmsText('pages/locations', 'template.bouquetsPrimaryLink', 'Bouquets Link Text')}
               >
-                Commission a Bouquet &rarr;
+                {t.bouquetsPrimaryLink}
               </a>
               <a
                 href="/edits/gothic/bouquets/"
                 class="text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-sb-gold-brushed transition-colors"
+                {...cmsText('pages/locations', 'template.bouquetsGothicLink', 'Gothic Bouquets Link Text')}
               >
-                Black Rose &amp; Gothic Bouquets &rarr;
+                {t.bouquetsGothicLink}
               </a>
             </div>
           </article>
@@ -88,52 +123,73 @@ const metaDescription = withinBouquetRadius
 
         <article class="bg-white border border-sb-charcoal/10 p-8 md:p-10 flex flex-col justify-between reveal" style="transition-delay: 80ms;">
           <div>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-              Weddings &amp; Venue Installations in {town}
+            <h3
+              class="font-serif text-2xl text-sb-charcoal font-light mb-4"
+              {...cmsText('pages/locations', 'template.weddingsTitlePattern', 'Weddings Card Title Template')}
+            >
+              {resolveTemplate(t.weddingsTitlePattern, vars)}
             </h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
-              Bridal bouquets, sweeping staircase installations, and reception tablescapes tailored to {town} estates, golf clubs, and private venues. Now welcoming 2027 bookings.
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed mb-6"
+              {...cmsText('pages/locations', 'template.weddingsDescriptionPattern', 'Weddings Card Text Template')}
+            >
+              {resolveTemplate(t.weddingsDescriptionPattern, vars)}
             </p>
           </div>
           <a
             href="/weddings-events/"
             class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
+            {...cmsText('pages/locations', 'template.weddingsLink', 'Weddings Link Text')}
           >
-            Explore Weddings &amp; Events &rarr;
+            {t.weddingsLink}
           </a>
         </article>
 
         <article class="bg-white border border-sb-charcoal/10 p-8 md:p-10 flex flex-col justify-between reveal" style="transition-delay: 160ms;">
           <div>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-              Corporate, Hotel &amp; Clinic Florals in {town}
+            <h3
+              class="font-serif text-2xl text-sb-charcoal font-light mb-4"
+              {...cmsText('pages/locations', 'template.corporateTitlePattern', 'Corporate Card Title Template')}
+            >
+              {resolveTemplate(t.corporateTitlePattern, vars)}
             </h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
-              Weekly floral rotations (from £100/week) for {town} hotels, boutiques, spas, aesthetic clinics, and luxury salons, plus one-off launch installations and stem bars.
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed mb-6"
+              {...cmsText('pages/locations', 'template.corporateDescriptionPattern', 'Corporate Card Text Template')}
+            >
+              {resolveTemplate(t.corporateDescriptionPattern, vars)}
             </p>
           </div>
           <a
             href="/corporate/"
             class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
+            {...cmsText('pages/locations', 'template.corporateLink', 'Corporate Link Text')}
           >
-            Explore Corporate Styling &rarr;
+            {t.corporateLink}
           </a>
         </article>
 
         <article class="bg-white border border-sb-charcoal/10 p-8 md:p-10 flex flex-col justify-between reveal" style="transition-delay: 240ms;">
           <div>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">
-              Funerals &amp; Sympathy Tributes in {town}
+            <h3
+              class="font-serif text-2xl text-sb-charcoal font-light mb-4"
+              {...cmsText('pages/locations', 'template.funeralsTitlePattern', 'Funerals Card Title Template')}
+            >
+              {resolveTemplate(t.funeralsTitlePattern, vars)}
             </h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
-              Warm, unhurried guidance and nature-led luxury coffin sprays, wreaths, and sheaves, delivered directly to funeral directors and family homes in {town}.
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed mb-6"
+              {...cmsText('pages/locations', 'template.funeralsDescriptionPattern', 'Funerals Card Text Template')}
+            >
+              {resolveTemplate(t.funeralsDescriptionPattern, vars)}
             </p>
           </div>
           <a
             href="/funerals/"
             class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
+            {...cmsText('pages/locations', 'template.funeralsLink', 'Funerals Link Text')}
           >
-            View Sympathy Tributes &rarr;
+            {t.funeralsLink}
           </a>
         </article>
       </div>
@@ -143,13 +199,22 @@ const metaDescription = withinBouquetRadius
   <!-- Section 3: Local Delivery & Logistics Note -->
   <section class="py-20 bg-sb-linen text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        Local Coverage &bull; {location.postcodes}
+      <span
+        class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/locations', 'template.coverageEyebrowPattern', 'Coverage Eyebrow Template')}
+      >
+        {resolveTemplate(t.coverageEyebrowPattern, vars)}
       </span>
-      <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-6">
-        Personal Service From Our Romford Studio to {town}
+      <h2
+        class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-6"
+        {...cmsText('pages/locations', 'template.coverageHeadingPattern', 'Coverage Heading Template')}
+      >
+        {resolveTemplate(t.coverageHeadingPattern, vars)}
       </h2>
-      <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
+      <p
+        class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed"
+        {...cmsText('pages/locations', `towns.${townIndex}.localNote`, `${town} Local Note`)}
+      >
         {localNote}
       </p>
     </div>
@@ -158,20 +223,30 @@ const metaDescription = withinBouquetRadius
   <!-- Section 4: Closing CTA Band -->
   <section class="py-24 bg-sb-obsidian text-sb-alabaster">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        Begin Your Enquiry
+      <span
+        class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/locations', 'template.closingEyebrow', 'Closing Eyebrow')}
+      >
+        {t.closingEyebrow}
       </span>
-      <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6">
-        Planning a Commission or Event in {town}?
+      <h2
+        class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6"
+        {...cmsText('pages/locations', 'template.closingHeadingPattern', 'Closing Heading Template')}
+      >
+        {resolveTemplate(t.closingHeadingPattern, vars)}
       </h2>
-      <p class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
-        Share your date, venue or postcode, colour palette, and approximate budget. Biljana and Sonja review every enquiry personally and reply within 24 to 48 hours.
+      <p
+        class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10"
+        {...cmsText('pages/locations', 'template.closingBody', 'Closing Body')}
+      >
+        {t.closingBody}
       </p>
       <a
         href={`/contact/?location=${slug}`}
         class="inline-block bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+        {...cmsText('pages/locations', 'template.closingCtaLabel', 'Closing CTA Label')}
       >
-        Start Your Enquiry
+        {t.closingCtaLabel}
       </a>
     </div>
   </section>

@@ -1,5 +1,10 @@
 ---
+import siteData from '../data/cms/global/site.json';
+import { cmsText, cmsImage, cmsLink } from '../utils/cmsAttrs';
+
 const year = new Date().getFullYear();
+const f = siteData.footer;
+const c = siteData.contact;
 ---
 
 <footer class="bg-sb-black text-sb-alabaster pt-20 pb-10 border-t border-sb-gold-brushed/20">
@@ -10,102 +15,130 @@ const year = new Date().getFullYear();
       <div>
         <a href="/" class="inline-block mb-6">
           <img
-            src="/images/logo.png"
-            alt="SB Floristry — Luxury Floral Design Studio, Essex & London"
+            src={siteData.brand.logo.src}
+            alt={siteData.brand.logo.alt}
             class="h-11 object-contain"
+            {...cmsImage('global/site', 'brand.logo', 'Footer Logo')}
           />
         </a>
-        <p class="text-gray-300 text-sm font-light leading-relaxed mb-6">
-          Mother-and-daughter luxury floral design studio based in Romford, crafting bespoke bouquets, wedding installations, corporate florals, and dignified sympathy tributes across Essex and London.
+        <p
+          class="text-gray-300 text-sm font-light leading-relaxed mb-6"
+          {...cmsText('global/site', 'footer.aboutText', 'Footer Studio Description')}
+        >
+          {f.aboutText}
         </p>
         <ul class="space-y-2 text-xs text-gray-300 font-light mb-6">
-          <li>Private Studio: Romford, Essex (By Appointment)</li>
-          <li>
-            Tel: <a href="tel:07712707849" class="hover:text-sb-gold-brushed transition-colors">07712 707 849</a>
+          <li {...cmsText('global/site', 'contact.studioLocation', 'Studio Location Line')}>
+            {c.studioLocation}
           </li>
           <li>
-            Email: <a href="mailto:info@sbfloristry.co.uk" class="hover:text-sb-gold-brushed transition-colors">info@sbfloristry.co.uk</a>
+            Tel: <a
+              href={c.phoneHref}
+              class="hover:text-sb-gold-brushed transition-colors"
+              {...cmsText('global/site', 'contact.phoneDisplay', 'Studio Phone')}
+            >{c.phoneDisplay}</a>
           </li>
-          <li>Hours: Mon–Fri 9am–5pm | Sat 9am–2pm</li>
+          <li>
+            Email: <a
+              href={`mailto:${c.email}`}
+              class="hover:text-sb-gold-brushed transition-colors"
+              {...cmsText('global/site', 'contact.email', 'Studio Email')}
+            >{c.email}</a>
+          </li>
+          <li {...cmsText('global/site', 'contact.hours', 'Studio Hours')}>
+            {c.hours}
+          </li>
         </ul>
         <div class="flex space-x-5">
-          <a
-            href="https://www.instagram.com/sb.floristry/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="SB Floristry on Instagram"
-            class="text-gray-300 hover:text-sb-gold-brushed transition-colors"
-          >
-            <i class="fab fa-instagram text-lg"></i>
-          </a>
-          <a
-            href="https://www.tiktok.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="SB Floristry on TikTok"
-            class="text-gray-300 hover:text-sb-gold-brushed transition-colors"
-          >
-            <i class="fab fa-tiktok text-lg"></i>
-          </a>
-          <a
-            href="https://www.pinterest.co.uk/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="SB Floristry on Pinterest"
-            class="text-gray-300 hover:text-sb-gold-brushed transition-colors"
-          >
-            <i class="fab fa-pinterest-p text-lg"></i>
-          </a>
+          {c.social.map((soc) => (
+            <a
+              href={soc.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={soc.label}
+              class="text-gray-300 hover:text-sb-gold-brushed transition-colors"
+            >
+              <i class={soc.iconClass}></i>
+            </a>
+          ))}
         </div>
       </div>
 
       <!-- Column 2: Private & Editorial -->
       <div>
-        <h3 class="text-[10px] tracking-luxury uppercase font-bold text-sb-gold-brushed mb-6">
-          Private &amp; Editorial
+        <h3
+          class="text-[10px] tracking-luxury uppercase font-bold text-sb-gold-brushed mb-6"
+          {...cmsText('global/site', 'footer.privateHeading', 'Footer Column 2 Heading')}
+        >
+          {f.privateHeading}
         </h3>
         <ul class="space-y-4 text-sm font-light text-gray-300">
-          <li><a href="/weddings-events/" class="hover:text-sb-gold-brushed transition-colors">Weddings &amp; Events</a></li>
-          <li><a href="/bespoke-bouquets/" class="hover:text-sb-gold-brushed transition-colors">Custom Bespoke Bouquets</a></li>
-          <li><a href="/edits/gothic/" class="hover:text-sb-gold-brushed transition-colors">The Gothic Wing — Dark Florals</a></li>
-          <li><a href="/edits/gothic/bouquets/" class="hover:text-sb-gold-brushed transition-colors">Gothic &amp; Black-Rose Bouquets</a></li>
-          <li><a href="/edits/gothic/weddings/" class="hover:text-sb-gold-brushed transition-colors">Gothic &amp; Dark Weddings</a></li>
-          <li><a href="/edits/" class="hover:text-sb-gold-brushed transition-colors">The Atelier Edits</a></li>
-          <li><a href="/funerals/" class="hover:text-sb-gold-brushed transition-colors">Funerals &amp; Sympathy</a></li>
+          {f.privateLinks.map((link, idx) => (
+            <li>
+              <a
+                href={link.href}
+                class="hover:text-sb-gold-brushed transition-colors"
+                {...cmsLink('global/site', `footer.privateLinks.${idx}`, `Footer Link: ${link.label}`)}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 
       <!-- Column 3: Commercial & Trade -->
       <div>
-        <h3 class="text-[10px] tracking-luxury uppercase font-bold text-sb-gold-brushed mb-6">
-          Commercial &amp; Trade
+        <h3
+          class="text-[10px] tracking-luxury uppercase font-bold text-sb-gold-brushed mb-6"
+          {...cmsText('global/site', 'footer.commercialHeading', 'Footer Column 3 Heading')}
+        >
+          {f.commercialHeading}
         </h3>
         <ul class="space-y-4 text-sm font-light text-gray-300">
-          <li><a href="/corporate/" class="hover:text-sb-gold-brushed transition-colors">Corporate &amp; Hospitality</a></li>
-          <li><a href="/corporate/hotels-boutiques/" class="hover:text-sb-gold-brushed transition-colors">Hotels &amp; Boutiques</a></li>
-          <li><a href="/corporate/spas-wellness/" class="hover:text-sb-gold-brushed transition-colors">Spas &amp; Wellness</a></li>
-          <li><a href="/corporate/events/" class="hover:text-sb-gold-brushed transition-colors">Events, PR &amp; Stem Bars</a></li>
+          {f.commercialLinks.map((link, idx) => (
+            <li>
+              <a
+                href={link.href}
+                class="hover:text-sb-gold-brushed transition-colors"
+                {...cmsLink('global/site', `footer.commercialLinks.${idx}`, `Footer Link: ${link.label}`)}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
         <div class="border-t border-white/10 my-4 pt-4">
           <a
-            href="/trade/funeral-directors/"
+            href={f.tradeLink.href}
             class="text-xs font-light text-gray-400 hover:text-sb-gold-brushed transition-colors block"
+            {...cmsLink('global/site', 'footer.tradeLink', 'Footer Trade Link')}
           >
-            Trade: Funeral Directors (RM &amp; CM)
+            {f.tradeLink.label}
           </a>
         </div>
       </div>
 
       <!-- Column 4: Studio & Legal -->
       <div>
-        <h3 class="text-[10px] tracking-luxury uppercase font-bold text-sb-gold-brushed mb-6">
-          Studio &amp; Legal
+        <h3
+          class="text-[10px] tracking-luxury uppercase font-bold text-sb-gold-brushed mb-6"
+          {...cmsText('global/site', 'footer.studioHeading', 'Footer Column 4 Heading')}
+        >
+          {f.studioHeading}
         </h3>
         <ul class="space-y-4 text-sm font-light text-gray-300">
-          <li><a href="/our-story/" class="hover:text-sb-gold-brushed transition-colors">Our Story</a></li>
-          <li><a href="/contact/" class="hover:text-sb-gold-brushed transition-colors">Enquire &amp; Consultations</a></li>
-          <li><a href="/privacy-policy/" class="hover:text-sb-gold-brushed transition-colors">Privacy Policy</a></li>
-          <li><a href="/terms/" class="hover:text-sb-gold-brushed transition-colors">Terms &amp; Commissions</a></li>
+          {f.studioLinks.map((link, idx) => (
+            <li>
+              <a
+                href={link.href}
+                class="hover:text-sb-gold-brushed transition-colors"
+                {...cmsLink('global/site', `footer.studioLinks.${idx}`, `Footer Link: ${link.label}`)}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 
@@ -113,10 +146,17 @@ const year = new Date().getFullYear();
 
     <!-- Bottom Legal Bar -->
     <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400 font-light">
-      <p>&copy; {year} SB Floristry. All rights reserved. Romford, Essex.</p>
+      <p>&copy; {year} <span {...cmsText('global/site', 'footer.copyrightSuffix', 'Copyright Notice')}>{f.copyrightSuffix}</span></p>
       <div class="flex space-x-6">
-        <a href="/privacy-policy/" class="hover:text-sb-gold-brushed transition-colors">Privacy Policy</a>
-        <a href="/terms/" class="hover:text-sb-gold-brushed transition-colors">Terms &amp; Commissions</a>
+        {f.bottomLinks.map((link, idx) => (
+          <a
+            href={link.href}
+            class="hover:text-sb-gold-brushed transition-colors"
+            {...cmsLink('global/site', `footer.bottomLinks.${idx}`, `Bottom Link: ${link.label}`)}
+          >
+            {link.label}
+          </a>
+        ))}
       </div>
     </div>
   </div>

@@ -1,86 +1,89 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import c from '../../data/cms/pages/corporate-index.json';
+import siteData from '../../data/cms/global/site.json';
+import { cmsText, cmsImage, cmsLink } from '../../utils/cmsAttrs';
 ---
 
 <Layout
-  title="Luxury Corporate Florist Essex & London | SB Floristry"
-  description="Bespoke corporate floristry across Essex & London. Weekly reception flowers for hotels, boutiques & spas, plus PR launches and luxury stem bars."
+  title={c.seo.title}
+  description={c.seo.description}
+  ogImage={c.seo.ogImage}
 >
   <!-- Section 1: Hero -->
-  <!-- Studio Image Slot: Clean architectural photograph of a sculptural reception arrangement in a matte stoneware vessel on a marble hotel desk or boutique plinth -->
   <section class="relative min-h-[75vh] flex items-center overflow-hidden bg-sb-obsidian text-sb-alabaster">
     <div class="absolute inset-0">
       <img
-        src="/images/gallery-3.jpg"
-        alt="Sculptural corporate and hospitality reception florals by SB Floristry"
+        src={c.hero.image.src}
+        alt={c.hero.image.alt}
         class="w-full h-full object-cover hero-zoom opacity-85"
         loading="eager"
+        style={`object-position: ${c.hero.image.position || '50% 50%'};`}
+        {...cmsImage('pages/corporate-index', 'hero.image', 'Corporate Hero Image')}
       />
       <div class="absolute inset-0 bg-gradient-to-t from-sb-obsidian/90 via-black/40 to-black/25"></div>
     </div>
 
     <div class="relative z-10 container mx-auto px-6 py-24 max-w-5xl text-center">
-      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
-        Commercial Floral Design &bull; Essex &amp; Greater London
+      <span
+        class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-5 block"
+        {...cmsText('pages/corporate-index', 'hero.eyebrow', 'Hero Eyebrow')}
+      >
+        {c.hero.eyebrow}
       </span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8">
-        Corporate &amp; Hospitality Floristry, Styled With Quiet Authority
+      <h1
+        class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-alabaster leading-[1.08] mb-8"
+        {...cmsText('pages/corporate-index', 'hero.heading', 'Hero Headline')}
+      >
+        {c.hero.heading}
       </h1>
-      <p class="text-base md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-3xl mx-auto mb-10">
-        Weekly floral rotations for hotels, boutiques, spas, and executive receptions—alongside statement installations and luxury stem bars for London and Essex brand launches.
+      <p
+        class="text-base md:text-xl text-[#E8E4DC] font-light leading-relaxed max-w-3xl mx-auto mb-10"
+        {...cmsText('pages/corporate-index', 'hero.subheading', 'Hero Subheading')}
+      >
+        {c.hero.subheading}
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
         <a
-          href="#corporate-enquiry"
+          href={c.hero.primaryCta.href}
           class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-10 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          {...cmsLink('pages/corporate-index', 'hero.primaryCta', 'Hero Primary CTA')}
         >
-          Request a Site Visit or Proposal
+          {c.hero.primaryCta.label}
         </a>
         <a
-          href="#commercial-sectors"
+          href={c.hero.secondaryCta.href}
           class="text-xs uppercase tracking-luxury font-bold text-sb-alabaster border-b border-sb-gold-brushed/60 pb-1 hover:text-sb-gold-brushed transition-colors"
+          {...cmsLink('pages/corporate-index', 'hero.secondaryCta', 'Hero Secondary Link')}
         >
-          Explore Commercial Sectors &darr;
+          {c.hero.secondaryCta.label}
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Section 2: Commercial Standards Bar (Trust Signals) -->
+  <!-- Section 2: Commercial Standards Bar -->
   <section class="bg-sb-alabaster text-sb-charcoal border-y border-sb-charcoal/15">
     <div class="container mx-auto px-6 max-w-7xl">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-sb-charcoal/15">
-        <div class="py-10 md:px-8 first:md:pl-0 last:md:pr-0 reveal">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">01</span>
-          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Punctual Weekly Swaps</p>
-          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
-            Scheduled around your quietest hours so fresh designs arrive before your guests or clients walk through the door.
-          </p>
-        </div>
-
-        <div class="py-10 md:px-8 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 80ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">02</span>
-          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Vessel Loan Included</p>
-          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
-            We supply ceramic, stone, or glass vessels tailored to your interior and swap them cleanly each week.
-          </p>
-        </div>
-
-        <div class="py-10 md:px-8 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 160ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">03</span>
-          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Luxury Stems Only</p>
-          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
-            Long-lasting, architectural blooms conditioned properly at our Romford studio—never tired supermarket stems or cheap fillers.
-          </p>
-        </div>
-
-        <div class="py-10 md:px-8 first:md:pl-0 last:md:pr-0 reveal" style="transition-delay: 240ms;">
-          <span class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2">04</span>
-          <p class="font-serif text-xl text-sb-charcoal font-light mb-2">Direct Studio Contact</p>
-          <p class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed">
-            Work directly with founders Biljana and Sonja from initial site walkthrough to ongoing account care.
-          </p>
-        </div>
+        {c.standards.map((std, idx) => (
+          <div class="py-10 md:px-8 first:md:pl-0 last:md:pr-0 reveal" style={idx > 0 ? `transition-delay: ${idx * 80}ms;` : undefined}>
+            <span
+              class="font-serif italic text-2xl md:text-3xl text-[#8A6B2F] block mb-2"
+              {...cmsText('pages/corporate-index', `standards.${idx}.number`, `Standard ${idx + 1} Number`)}
+            >{std.number}</span>
+            <p
+              class="font-serif text-xl text-sb-charcoal font-light mb-2"
+              {...cmsText('pages/corporate-index', `standards.${idx}.title`, `Standard ${idx + 1} Title`)}
+            >{std.title}</p>
+            <p
+              class="text-[15px] text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/corporate-index', `standards.${idx}.description`, `Standard ${idx + 1} Text`)}
+            >
+              {std.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -89,165 +92,152 @@ import Layout from '../../layouts/Layout.astro';
   <section id="commercial-sectors" class="py-24 bg-white text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Sectors &amp; Services
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/corporate-index', 'sectors.eyebrow', 'Sectors Eyebrow')}
+        >
+          {c.sectors.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
-          Tailored to How Your Space Works
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5"
+          {...cmsText('pages/corporate-index', 'sectors.heading', 'Sectors Heading')}
+        >
+          {c.sectors.heading}
         </h2>
-        <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
-          A quiet wellness clinic needs a completely different floral mood from a bustling hotel lobby or a press launch. We design around your lighting, footfall, colour palette, and brand tone.
+        <p
+          class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed"
+          {...cmsText('pages/corporate-index', 'sectors.intro', 'Sectors Intro')}
+        >
+          {c.sectors.intro}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden flex flex-col reveal">
-          <div class="aspect-[4/3] overflow-hidden reveal-image">
-            <img
-              src="/images/editorial/corporate-hotels-hero.jpg"
-              alt="Sculptural luxury floral arrangement on a stone hotel reception desk by SB Floristry"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 flex flex-col flex-grow justify-between">
-            <div>
-              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Hotels &amp; Luxury Boutiques</h3>
-              <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
-                Statement reception pieces, entrance and staircase styling, dining room accents, and weekly floral rotations that keep lobbies, showrooms, and retail counters looking sharp all year round.
-              </p>
+        {c.sectors.cards.map((card, idx) => (
+          <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden flex flex-col reveal" style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}>
+            <div class="aspect-[4/3] overflow-hidden reveal-image">
+              <img
+                src={card.image.src}
+                alt={card.image.alt}
+                class="w-full h-full object-cover"
+                loading="lazy"
+                style={`object-position: ${card.image.position || '50% 50%'};`}
+                {...cmsImage('pages/corporate-index', `sectors.cards.${idx}.image`, `${card.title} Image`)}
+              />
             </div>
-            <a
-              href="/corporate/hotels-boutiques/"
-              class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
-            >
-              Explore Hotels &amp; Boutiques &rarr;
-            </a>
-          </div>
-        </article>
-
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden flex flex-col reveal" style="transition-delay: 100ms;">
-          <div class="aspect-[4/3] overflow-hidden reveal-image">
-            <img
-              src="/images/collection-signature.jpg"
-              alt="Calm minimalist florals for spas, clinics, and wellness retreats"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 flex flex-col flex-grow justify-between">
-            <div>
-              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Spas, Clinics &amp; Wellness</h3>
-              <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
-                Calm, pared-back botanical styling built for high-humidity spaces and serene treatment suites—using clean-lined orchids, scented eucalyptus, and sculptural foliage with reliable weekly maintenance.
-              </p>
+            <div class="p-8 flex flex-col flex-grow justify-between">
+              <div>
+                <span
+                  class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+                  {...cmsText('pages/corporate-index', `sectors.cards.${idx}.number`, `Sector ${idx + 1} Number`)}
+                >{card.number}</span>
+                <h3
+                  class="font-serif text-2xl text-sb-charcoal font-light mb-4"
+                  {...cmsText('pages/corporate-index', `sectors.cards.${idx}.title`, `Sector ${idx + 1} Title`)}
+                >{card.title}</h3>
+                <p
+                  class="text-[#2A2A2A] font-normal leading-relaxed mb-6"
+                  {...cmsText('pages/corporate-index', `sectors.cards.${idx}.description`, `Sector ${idx + 1} Description`)}
+                >
+                  {card.description}
+                </p>
+              </div>
+              <a
+                href={card.cta.href}
+                class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
+                {...cmsLink('pages/corporate-index', `sectors.cards.${idx}.cta`, `Sector ${idx + 1} CTA`)}
+              >
+                {card.cta.label}
+              </a>
             </div>
-            <a
-              href="/corporate/spas-wellness/"
-              class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
-            >
-              Explore Spas &amp; Wellness &rarr;
-            </a>
-          </div>
-        </article>
-
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden flex flex-col reveal" style="transition-delay: 200ms;">
-          <div class="aspect-[4/3] overflow-hidden reveal-image">
-            <img
-              src="/images/gallery-5.jpg"
-              alt="Corporate events, PR launches, and luxury stem bars"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 flex flex-col flex-grow justify-between">
-            <div>
-              <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-              <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Corporate Events, PR &amp; Stem Bars</h3>
-              <p class="text-[#2A2A2A] font-normal leading-relaxed mb-6">
-                One-off floral installations for brand launches, press previews, gala dinners, and executive hosting—plus interactive luxury stem bar activations and bespoke VIP client gifting.
-              </p>
-            </div>
-            <a
-              href="/corporate/events/"
-              class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 w-fit hover:text-sb-gold-brushed transition-colors"
-            >
-              Explore Events, PR &amp; Stem Bars &rarr;
-            </a>
-          </div>
-        </article>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- Section 4: Weekly Contracts vs. One-Off Projects -->
-  <!-- Pre-Launch Note: Indicative weekly starting rate reflects 2026/27 Essex & London benchmarks -->
   <section class="py-24 bg-sb-linen text-sb-charcoal border-y border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          How We Partner
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/corporate-index', 'partnerships.eyebrow', 'Partnerships Eyebrow')}
+        >
+          {c.partnerships.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
-          Built for Consistency, Scale, and Zero Fuss
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light"
+          {...cmsText('pages/corporate-index', 'partnerships.heading', 'Partnerships Heading')}
+        >
+          {c.partnerships.heading}
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-2">
-            Ongoing Weekly &amp; Fortnightly Rotations
-          </h3>
-          <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5">
-            Guide: From £100 per week
-          </p>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Ideal for hotel receptions, boutique retailers, luxury salons, aesthetic clinics, and private offices across Essex and London. We agree on a seasonal brief and vessel style during your initial walkthrough, then handle delivery, conditioning, and clean changeovers like clockwork—with simple monthly invoicing.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal" style="transition-delay: 100ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-2">
-            One-Off Installations, Launches &amp; VIP Gifting
-          </h3>
-          <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5">
-            Guide: Tailored by Proposal
-          </p>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Ideal for PR agencies, brand teams, and venue managers planning product launches, seasonal staircase installations, gala tablescapes, or luxury stem bars. We manage full design, on-site installation, and discreet post-event clear-down.
-          </p>
-        </div>
+        {c.partnerships.cards.map((card, idx) => (
+          <div class="bg-white border border-sb-charcoal/10 p-8 md:p-10 reveal" style={idx > 0 ? 'transition-delay: 100ms;' : undefined}>
+            <h3
+              class="font-serif text-2xl text-sb-charcoal font-light mb-2"
+              {...cmsText('pages/corporate-index', `partnerships.cards.${idx}.title`, `Partnership ${idx + 1} Title`)}
+            >
+              {card.title}
+            </h3>
+            <p
+              class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5"
+              {...cmsText('pages/corporate-index', `partnerships.cards.${idx}.guide`, `Partnership ${idx + 1} Guide`)}
+            >
+              {card.guide}
+            </p>
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/corporate-index', `partnerships.cards.${idx}.description`, `Partnership ${idx + 1} Description`)}
+            >
+              {card.description}
+            </p>
+          </div>
+        ))}
       </div>
 
       <!-- Contextual Visual Gothic Installations Banner -->
       <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/40 grid grid-cols-1 md:grid-cols-12 items-center overflow-hidden reveal">
         <div class="md:col-span-3 h-48 md:h-full min-h-[180px] bg-black">
           <img
-            src="/images/editorial/gothic-installations-venue.jpg"
-            alt="Sculptural dark-botanical lobby urn installation by SB Floristry"
+            src={c.partnerships.gothicBanner.image.src}
+            alt={c.partnerships.gothicBanner.image.alt}
             class="w-full h-full object-cover opacity-90"
             loading="lazy"
+            style={`object-position: ${c.partnerships.gothicBanner.image.position || '50% 50%'};`}
+            {...cmsImage('pages/corporate-index', 'partnerships.gothicBanner.image', 'Gothic Banner Image')}
           />
         </div>
         <div class="md:col-span-9 p-7 md:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div>
-            <span class="text-[#C9A962] text-[10px] tracking-[0.28em] uppercase font-bold block mb-1.5">
-              The Gothic Wing &bull; Commercial &amp; Venue Styling
+            <span
+              class="text-[#C9A962] text-[10px] tracking-[0.28em] uppercase font-bold block mb-1.5"
+              {...cmsText('pages/corporate-index', 'partnerships.gothicBanner.eyebrow', 'Gothic Banner Eyebrow')}
+            >
+              {c.partnerships.gothicBanner.eyebrow}
             </span>
-            <h3 class="font-serif text-2xl text-sb-alabaster font-light mb-1.5">
-              Dark-Botanical Lobbies, Launches &amp; Seasonal Installations
+            <h3
+              class="font-serif text-2xl text-sb-alabaster font-light mb-1.5"
+              {...cmsText('pages/corporate-index', 'partnerships.gothicBanner.heading', 'Gothic Banner Heading')}
+            >
+              {c.partnerships.gothicBanner.heading}
             </h3>
-            <p class="text-sm font-light text-[#E8E4DC]/85">
-              Velvety black roses, black calla lilies, and moody autumn/winter statements for hotels, boutiques, and evening press previews.
+            <p
+              class="text-sm font-light text-[#E8E4DC]/85"
+              {...cmsText('pages/corporate-index', 'partnerships.gothicBanner.description', 'Gothic Banner Description')}
+            >
+              {c.partnerships.gothicBanner.description}
             </p>
           </div>
           <a
-            href="/edits/gothic/installations/"
+            href={c.partnerships.gothicBanner.cta.href}
             class="shrink-0 w-fit border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-6 py-3 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+            {...cmsLink('pages/corporate-index', 'partnerships.gothicBanner.cta', 'Gothic Banner CTA')}
           >
-            View Gothic Installations &rarr;
+            {c.partnerships.gothicBanner.cta.label}
           </a>
         </div>
       </div>
@@ -257,19 +247,24 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Section 5: Why Commercial Clients Choose SB Floristry -->
   <section class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        The Studio Difference
+      <span
+        class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/corporate-index', 'difference.eyebrow', 'Difference Eyebrow')}
+      >
+        {c.difference.eyebrow}
       </span>
-      <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-8">
-        Boutique Creativity Backed by Commercial Discipline
+      <h2
+        class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-8"
+        {...cmsText('pages/corporate-index', 'difference.heading', 'Difference Heading')}
+      >
+        {c.difference.heading}
       </h2>
       <div class="space-y-5 text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed mb-8">
-        <p>
-          Large commercial flower factories often send out repetitive, formulaic arrangements assembled on a production line. Conversely, smaller studios can sometimes struggle with timing and reliability.
-        </p>
-        <p>
-          At SB Floristry, you get both sides done properly. Mother-and-daughter founders <a href="/our-story/" class="text-sb-charcoal underline decoration-sb-gold-brushed underline-offset-4 hover:text-sb-gold-brushed transition-colors">Sonja Rajnovic and Biljana Stevens</a> bring complementary design eyes—classic, abundant elegance alongside crisp modern and dark-editorial structure—paired with the organisation and punctual follow-through Biljana honed over years as a legal secretary. Every stem is conditioned to last the full week, and every invoice, schedule, and site requirement is handled cleanly.
-        </p>
+        {c.difference.paragraphs.map((para, idx) => (
+          <p {...cmsText('pages/corporate-index', `difference.paragraphs.${idx}`, `Difference Paragraph ${idx + 1}`)}>
+            {para}
+          </p>
+        ))}
       </div>
     </div>
   </section>
@@ -278,38 +273,39 @@ import Layout from '../../layouts/Layout.astro';
   <section class="py-24 bg-white text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Simple Onboarding
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/corporate-index', 'onboarding.eyebrow', 'Onboarding Eyebrow')}
+        >
+          {c.onboarding.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
-          From Site Walkthrough to First Delivery
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light"
+          {...cmsText('pages/corporate-index', 'onboarding.heading', 'Onboarding Heading')}
+        >
+          {c.onboarding.heading}
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-        <div class="border-t border-sb-gold-brushed pt-6 reveal">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Brief &amp; Site Walkthrough</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Share your location, spaces to style, and approximate budget below. For weekly contracts and large installations, we arrange a brief on-site visit to measure plinths, check lighting, and match your interior finishes.
-          </p>
-        </div>
-
-        <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 100ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Tailored Proposal &amp; Vessels</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            We send a clear proposal outlining stem styles, vessel options, rotation days, and transparent monthly or project pricing.
-          </p>
-        </div>
-
-        <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 200ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Punctual Delivery &amp; Care</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Your fresh arrangements arrive on your agreed schedule—conditioned for longevity, styled in place, and refreshed without disrupting your staff or guests.
-          </p>
-        </div>
+        {c.onboarding.steps.map((step, idx) => (
+          <div class="border-t border-sb-gold-brushed pt-6 reveal" style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}>
+            <span
+              class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+              {...cmsText('pages/corporate-index', `onboarding.steps.${idx}.number`, `Onboarding ${idx + 1} Number`)}
+            >{step.number}</span>
+            <h3
+              class="font-serif text-2xl text-sb-charcoal font-light mb-3"
+              {...cmsText('pages/corporate-index', `onboarding.steps.${idx}.title`, `Onboarding ${idx + 1} Title`)}
+            >{step.title}</h3>
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/corporate-index', `onboarding.steps.${idx}.description`, `Onboarding ${idx + 1} Description`)}
+            >
+              {step.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -318,22 +314,31 @@ import Layout from '../../layouts/Layout.astro';
   <section id="corporate-enquiry" class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-3xl">
       <div class="text-center mb-12 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Start a Conversation
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/corporate-index', 'enquiryForm.eyebrow', 'Form Eyebrow')}
+        >
+          {c.enquiryForm.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
-          Request a Site Visit or Commercial Proposal
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5"
+          {...cmsText('pages/corporate-index', 'enquiryForm.heading', 'Form Heading')}
+        >
+          {c.enquiryForm.heading}
         </h2>
-        <p class="text-[#2A2A2A] font-normal leading-relaxed">
-          Tell us a little about your venue, brand, or upcoming event. Biljana and Sonja review every commercial enquiry personally and reply within 24 to 48 hours.
+        <p
+          class="text-[#2A2A2A] font-normal leading-relaxed"
+          {...cmsText('pages/corporate-index', 'enquiryForm.intro', 'Form Intro')}
+        >
+          {c.enquiryForm.intro}
         </p>
       </div>
 
       <form
         id="corporate-enquiry-form"
         data-enquire-form
-        data-success-heading="Thank You — Your Commercial Proposal Request Is With Us"
-        data-success-body="Biljana and Sonja have received your commercial brief and will reply within 24 to 48 hours to arrange your site visit or proposal."
+        data-success-heading={c.enquiryForm.successHeading}
+        data-success-body={c.enquiryForm.successBody}
         class="space-y-8 bg-white border border-sb-charcoal/15 p-8 md:p-12 reveal"
       >
         <input type="hidden" name="sourcePage" value="/corporate" />
@@ -341,8 +346,8 @@ import Layout from '../../layouts/Layout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="corp-name" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Your Name &amp; Role *
+            <label for="corp-name" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/corporate-index', 'enquiryForm.nameLabel', 'Name Label')}>
+              {c.enquiryForm.nameLabel}
             </label>
             <input
               id="corp-name"
@@ -354,8 +359,8 @@ import Layout from '../../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="corp-company" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Company or Venue Name *
+            <label for="corp-company" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/corporate-index', 'enquiryForm.companyLabel', 'Company Label')}>
+              {c.enquiryForm.companyLabel}
             </label>
             <input
               id="corp-company"
@@ -369,8 +374,8 @@ import Layout from '../../layouts/Layout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="corp-email" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Work Email *
+            <label for="corp-email" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/corporate-index', 'enquiryForm.emailLabel', 'Email Label')}>
+              {c.enquiryForm.emailLabel}
             </label>
             <input
               id="corp-email"
@@ -382,8 +387,8 @@ import Layout from '../../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="corp-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Direct Telephone *
+            <label for="corp-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/corporate-index', 'enquiryForm.phoneLabel', 'Phone Label')}>
+              {c.enquiryForm.phoneLabel}
             </label>
             <input
               id="corp-phone"
@@ -397,8 +402,8 @@ import Layout from '../../layouts/Layout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="corp-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Venue Postcode / Area *
+            <label for="corp-postcode" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/corporate-index', 'enquiryForm.postcodeLabel', 'Postcode Label')}>
+              {c.enquiryForm.postcodeLabel}
             </label>
             <input
               id="corp-postcode"
@@ -407,12 +412,14 @@ import Layout from '../../layouts/Layout.astro';
               required
               class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
             />
-            <p class="text-[11px] text-gray-500 font-light">Serving Essex—Romford, Brentwood, Chigwell, Chelmsford, Epping—and Greater London</p>
+            <p class="text-[11px] text-gray-500 font-light" {...cmsText('pages/corporate-index', 'enquiryForm.postcodeHint', 'Postcode Hint')}>
+              {c.enquiryForm.postcodeHint}
+            </p>
           </div>
 
           <div class="space-y-2">
-            <label for="corp-type" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              What Are You Looking For? *
+            <label for="corp-type" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/corporate-index', 'enquiryForm.typeLabel', 'Enquiry Type Label')}>
+              {c.enquiryForm.typeLabel}
             </label>
             <select
               id="corp-type"
@@ -420,39 +427,36 @@ import Layout from '../../layouts/Layout.astro';
               required
               class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
             >
-              <option value="Weekly / Fortnightly Floral Contract">Weekly / Fortnightly Floral Contract</option>
-              <option value="Hotel or Boutique Styling">Hotel or Boutique Styling</option>
-              <option value="Spa, Salon or Clinic Florals">Spa, Salon or Clinic Florals</option>
-              <option value="Corporate Event or Gala">Corporate Event or Gala</option>
-              <option value="Brand Activation / Luxury Stem Bar">Brand Activation / Luxury Stem Bar</option>
-              <option value="VIP Corporate Gifting">VIP Corporate Gifting</option>
+              {c.enquiryForm.typeOptions.map((opt) => (
+                <option value={opt}>{opt}</option>
+              ))}
             </select>
           </div>
         </div>
 
         <div class="space-y-2">
-          <label for="corp-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-            Approximate Budget or Number of Arrangements (Optional)
+          <label for="corp-budget" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/corporate-index', 'enquiryForm.budgetLabel', 'Budget Label')}>
+            {c.enquiryForm.budgetLabel}
           </label>
           <input
             id="corp-budget"
             type="text"
             name="budget"
-            placeholder="e.g. 2 reception pieces weekly from £150/wk, or one-off launch event"
+            placeholder={c.enquiryForm.budgetPlaceholder}
             class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
           />
         </div>
 
         <div class="space-y-2">
-          <label for="corp-brief" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-            Project Brief, Spaces &amp; Key Dates *
+          <label for="corp-brief" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]" {...cmsText('pages/corporate-index', 'enquiryForm.briefLabel', 'Brief Label')}>
+            {c.enquiryForm.briefLabel}
           </label>
           <textarea
             id="corp-brief"
             name="message"
             rows="4"
             required
-            placeholder="Tell us about your interior style, target start date, or event date..."
+            placeholder={c.enquiryForm.briefPlaceholder}
             class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400 resize-y"
           ></textarea>
         </div>
@@ -461,13 +465,17 @@ import Layout from '../../layouts/Layout.astro';
           <button
             type="submit"
             class="w-full md:w-auto bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+            {...cmsText('pages/corporate-index', 'enquiryForm.submitLabel', 'Submit Button Label')}
           >
-            Request a Proposal
+            {c.enquiryForm.submitLabel}
           </button>
         </div>
 
         <p class="text-sm text-[#2A2A2A] font-normal border-t border-sb-charcoal/10 pt-5">
-          Prefer to arrange a quick call first? Reach our studio on <a href="tel:07712707849" class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4">07712 707 849</a> or email <a href="mailto:info@sbfloristry.co.uk" class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4">info@sbfloristry.co.uk</a>.
+          <span {...cmsText('pages/corporate-index', 'enquiryForm.directPrefix', 'Direct Prefix')}>{c.enquiryForm.directPrefix}</span>{' '}
+          <a href={siteData.contact.phoneHref} class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4">{siteData.contact.phoneDisplay}</a>{' '}
+          <span {...cmsText('pages/corporate-index', 'enquiryForm.directMiddle', 'Direct Middle')}>{c.enquiryForm.directMiddle}</span>{' '}
+          <a href={`mailto:${siteData.contact.email}`} class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4">{siteData.contact.email}</a>.
         </p>
       </form>
     </div>
@@ -476,14 +484,23 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Section 8: Commercial Coverage Area -->
   <section class="py-20 bg-white text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        Essex &amp; Greater London
+      <span
+        class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/corporate-index', 'coverage.eyebrow', 'Coverage Eyebrow')}
+      >
+        {c.coverage.eyebrow}
       </span>
-      <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-5">
-        Local Reliability Across Essex &amp; the Capital
+      <h2
+        class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-5"
+        {...cmsText('pages/corporate-index', 'coverage.heading', 'Coverage Heading')}
+      >
+        {c.coverage.heading}
       </h2>
-      <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
-        From our Romford design studio, we deliver weekly commercial accounts and style corporate events across Romford, Brentwood, Chigwell, Chelmsford, Epping, Loughton, Canary Wharf, the City of London, and Central London.
+      <p
+        class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed"
+        {...cmsText('pages/corporate-index', 'coverage.body', 'Coverage Text')}
+      >
+        {c.coverage.body}
       </p>
     </div>
   </section>

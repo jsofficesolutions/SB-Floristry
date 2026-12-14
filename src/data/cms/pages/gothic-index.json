@@ -1,0 +1,183 @@
+{
+  "seo": {
+    "title": "The Gothic Wing | Black Rose & Luxury Gothic Florist | SB Floristry",
+    "description": "Black rose bouquets, gothic & dark-romantic weddings, dark venue installations, and alternative sympathy tributes across Essex & London.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/editorial/gothic-hero.jpg"
+  },
+  "hero": {
+    "image": {
+      "src": "/images/editorial/gothic-hero.jpg",
+      "alt": "The Gothic Wing — black rose and dark botanical floristry by SB Floristry",
+      "position": "50% 50%"
+    },
+    "breadcrumbParent": {
+      "label": "The Atelier Edits",
+      "href": "/edits/"
+    },
+    "breadcrumbCurrent": "The Gothic Wing",
+    "eyebrow": "The Gothic Wing • SB Floristry’s Signature Dark Collection",
+    "heading": "Black Rose & Luxury Gothic Floristry",
+    "subheading": "Led by co-founder Biljana, our dark-botanical wing brings real velvety black roses, black calla lilies, and deep oxblood blooms to bespoke bouquets, gothic weddings, venue installations, and dignified non-pastel tributes.",
+    "primaryCta": {
+      "label": "Explore Gothic Services ↓",
+      "href": "#gothic-services"
+    },
+    "secondaryCta": {
+      "label": "Submit a Gothic Brief",
+      "href": "#gothic-brief"
+    },
+    "ribbon": "Real Luxury Stems  •  Bouquets From £120  •  2027 Gothic Weddings  •  Essex & London"
+  },
+  "services": {
+    "eyebrow": "Dark Florals Across Every Service",
+    "heading": "Choose What You Are Commissioning",
+    "intro": "From single black-rose gifts to full manor house weddings, commercial lobbies, and personal farewell tributes.",
+    "cards": [
+      {
+        "anchorId": "",
+        "number": "01",
+        "title": "Gothic & Black-Rose Bouquets",
+        "meta": "From £120  •  5–7 Days’ Notice  •  12-Mile Romford Delivery",
+        "description": "Abundant noir hand-tied bouquets wrapped in matte black, hydrated in water, and sealed in gold.",
+        "image": {
+          "src": "/images/editorial/gothic-bouquet-portrait.jpg",
+          "alt": "Luxury black rose and black calla lily bespoke bouquet wrapped in matte black",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Explore Gothic Bouquets →",
+          "href": "/edits/gothic/bouquets/"
+        }
+      },
+      {
+        "anchorId": "",
+        "number": "02",
+        "title": "Gothic & Dark-Romantic Weddings",
+        "meta": "Essex & Greater London  •  Now Booking 2027",
+        "description": "Dark bridal bouquets, dramatic ceremony arches, and candlelit reception styling for historic venues and modern celebrations.",
+        "image": {
+          "src": "/images/editorial/gothic-weddings-hero.jpg",
+          "alt": "Candlelit gothic and dark-romantic wedding ceremony arch and aisle meadows",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Explore Gothic Weddings →",
+          "href": "/edits/gothic/weddings/"
+        }
+      },
+      {
+        "anchorId": "installations",
+        "number": "03",
+        "title": "Dark Venue, Hotel & Brand Installations",
+        "meta": "Hotels, Boutiques, PR Launches & Seasonal Staircases",
+        "description": "Sculptural lobby urns, autumn/winter retail windows, and high-contrast press event florals crafted for Essex & London spaces.",
+        "image": {
+          "src": "/images/editorial/gothic-installations-venue.jpg",
+          "alt": "Sculptural dark-botanical installation in a matte black stone urn beside a limestone staircase",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Explore Gothic Installations →",
+          "href": "/edits/gothic/installations/"
+        }
+      },
+      {
+        "anchorId": "sympathy",
+        "number": "04",
+        "title": "Dark-Velvet & Alternative Sympathy",
+        "meta": "Dignified Non-Pastel Tributes  •  Direct Funeral Liaison",
+        "description": "Respectful coffin sprays, wreaths, and sheaves in velvety black roses, deep claret, and dark foliage for someone whose style was never pastel.",
+        "image": {
+          "src": "/images/editorial/gothic-sympathy-tribute.jpg",
+          "alt": "Dignified deep crimson, black rose, and rosemary funeral coffin spray with matte black ribbon",
+          "position": "50% 50%"
+        },
+        "cta": {
+          "label": "Explore Dark-Velvet Sympathy →",
+          "href": "/edits/gothic/sympathy/"
+        }
+      }
+    ]
+  },
+  "standards": [
+    {
+      "number": "01",
+      "title": "Real Velvet Noir Stems",
+      "description": "Fresh black roses, black calla lilies, dark dahlias & oxblood blooms sourced to order."
+    },
+    {
+      "number": "02",
+      "title": "Zero Novelty or Fillers",
+      "description": "Editorial botanical craft—never artificial props, plastic accents, or cheap stock."
+    },
+    {
+      "number": "03",
+      "title": "Black & Gold Signature",
+      "description": "Bouquets hydrated in matte-black wrap and housed in our gold-sealed studio bag."
+    },
+    {
+      "number": "04",
+      "title": "Looked After Personally",
+      "description": "Led by Biljana & Sonja—share a mood and we handle every detail with care."
+    }
+  ],
+  "briefForm": {
+    "eyebrow": "Begin Your Commission",
+    "heading": "Submit a Gothic Floral Brief",
+    "intro": "Tell us what you are commissioning—Biljana and Sonja review every brief personally and reply within 24 to 48 hours.",
+    "successHeading": "Thank You — Your Gothic Brief Is With Us",
+    "successBody": "Biljana and Sonja have received your Gothic Wing commission brief and will confirm stem availability and timings within 24 to 48 hours.",
+    "typeLabel": "What Are You Commissioning? *",
+    "typeOptions": [
+      "Luxury Gothic Bouquet (From £120)",
+      "Gothic / Dark-Romantic Wedding",
+      "Dark-Botanical Venue / Brand Installation",
+      "Dark-Velvet / Alternative Sympathy Tribute"
+    ],
+    "budgetLabel": "Approximate Budget *",
+    "budgetOptions": [
+      "£120 – £175 (Signature Bouquet)",
+      "£180 – £245 (Statement Bouquet)",
+      "£250+ Grand Bouquet / Tribute",
+      "£1,500 – £3,500 Wedding / Event",
+      "£3,500+ Full-Scale Venue Styling"
+    ],
+    "dateLabel": "Preferred Date *",
+    "dateHint": "5–7 days for bouquets; 1+ month ideal for events (call us for urgent funerals)",
+    "postcodeLabel": "Delivery Postcode, Venue or Funeral Director *",
+    "postcodeHint": "Bouquets 12 miles from Romford; weddings, events & funerals across Essex & London",
+    "paletteLabel": "Palette & Aesthetic Notes *",
+    "palettePlaceholder": "e.g. Black roses & black calla lilies, crimson & blackened roses, moody plum, or black & ivory contrast...",
+    "photosLabel": "Inspiration Photos (Optional)",
+    "photosHint": "Up to 3 images (5MB each)",
+    "nameLabel": "Your Name *",
+    "emailLabel": "Email Address *",
+    "phoneLabel": "Mobile Number *",
+    "notesLabel": "Card Note, Ribbon Wording or Additional Details (Optional)",
+    "notesPlaceholder": "Any favourite blooms, venue details, or handwritten card message...",
+    "submitLabel": "Send My Gothic Brief",
+    "reassurancePrefix": "No payment is taken today. Once Biljana & Sonja confirm availability, we send your private payment link (Apple Pay, Shop Pay, or card). Need to speak directly? Call"
+  },
+  "faq": {
+    "eyebrow": "Good to Know",
+    "heading": "Gothic Floristry FAQs",
+    "items": [
+      {
+        "question": "Are your black roses and dark flowers real, fresh stems?",
+        "answer": "Yes—every gothic bouquet, installation, and tribute is crafted with fresh, luxury-grade stems sourced from specialist growers. We pair velvety black roses and sleek black calla lilies with deep burgundy, plum, and dark seasonal foliage—never artificial props or cheap fillers."
+      },
+      {
+        "question": "Where do you deliver gothic bouquets vs. weddings and installations?",
+        "answer": "Hand-tied gothic bouquets are hand-delivered personally within 12 miles of Romford (Romford, Brentwood, Chigwell, Hornchurch, Upminster, Loughton, Epping, and Wanstead) or collected by appointment. For gothic weddings, commercial installations, and sympathy tributes, we travel across wider Essex and Greater London."
+      },
+      {
+        "question": "Can I blend dark gothic stems with ivory, blush, or classic florals?",
+        "answer": "Yes. Because Sonja specialises in classic romantic blooms and Biljana leads our dark-editorial work, we frequently pair velvety black roses and oxblood tones with ivory garden roses, champagne hues, or soft candlelit greenery."
+      },
+      {
+        "question": "How much notice do you need?",
+        "answer": "We ask for 5 to 7 days’ notice for gothic bouquets so we can reserve rare dark stems directly from our growers. For weddings, we recommend 6 to 12 months ahead (2027 dates open), and 1+ month for installations. For urgent funeral tributes, please call 07712 707 849."
+      }
+    ]
+  }
+}

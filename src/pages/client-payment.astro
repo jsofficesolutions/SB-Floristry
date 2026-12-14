@@ -1,6 +1,10 @@
 ---
 export const prerender = false;
 
+Astro.response.headers.set('Cache-Control', 'no-store, private');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+
 import Layout from '../layouts/Layout.astro';
 import { shopifyFetch } from '../utils/shopify.js';
 import {

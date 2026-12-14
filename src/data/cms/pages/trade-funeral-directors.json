@@ -1,0 +1,216 @@
+{
+  "seo": {
+    "title": "White-Label Trade Funeral Florist Essex | SB Floristry",
+    "description": "Anonymous white-label overflow funeral floristry for independent funeral directors across RM & CM postcodes. Guaranteed pre-8:30am delivery & 48hr SOS.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/collection-sympathy.jpg"
+  },
+  "utilityBar": {
+    "notice": "Trade Channel • Reserved Strictly for Independent Funeral Directors (RM & CM Postcodes)",
+    "familyLink": {
+      "label": "Arranging flowers for a family service? Visit our Family Sympathy Page →",
+      "href": "/funerals/"
+    }
+  },
+  "hero": {
+    "image": {
+      "src": "/images/collection-sympathy.jpg",
+      "alt": "Unbranded luxury white-label funeral floral tribute on studio worktable",
+      "position": "50% 50%"
+    },
+    "eyebrow": "SB Floristry • White-Label Trade Supply",
+    "heading": "Anonymous White-Label Overflow Floristry for Independent Funeral Directors",
+    "subheading": "A reliable, completely unbranded trade partner protecting your branch capacity across Romford, Brentwood, Chelmsford, and the wider RM & CM postcodes when your primary florist reaches capacity or faces short-notice pressure.",
+    "primaryCta": {
+      "label": "Register for Trade Priority Access",
+      "href": "#trade-registration"
+    },
+    "sosLabel": "48-Hour Emergency SOS: Call 07712 707 849",
+    "guarantees": [
+      {
+        "title": "100% White-Label",
+        "description": "Zero logos, zero tags, zero retail presence."
+      },
+      {
+        "title": "0% Self-Promotion",
+        "description": "No care cards, QR codes, or brand markers ever enter your chapel."
+      },
+      {
+        "title": "Pre-8:30am Delivery",
+        "description": "Guaranteed early-morning chapel arrival ahead of service times."
+      },
+      {
+        "title": "48-Hour Emergency SOS",
+        "description": "Rapid-response studio capacity when urgent orders arise."
+      }
+    ]
+  },
+  "discretion": {
+    "eyebrow": "Protecting Your Client Relationships",
+    "heading": "Your Reputation Stays Front and Centre. We Stay Invisible.",
+    "paragraphs": [
+      "Many retail florists treat a funeral home delivery as a chance to advertise—slipping branded care cards into tributes, printing phone numbers on transit boxes, or arriving in sign-written vans.",
+      "We operate on a strict trade-only code. When you place an overflow commission with SB Floristry, every tribute leaves our Romford studio as an extension of your own funeral home. Your families never see our name, and your client relationship remains completely yours."
+    ],
+    "cards": [
+      {
+        "number": "01",
+        "title": "Unmarked Delivery Vehicles",
+        "description": "Every trade commission is delivered to your chapel of rest or branch office in a completely unmarked vehicle by our studio team—never a third-party courier or sign-written van."
+      },
+      {
+        "number": "02",
+        "title": "Zero Brand Markers or Care Cards",
+        "description": "All transit boxes, water wells, cellophane, and structural wraps are 100% plain and unbranded. We never attach business cards, promotional tags, or studio stickers."
+      },
+      {
+        "number": "03",
+        "title": "Your Cards Only",
+        "description": "We attach only your funeral home’s own branded sympathy cards—or leave cards completely blank and ready for your branch team to complete by hand."
+      }
+    ]
+  },
+  "tributes": {
+    "eyebrow": "Trade Craft & Quality",
+    "heading": "Tributes Built to Uphold Your Branch’s Standard",
+    "intro": "Overflow should never look like a fallback option. Mother-and-daughter florists Sonja Rajnovic and Biljana Stevens craft every trade piece personally using fresh, luxury-grade seasonal stems—never tired stock or thinly padded foam blocks.",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Double-Ended Coffin & Casket Sprays",
+        "description": "Full, balanced sprays built to your exact length and colour specification, conditioned thoroughly so blooms stay crisp from morning chapel placement through to the service.",
+        "image": {
+          "src": "/images/collection-sympathy.jpg",
+          "alt": "Unbranded double-ended coffin and casket floral spray",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "02",
+        "title": "Luxury Wreaths & Hearts",
+        "description": "Generous circular wreaths and heart tributes finished with dense, layered seasonal flowers and fresh foliage—available on traditional or natural moss bases.",
+        "image": {
+          "src": "/images/product-pure-elegance.jpg",
+          "alt": "Unbranded luxury funeral wreath and heart floral tribute",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "03",
+        "title": "Tied Sheaves, Posies & Sprays",
+        "description": "Cleanly finished hand-tied sheaves, family posies, and natural foam-free arrangements suitable for crematoriums, traditional burials, and woodland services.",
+        "image": {
+          "src": "/images/editorial/services-bouquets-romantic.jpg",
+          "alt": "Unbranded hand-tied sympathy sheaf and family posy",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "04",
+        "title": "Personalised Floral Lettering & Bespoke Shapes",
+        "description": "Neatly based floral tributes (such as MUM, DAD, or custom names) finished with crisp ribbon edging and seasonal floral sprays tailored to family colour requests.",
+        "image": {
+          "src": "/images/gallery-6.jpg",
+          "alt": "Bespoke personalised floral lettering and seasonal spray tribute",
+          "position": "50% 50%"
+        }
+      }
+    ]
+  },
+  "logistics": {
+    "eyebrow": "RM & CM Postcodes",
+    "heading": "Guaranteed Pre-8:30am Chapel Delivery Across Local Branches",
+    "intro": "Operating from our private Romford studio puts us minutes from the A12, A127, and M25—allowing punctual, stress-free early-morning runs to independent branches and chapels of rest before your funeral directors depart.",
+    "postcodesHeading": "Primary Trade Postcodes Covered:",
+    "postcodeRows": [
+      {
+        "label": "RM Postcodes:",
+        "detail": "Romford (RM1–RM7), Gidea Park, Hornchurch, Upminster, Rainham, and surrounding Havering branches (RM11–RM14)."
+      },
+      {
+        "label": "CM Postcodes:",
+        "detail": "Brentwood, Shenfield, Hutton, Ingatestone (CM13–CM15), Chelmsford (CM1–CM3), and neighbouring Essex branches."
+      }
+    ],
+    "termsHeading": "Reliable Trade Terms:",
+    "termRows": [
+      {
+        "label": "Pre-8:30am Arrival:",
+        "detail": "Guaranteed delivery before 8:30am on the morning of the service (or afternoon prior, by arrangement)."
+      },
+      {
+        "label": "No Minimum Volume:",
+        "detail": "Register once and use us strictly when you need overflow support—with zero monthly retainer or minimum order commitment."
+      },
+      {
+        "label": "Direct Studio Communication:",
+        "detail": "Speak directly with Biljana or Sonja for instant confirmation on stem availability, timings, and bespoke requests."
+      }
+    ]
+  },
+  "onboarding": {
+    "eyebrow": "Simple Setup",
+    "heading": "Three Steps to Protected Capacity",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Register for Trade Access",
+        "description": "Complete the short registration form below. We will verify your branch details and send our confidential Trade Rate Card within 24 hours."
+      },
+      {
+        "number": "02",
+        "title": "Place Overflow or 48-Hour SOS Orders",
+        "description": "Email or phone through your family’s brief, colour palette, and card wording whenever your primary florist is at capacity—including 48-hour emergency SOS requests."
+      },
+      {
+        "number": "03",
+        "title": "Discreet Pre-8:30am Delivery & Billing",
+        "description": "We deliver unbranded tributes directly to your chapel before 8:30am and issue straightforward trade invoices to your accounts team."
+      }
+    ]
+  },
+  "registrationForm": {
+    "eyebrow": "Trade Priority Access",
+    "heading": "Register Your Funeral Home or Activate 48-Hour SOS",
+    "introPrefix": "Register your branch below to receive our confidential Trade Rate Card and priority overflow line. For an urgent 48-hour SOS requirement, please call Biljana and Sonja directly on",
+    "successHeading": "Trade Registration Received",
+    "successBody": "Thank you. Sonja and Biljana have received your branch details and will verify and send your confidential Trade Rate Card within 24 hours. For urgent 48-hour SOS requests, please call 07712 707 849.",
+    "nameLabel": "Your Name & Role *",
+    "branchLabel": "Funeral Director / Branch Name *",
+    "emailLabel": "Direct Trade Email *",
+    "phoneLabel": "Direct Branch Telephone *",
+    "postcodesLabel": "Branch Postcode(s) *",
+    "postcodesPlaceholder": "e.g. RM1, RM2, CM14, CM1",
+    "typeLabel": "Enquiry Type *",
+    "typeOptions": [
+      "Register for Trade Priority Access & Rate Card",
+      "Activate 48-Hour Emergency SOS",
+      "Arrange a Brief Introductory Call"
+    ],
+    "notesLabel": "Notes or Urgent Order Details (Optional)",
+    "notesPlaceholder": "Share any typical tribute types, branch delivery preferences, or urgent service dates...",
+    "submitLabel": "Request Trade Priority Access",
+    "reassurance": "All branch enquiries and trade rate cards are handled in strict confidence."
+  },
+  "faq": {
+    "eyebrow": "Operational Details",
+    "heading": "Frequently Asked Trade Questions",
+    "items": [
+      {
+        "question": "Is there a minimum monthly spend or contract tie-in?",
+        "answer": "No. Once your branch is registered, you can call on SB Floristry strictly as needed—whether for a single busy week, seasonal spikes, or urgent 48-hour overflow."
+      },
+      {
+        "question": "How does the 48-Hour Emergency SOS work?",
+        "answer": "If a primary supplier lets you down or a family adds a last-minute tribute, call us directly on 07712 707 849. We confirm immediately whether we can fulfil the brief from our wholesale network and guarantee pre-8:30am delivery on the morning of the service."
+      },
+      {
+        "question": "Will your name or logo appear anywhere on the flowers or paperwork?",
+        "answer": "Never. All wraps, boxes, water wells, and delivery vehicles are completely unbranded. Invoices are sent directly to your branch accounts email—never placed inside the delivery."
+      },
+      {
+        "question": "Can we supply our own branded sympathy cards for you to use?",
+        "answer": "Yes. Registered partner branches can leave a stack of branded sympathy cards with our studio, or we can leave cards blank for your staff to write on arrival."
+      }
+    ]
+  }
+}

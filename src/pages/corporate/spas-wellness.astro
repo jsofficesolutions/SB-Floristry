@@ -1,52 +1,68 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import c from '../../data/cms/pages/corporate-spas.json';
+import siteData from '../../data/cms/global/site.json';
+import { cmsText, cmsImage, cmsLink } from '../../utils/cmsAttrs';
 ---
 
 <Layout
-  title="Luxury Spa & Wellness Florist Essex & London | SB Floristry"
-  description="Calm, humidity-resilient weekly flowers for luxury spas, clinics, salons, and wellness retreats in Essex & London. Request a floral proposal."
+  title={c.seo.title}
+  description={c.seo.description}
+  ogImage={c.seo.ogImage}
 >
   <!-- Section 1: Hero -->
-  <!-- Studio Image Slot: Soft natural-light photograph of clean-lined white phalaenopsis orchids and eucalyptus in a matte stoneware vessel on a travertine spa desk -->
   <section class="relative min-h-[72vh] flex items-center overflow-hidden bg-sb-linen text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="absolute inset-0">
       <img
-        src="/images/collection-signature.jpg"
-        alt="Calm minimalist floral design for luxury spas and wellness clinics"
+        src={c.hero.image.src}
+        alt={c.hero.image.alt}
         class="w-full h-full object-cover opacity-25"
         loading="eager"
+        style={`object-position: ${c.hero.image.position || '50% 50%'};`}
+        {...cmsImage('pages/corporate-spas', 'hero.image', 'Spas Hero Background')}
       />
       <div class="absolute inset-0 bg-gradient-to-b from-sb-alabaster/90 via-sb-linen/85 to-sb-alabaster"></div>
     </div>
 
     <div class="relative z-10 container mx-auto px-6 py-24 max-w-5xl text-center">
       <nav aria-label="Breadcrumb" class="text-[10px] tracking-luxury uppercase font-bold text-gray-500 mb-6 flex justify-center items-center gap-2">
-        <a href="/corporate/" class="hover:text-sb-gold-brushed transition-colors">Corporate &amp; Hospitality</a>
+        <a href={c.hero.breadcrumbParent.href} class="hover:text-sb-gold-brushed transition-colors" {...cmsLink('pages/corporate-spas', 'hero.breadcrumbParent', 'Breadcrumb Parent')}>{c.hero.breadcrumbParent.label}</a>
         <span>/</span>
-        <span class="text-sb-charcoal">Spas &amp; Wellness</span>
+        <span class="text-sb-charcoal" {...cmsText('pages/corporate-spas', 'hero.breadcrumbCurrent', 'Breadcrumb Current')}>{c.hero.breadcrumbCurrent}</span>
       </nav>
 
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
-        Spas, Aesthetic Clinics &amp; Luxury Salons &bull; Essex &amp; London
+      <span
+        class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block"
+        {...cmsText('pages/corporate-spas', 'hero.eyebrow', 'Hero Eyebrow')}
+      >
+        {c.hero.eyebrow}
       </span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-charcoal leading-[1.08] mb-8">
-        Calm, Minimalist Floral Design for Spas and Wellness Spaces
+      <h1
+        class="font-serif text-4xl sm:text-5xl md:text-7xl font-normal text-sb-charcoal leading-[1.08] mb-8"
+        {...cmsText('pages/corporate-spas', 'hero.heading', 'Hero Headline')}
+      >
+        {c.hero.heading}
       </h1>
-      <p class="text-base md:text-xl text-[#2A2A2A] font-normal leading-relaxed max-w-3xl mx-auto mb-10">
-        Pared-back, humidity-resilient weekly flowers and botanical styling for luxury spas, wellness retreats, aesthetic clinics, and salons across Essex and London—delivered quietly before your first appointment.
+      <p
+        class="text-base md:text-xl text-[#2A2A2A] font-normal leading-relaxed max-w-3xl mx-auto mb-10"
+        {...cmsText('pages/corporate-spas', 'hero.subheading', 'Hero Subheading')}
+      >
+        {c.hero.subheading}
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
         <a
-          href="/contact/?service=spas-wellness"
+          href={c.hero.primaryCta.href}
           class="bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-10 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          {...cmsLink('pages/corporate-spas', 'hero.primaryCta', 'Hero Primary CTA')}
         >
-          Request a Sensory Floral Proposal
+          {c.hero.primaryCta.label}
         </a>
         <a
-          href="#wellness-spaces"
+          href={c.hero.secondaryCta.href}
           class="text-xs uppercase tracking-luxury font-bold text-sb-charcoal border-b border-sb-gold-brushed pb-1 hover:text-sb-gold-brushed transition-colors"
+          {...cmsLink('pages/corporate-spas', 'hero.secondaryCta', 'Hero Secondary Link')}
         >
-          See How We Style Wellness Spaces &darr;
+          {c.hero.secondaryCta.label}
         </a>
       </div>
     </div>
@@ -56,183 +72,136 @@ import Layout from '../../layouts/Layout.astro';
   <section class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Practical Botanical Craft
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/corporate-spas', 'reality.eyebrow', 'Reality Eyebrow')}
+        >
+          {c.reality.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6">
-          Built for Humidity, Clean Lines, and Sensitive Spaces
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6"
+          {...cmsText('pages/corporate-spas', 'reality.heading', 'Reality Heading')}
+        >
+          {c.reality.heading}
         </h2>
         <div class="space-y-5 text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
-          <p>
-            Wellness spaces place completely different demands on cut flowers than a standard reception or retail shop. Heavy, overly perfumed stems can clash with treatment oils, dusty pollen creates mess on pale stone counters, and delicate blooms wilt rapidly near heated pools or warm treatment rooms.
-          </p>
-          <p>
-            At SB Floristry, we style spas, private aesthetic clinics, and luxury salons across Essex and London with calm, uncluttered botanical arrangements chosen specifically for your climate. Using sculptural, long-lasting stems—such as white orchids, sleek calla lilies, waxy anthuriums, and fragrant eucalyptus—we keep your interiors looking fresh, serene, and unhurried from Monday through Sunday.
-          </p>
+          {c.reality.paragraphs.map((para, idx) => (
+            <p {...cmsText('pages/corporate-spas', `reality.paragraphs.${idx}`, `Reality Paragraph ${idx + 1}`)}>
+              {para}
+            </p>
+          ))}
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="bg-white border border-sb-charcoal/10 p-7 reveal">
-          <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Humidity-Resilient Stems</h3>
-          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
-            Varieties selected to hold their crisp structure in warm reception lounges and thermal suites.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 80ms;">
-          <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Scent- &amp; Pollen-Conscious</h3>
-          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
-            Clean, low-pollen blooms that never overpower your chosen essential oils or treatment rooms.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 160ms;">
-          <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Quiet Pre-Opening Swaps</h3>
-          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
-            Fresh arrangements delivered and changed over before your first client walks in.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style="transition-delay: 240ms;">
-          <h3 class="font-serif text-xl text-sb-charcoal font-light mb-3">Vessel Loan &amp; Simple Billing</h3>
-          <p class="text-sm text-[#2A2A2A] font-normal leading-relaxed">
-            Tactile stone, ceramic, or glass vessels included on rotation with clear monthly invoicing.
-          </p>
-        </div>
+        {c.reality.pillars.map((pillar, idx) => (
+          <div class="bg-white border border-sb-charcoal/10 p-7 reveal" style={idx > 0 ? `transition-delay: ${idx * 80}ms;` : undefined}>
+            <h3
+              class="font-serif text-xl text-sb-charcoal font-light mb-3"
+              {...cmsText('pages/corporate-spas', `reality.pillars.${idx}.title`, `Pillar ${idx + 1} Title`)}
+            >{pillar.title}</h3>
+            <p
+              class="text-sm text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/corporate-spas', `reality.pillars.${idx}.description`, `Pillar ${idx + 1} Description`)}
+            >
+              {pillar.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Section 3: Spaces We Dress (4 Core Applications) -->
+  <!-- Section 3: Spaces We Dress -->
   <section id="wellness-spaces" class="py-24 bg-white text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Where We Style
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/corporate-spas', 'spaces.eyebrow', 'Spaces Eyebrow')}
+        >
+          {c.spaces.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
-          Pared-Back Detail Across Every Touchpoint
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light"
+          {...cmsText('pages/corporate-spas', 'spaces.heading', 'Spaces Heading')}
+        >
+          {c.spaces.heading}
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
-          <!-- Studio Image Slot: Calm minimalist spa reception floral arrangement -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/collection-signature.jpg"
-              alt="Calm minimalist floral display on a spa reception desk"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Reception Desks &amp; Waiting Lounges</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Welcoming, architectural focal pieces for spa receptions, aesthetic clinics in Chigwell and Brentwood, and luxury hair or beauty salons. Designed to calm the eye the moment clients arrive without crowding your desk space.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
-          <!-- Studio Image Slot: Single-stem orchid or eucalyptus bud vase in a serene treatment suite -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/product-pure-elegance.jpg"
-              alt="Minimalist white blooms and botanical accents for treatment suites"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Treatment Suites &amp; Consultation Rooms</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Quiet, low-profile bud vases and minimalist single-stem studies—such as a single arching orchid or crisp eucalyptus sprig—that soften clinical surfaces while keeping rooms serene and completely uncluttered.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
-          <!-- Studio Image Slot: Humidity-resilient foliage and stone-vessel arrangement for thermal lounge -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/product-wild-meadow.jpg"
-              alt="Humidity-resilient botanical foliage for thermal and relaxation lounges"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Poolside, Hydrotherapy &amp; Relaxation Lounges</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Moisture-tolerant botanical displays, glossy structural foliage, and stone-vessel arrangements selected to thrive in warm, humid air without drooping mid-week.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
-          <!-- Studio Image Slot: Botanical installation for a wellness clinic launch or press preview -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/gallery-4.jpg"
-              alt="Botanical floral installation for a wellness clinic launch or press preview"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">04</span>
-            <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Clinic Launches, Press Previews &amp; Wellness Evenings</h3>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Opening a new treatment wing, hosting a skincare brand preview, or welcoming VIP members for an evening event? We provide one-off botanical installations, table accents, and luxury gifting tailored to your brand palette.
-            </p>
-          </div>
-        </article>
+        {c.spaces.cards.map((card, idx) => (
+          <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style={idx % 2 === 1 ? 'transition-delay: 80ms;' : undefined}>
+            <div class="aspect-[16/10] overflow-hidden reveal-image">
+              <img
+                src={card.image.src}
+                alt={card.image.alt}
+                class="w-full h-full object-cover"
+                loading="lazy"
+                style={`object-position: ${card.image.position || '50% 50%'};`}
+                {...cmsImage('pages/corporate-spas', `spaces.cards.${idx}.image`, `${card.title} Image`)}
+              />
+            </div>
+            <div class="p-8 md:p-10">
+              <span
+                class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+                {...cmsText('pages/corporate-spas', `spaces.cards.${idx}.number`, `Space ${idx + 1} Number`)}
+              >{card.number}</span>
+              <h3
+                class="font-serif text-2xl text-sb-charcoal font-light mb-4"
+                {...cmsText('pages/corporate-spas', `spaces.cards.${idx}.title`, `Space ${idx + 1} Title`)}
+              >{card.title}</h3>
+              <p
+                class="text-[#2A2A2A] font-normal leading-relaxed"
+                {...cmsText('pages/corporate-spas', `spaces.cards.${idx}.description`, `Space ${idx + 1} Description`)}
+              >
+                {card.description}
+              </p>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- Section 4: How Weekly Care Works -->
-  <!-- Pre-Launch Note: Indicative weekly starting rate reflects 2026/27 benchmarks -->
   <section class="py-24 bg-sb-linen text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Account Mechanics
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/corporate-spas', 'mechanics.eyebrow', 'Mechanics Eyebrow')}
+        >
+          {c.mechanics.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light">
-          Consistent Freshness, Zero Extra Admin
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light"
+          {...cmsText('pages/corporate-spas', 'mechanics.heading', 'Mechanics Heading')}
+        >
+          {c.mechanics.heading}
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">On-Site Walkthrough</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            We visit your spa, clinic, or salon to check room temperatures, natural light, and surface finishes—discussing whether you prefer purely unscented minimalism or subtle natural herbs like rosemary and eucalyptus.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 100ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Tailored Weekly Proposal</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            We send a clear proposal covering vessel finishes, stem styles, placement points, and monthly pricing (weekly accounts start from £100 per week).
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 200ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">Quiet Weekly Rotations</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Each week, we arrive at your agreed quiet window, swap your vessels cleanly, and leave zero petals or water marks behind.
-          </p>
-        </div>
+        {c.mechanics.steps.map((step, idx) => (
+          <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}>
+            <span
+              class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+              {...cmsText('pages/corporate-spas', `mechanics.steps.${idx}.number`, `Step ${idx + 1} Number`)}
+            >{step.number}</span>
+            <h3
+              class="font-serif text-2xl text-sb-charcoal font-light mb-3"
+              {...cmsText('pages/corporate-spas', `mechanics.steps.${idx}.title`, `Step ${idx + 1} Title`)}
+            >{step.title}</h3>
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/corporate-spas', `mechanics.steps.${idx}.description`, `Step ${idx + 1} Description`)}
+            >
+              {step.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -240,23 +209,36 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Section 5: Coverage & Related Commercial Services -->
   <section class="py-20 bg-white text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        Essex &amp; Greater London
+      <span
+        class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/corporate-spas', 'coverage.eyebrow', 'Coverage Eyebrow')}
+      >
+        {c.coverage.eyebrow}
       </span>
-      <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-5">
-        Serving Local Clinics, Salons &amp; London Retreats
+      <h2
+        class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-5"
+        {...cmsText('pages/corporate-spas', 'coverage.heading', 'Coverage Heading')}
+      >
+        {c.coverage.heading}
       </h2>
-      <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed mb-10">
-        From our Romford design studio, we care for weekly wellness accounts across Romford, Brentwood, Chigwell, Chelmsford, Epping, Loughton, Canary Wharf, and Central London.
+      <p
+        class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed mb-10"
+        {...cmsText('pages/corporate-spas', 'coverage.body', 'Coverage Text')}
+      >
+        {c.coverage.body}
       </p>
 
       <div class="space-y-3 text-sm text-[#2A2A2A] font-normal">
-        <p>
-          Managing a hotel spa alongside guest lobbies and dining rooms? <a href="/corporate/hotels-boutiques/" class="text-sb-charcoal font-bold border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">Explore Hotels &amp; Boutiques &rarr;</a>
-        </p>
-        <p>
-          Planning a brand launch, skincare preview, or VIP stem bar? <a href="/corporate/events/" class="text-sb-charcoal font-bold border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors">Explore Corporate Events, PR &amp; Stem Bars &rarr;</a>
-        </p>
+        {c.coverage.crossLinks.map((item, idx) => (
+          <p>
+            <span {...cmsText('pages/corporate-spas', `coverage.crossLinks.${idx}.prefix`, `Cross-Link ${idx + 1} Text`)}>{item.prefix}</span>{' '}
+            <a
+              href={item.link.href}
+              class="text-sb-charcoal font-bold border-b border-sb-gold-brushed pb-0.5 hover:text-sb-gold-brushed transition-colors"
+              {...cmsLink('pages/corporate-spas', `coverage.crossLinks.${idx}.link`, `Cross-Link ${idx + 1} Anchor`)}
+            >{item.link.label}</a>
+          </p>
+        ))}
       </div>
     </div>
   </section>
@@ -264,23 +246,36 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Section 6: Closing Consultation Band -->
   <section class="py-24 bg-sb-obsidian text-sb-alabaster border-t border-sb-gold-brushed/25">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        Begin Your Account
+      <span
+        class="text-[#C9A962] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/corporate-spas', 'closingCta.eyebrow', 'Closing Eyebrow')}
+      >
+        {c.closingCta.eyebrow}
       </span>
-      <h2 class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6">
-        Request a Sensory Floral Proposal
+      <h2
+        class="font-serif text-3xl md:text-5xl text-sb-alabaster font-light mb-6"
+        {...cmsText('pages/corporate-spas', 'closingCta.heading', 'Closing Heading')}
+      >
+        {c.closingCta.heading}
       </h2>
-      <p class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
-        Invite Biljana and Sonja to walk your spa, clinic, or salon—or share photos of your reception and treatment rooms for an initial weekly guide. We respond to all commercial enquiries within 24 to 48 hours.
+      <p
+        class="text-[#E8E4DC] font-light text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10"
+        {...cmsText('pages/corporate-spas', 'closingCta.body', 'Closing Body')}
+      >
+        {c.closingCta.body}
       </p>
       <a
-        href="/contact/?service=spas-wellness"
+        href={c.closingCta.cta.href}
         class="inline-block bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-alabaster px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300 mb-8"
+        {...cmsLink('pages/corporate-spas', 'closingCta.cta', 'Closing CTA Button')}
       >
-        Request a Sensory Floral Proposal
+        {c.closingCta.cta.label}
       </a>
       <p class="text-sm text-[#E8E4DC] font-light">
-        Prefer to speak directly? Call <a href="tel:07712707849" class="text-sb-gold-brushed hover:underline">07712 707 849</a> or email <a href="mailto:info@sbfloristry.co.uk" class="text-sb-gold-brushed hover:underline">info@sbfloristry.co.uk</a>.
+        <span {...cmsText('pages/corporate-spas', 'closingCta.directPrefix', 'Direct Prefix')}>{c.closingCta.directPrefix}</span>{' '}
+        <a href={siteData.contact.phoneHref} class="text-sb-gold-brushed hover:underline">{siteData.contact.phoneDisplay}</a>{' '}
+        <span {...cmsText('pages/corporate-spas', 'closingCta.directMiddle', 'Direct Middle')}>{c.closingCta.directMiddle}</span>{' '}
+        <a href={`mailto:${siteData.contact.email}`} class="text-sb-gold-brushed hover:underline">{siteData.contact.email}</a>.
       </p>
     </div>
   </section>

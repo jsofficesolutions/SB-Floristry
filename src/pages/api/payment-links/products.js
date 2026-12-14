@@ -1,8 +1,12 @@
 export const prerender = false;
 
+import { cmsJsonResponse, requireStudioApiAuth } from '../../../utils/cmsApi';
 import { getRuntimeEnv } from '../../../utils/paymentToken.js';
 
-export async function GET({ locals }) {
+export async function GET({ request, locals }) {
+  const { errorResponse } = await requireStudioApiAuth(request, locals);
+  if (errorResponse) return errorResponse;
+
   const env = getRuntimeEnv(locals);
   const domain = env.PUBLIC_SHOPIFY_DOMAIN || 'sb-floristry.myshopify.com';
   const storefrontToken =
@@ -42,9 +46,9 @@ export async function GET({ locals }) {
     });
 
     if (!response.ok) {
-      return new Response(
-        JSON.stringify({ error: `Shopify Storefront API returned HTTP ${response.status}` }),
-        { status: 502, headers: { 'Content-Type': 'application/json' } }
+      return cmsJsonResponse(
+        { error: `Shopify Storefront API returned HTTP ${response.status}` },
+        502
       );
     }
 
@@ -74,14 +78,11 @@ export async function GET({ locals }) {
       }
     }
 
-    return new Response(JSON.stringify({ products }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return cmsJsonResponse({ products }, 200);
   } catch (err) {
-    return new Response(
-      JSON.stringify({ error: `Unable to fetch Shopify products: ${err.message}` }),
-      { status: 502, headers: { 'Content-Type': 'application/json' } }
+    return cmsJsonResponse(
+      { error: `Unable to fetch Shopify products: ${err.message}` },
+      502
     );
   }
 }

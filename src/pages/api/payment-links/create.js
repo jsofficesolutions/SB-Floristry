@@ -1,5 +1,6 @@
 export const prerender = false;
 
+import { cmsJsonResponse, requireStudioApiAuth } from '../../../utils/cmsApi';
 import {
   buildShortClientUrl,
   getPaymentSecret,
@@ -8,6 +9,7 @@ import {
   isAllowedCheckoutUrl,
   signDraftOrderLink,
   signPaymentToken,
+  timingSafeEqualStrings,
 } from '../../../utils/paymentToken.js';
 import { createShopifyDraftOrder } from '../../../utils/shopifyAdmin.js';
 
@@ -23,10 +25,7 @@ const VALID_COMMISSION_KEYS = new Set([
 const VALID_PAYMENT_MODES = new Set(['autoDraft', 'manualUrl', 'storefrontCart']);
 
 function jsonResponse(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  });
+  return cmsJsonResponse(data, status);
 }
 
 function cleanText(value, maxLength) {
@@ -41,6 +40,9 @@ function generateDefaultRef() {
 }
 
 export async function POST({ request, locals }) {
+  const { errorResponse } = await requireStudioApiAuth(request, locals);
+  if (errorResponse) return errorResponse;
+
   const { passcode: studioPasscode, isDevFallback: passcodeIsDev } = getStudioPasscode(locals);
   const { secret: paymentSecret, isDevFallback: secretIsDev } = getPaymentSecret(locals);
 
@@ -68,7 +70,7 @@ export async function POST({ request, locals }) {
       ? body.passcode.trim()
       : bearerPasscode;
 
-  if (!providedPasscode || providedPasscode !== studioPasscode) {
+  if (!(await timingSafeEqualStrings(providedPasscode, studioPasscode))) {
     return jsonResponse({ error: 'Invalid studio passcode.' }, 401);
   }
 

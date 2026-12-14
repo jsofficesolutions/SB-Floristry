@@ -1,0 +1,221 @@
+{
+  "brand": {
+    "name": "SB Floristry",
+    "shortName": "SB Floristry",
+    "tagline": "Luxury Floral Design Studio, Essex & London",
+    "logo": {
+      "src": "/images/logo.png",
+      "alt": "SB Floristry — Luxury Floral Design Studio, Essex & London"
+    },
+    "defaultOgImage": "https://www.sbfloristry.co.uk/images/hero.jpg"
+  },
+  "contact": {
+    "studioLocation": "Private Studio: Romford, Essex (By Appointment)",
+    "phoneDisplay": "07712 707 849",
+    "phoneHref": "tel:07712707849",
+    "telephoneInternational": "+447712707849",
+    "email": "info@sbfloristry.co.uk",
+    "hours": "Hours: Mon–Fri 9am–5pm | Sat 9am–2pm",
+    "social": [
+      {
+        "platform": "Instagram",
+        "label": "SB Floristry on Instagram",
+        "href": "https://www.instagram.com/sb.floristry/",
+        "iconClass": "fab fa-instagram text-lg"
+      },
+      {
+        "platform": "TikTok",
+        "label": "SB Floristry on TikTok",
+        "href": "https://www.tiktok.com/",
+        "iconClass": "fab fa-tiktok text-lg"
+      },
+      {
+        "platform": "Pinterest",
+        "label": "SB Floristry on Pinterest",
+        "href": "https://www.pinterest.co.uk/",
+        "iconClass": "fab fa-pinterest-p text-lg"
+      }
+    ]
+  },
+  "schema": {
+    "description": "Mother-and-daughter luxury floral design studio in Romford, Essex, crafting bespoke bouquets, wedding installations, corporate florals, gothic botanical designs, and dignified sympathy tributes across Essex and Greater London.",
+    "areaServed": [
+      "Romford",
+      "Brentwood",
+      "Chigwell",
+      "Chelmsford",
+      "Epping",
+      "Gidea Park",
+      "Upminster",
+      "Hornchurch",
+      "Loughton",
+      "Essex",
+      "Greater London"
+    ],
+    "priceRange": "£££"
+  },
+  "enquiryDefaults": {
+    "successHeading": "Thank You — Your Enquiry Is With Us",
+    "successBody": "Your message has reached Sonja and Biljana at our Romford studio. We read every enquiry personally and will reply within 24 to 48 hours. If your enquiry is urgent—particularly regarding a funeral tribute—please call us directly on 07712 707 849.",
+    "errorFallback": "There was an issue sending your enquiry. Please call 07712 707 849 or email info@sbfloristry.co.uk."
+  },
+  "header": {
+    "servicesLabel": "Services",
+    "servicesItems": [
+      {
+        "key": "weddings",
+        "label": "Weddings & Events",
+        "subtitle": "Venue installations & 2027 bookings",
+        "href": "/weddings-events/",
+        "previewCaption": "Weddings & Events",
+        "previewImage": {
+          "src": "/images/editorial/services-weddings-hero.jpg",
+          "alt": "Weddings & Private Events floral styling by SB Floristry"
+        },
+        "highlightGold": false
+      },
+      {
+        "key": "bouquets",
+        "label": "Bespoke Bouquets",
+        "subtitle": "Hand-delivered in black & gold, from £120",
+        "href": "/bespoke-bouquets/",
+        "previewCaption": "Signature Black & Gold",
+        "previewImage": {
+          "src": "/images/editorial/services-bouquets-hero.jpg",
+          "alt": "SB Floristry signature black and gold bespoke bouquet"
+        },
+        "highlightGold": false
+      },
+      {
+        "key": "funerals",
+        "label": "Funerals & Sympathy",
+        "subtitle": "Dignified, nature-led tributes",
+        "href": "/funerals/",
+        "previewCaption": "Sympathy Tributes",
+        "previewImage": {
+          "src": "/images/collection-sympathy.jpg",
+          "alt": "Dignified sympathy floral tributes by SB Floristry"
+        },
+        "highlightGold": false
+      },
+      {
+        "key": "edits",
+        "label": "The Atelier Edits",
+        "subtitle": "Curated seasonal & noir collections",
+        "href": "/edits/",
+        "previewCaption": "The Atelier Edits",
+        "previewImage": {
+          "src": "/images/editorial/gothic-bouquet-portrait.jpg",
+          "alt": "The Atelier Edits dark botanical design"
+        },
+        "highlightGold": true
+      }
+    ],
+    "gothicLabel": "The Gothic Wing",
+    "gothicHref": "/edits/gothic/",
+    "gothicItems": [
+      {
+        "label": "Gothic Wing Overview",
+        "subtitle": "Black rose & dark-botanical floristry",
+        "href": "/edits/gothic/",
+        "highlightGold": true
+      },
+      {
+        "label": "Gothic & Black-Rose Bouquets",
+        "subtitle": "Hand-delivered in black & gold, from £120",
+        "href": "/edits/gothic/bouquets/",
+        "highlightGold": false
+      },
+      {
+        "label": "Gothic & Dark-Romantic Weddings",
+        "subtitle": "Bridal bouquets, arches & 2027 venues",
+        "href": "/edits/gothic/weddings/",
+        "highlightGold": false
+      },
+      {
+        "label": "Dark Venue & Brand Installations",
+        "subtitle": "Hotels, launches & seasonal statements",
+        "href": "/edits/gothic/installations/",
+        "highlightGold": false
+      },
+      {
+        "label": "Dark-Velvet & Alternative Sympathy",
+        "subtitle": "Dignified non-pastel farewell tributes",
+        "href": "/edits/gothic/sympathy/",
+        "highlightGold": false
+      }
+    ],
+    "corporateLabel": "Corporate",
+    "corporateHref": "/corporate/",
+    "corporateItems": [
+      {
+        "label": "Commercial Overview",
+        "subtitle": "Bespoke floral contracts across Essex & London",
+        "href": "/corporate/",
+        "highlightGold": true
+      },
+      {
+        "label": "Hotels & Boutiques",
+        "subtitle": "Weekly reception & suite rotations",
+        "href": "/corporate/hotels-boutiques/",
+        "highlightGold": false
+      },
+      {
+        "label": "Spas & Wellness",
+        "subtitle": "Calm, botanical sanctuary styling",
+        "href": "/corporate/spas-wellness/",
+        "highlightGold": false
+      },
+      {
+        "label": "Events, PR & Stem Bars",
+        "subtitle": "Brand launches & luxury installations",
+        "href": "/corporate/events/",
+        "highlightGold": false
+      }
+    ],
+    "storyLink": {
+      "label": "Our Story",
+      "href": "/our-story/"
+    },
+    "ctaButton": {
+      "label": "Enquire",
+      "href": "/contact/"
+    }
+  },
+  "footer": {
+    "aboutText": "Mother-and-daughter luxury floral design studio based in Romford, crafting bespoke bouquets, wedding installations, corporate florals, and dignified sympathy tributes across Essex and London.",
+    "privateHeading": "Private & Editorial",
+    "privateLinks": [
+      { "label": "Weddings & Events", "href": "/weddings-events/" },
+      { "label": "Custom Bespoke Bouquets", "href": "/bespoke-bouquets/" },
+      { "label": "The Gothic Wing — Dark Florals", "href": "/edits/gothic/" },
+      { "label": "Gothic & Black-Rose Bouquets", "href": "/edits/gothic/bouquets/" },
+      { "label": "Gothic & Dark Weddings", "href": "/edits/gothic/weddings/" },
+      { "label": "The Atelier Edits", "href": "/edits/" },
+      { "label": "Funerals & Sympathy", "href": "/funerals/" }
+    ],
+    "commercialHeading": "Commercial & Trade",
+    "commercialLinks": [
+      { "label": "Corporate & Hospitality", "href": "/corporate/" },
+      { "label": "Hotels & Boutiques", "href": "/corporate/hotels-boutiques/" },
+      { "label": "Spas & Wellness", "href": "/corporate/spas-wellness/" },
+      { "label": "Events, PR & Stem Bars", "href": "/corporate/events/" }
+    ],
+    "tradeLink": {
+      "label": "Trade: Funeral Directors (RM & CM)",
+      "href": "/trade/funeral-directors/"
+    },
+    "studioHeading": "Studio & Legal",
+    "studioLinks": [
+      { "label": "Our Story", "href": "/our-story/" },
+      { "label": "Enquire & Consultations", "href": "/contact/" },
+      { "label": "Privacy Policy", "href": "/privacy-policy/" },
+      { "label": "Terms & Commissions", "href": "/terms/" }
+    ],
+    "copyrightSuffix": "SB Floristry. All rights reserved. Romford, Essex.",
+    "bottomLinks": [
+      { "label": "Privacy Policy", "href": "/privacy-policy/" },
+      { "label": "Terms & Commissions", "href": "/terms/" }
+    ]
+  }
+}

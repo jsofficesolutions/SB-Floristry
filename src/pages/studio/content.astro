@@ -1,0 +1,2303 @@
+---
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+import { verifyStudioAuth } from '../../utils/studioAuth';
+import { getStorageConfig } from '../../utils/cmsStorage';
+import siteData from '../../data/cms/global/site.json';
+import locationsData from '../../data/cms/pages/locations.json';
+
+const auth = await verifyStudioAuth(Astro.request, Astro.locals);
+const storage = getStorageConfig(Astro.locals);
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+
+if (!auth.authenticated) {
+  Astro.response.status = auth.status;
+}
+
+const routeSuggestions = [
+  '/',
+  '/bespoke-bouquets/',
+  '/weddings-events/',
+  '/funerals/',
+  '/our-story/',
+  '/contact/',
+  '/corporate/',
+  '/corporate/hotels-boutiques/',
+  '/corporate/spas-wellness/',
+  '/corporate/events/',
+  '/trade/funeral-directors/',
+  '/edits/',
+  '/edits/gothic/',
+  '/edits/gothic/bouquets/',
+  '/edits/gothic/weddings/',
+  '/edits/gothic/installations/',
+  '/edits/gothic/sympathy/',
+  ...locationsData.towns.map((t) => `/locations/${t.slug}/`),
+  '/privacy-policy/',
+  '/terms/',
+];
+
+const visualPageOptions = [
+  { route: '/', label: 'Homepage', docId: 'pages/home' },
+  { route: '/bespoke-bouquets/', label: 'Bespoke Bouquets', docId: 'pages/bespoke-bouquets' },
+  { route: '/weddings-events/', label: 'Weddings & Events', docId: 'pages/weddings-events' },
+  { route: '/funerals/', label: 'Funerals & Sympathy', docId: 'pages/funerals' },
+  { route: '/our-story/', label: 'Our Story', docId: 'pages/our-story' },
+  { route: '/contact/', label: 'Contact & Enquiries', docId: 'pages/contact' },
+  { route: '/corporate/', label: 'Corporate & Hospitality', docId: 'pages/corporate-index' },
+  { route: '/corporate/hotels-boutiques/', label: 'Corporate: Hotels & Boutiques', docId: 'pages/corporate-hotels' },
+  { route: '/corporate/spas-wellness/', label: 'Corporate: Spas & Wellness', docId: 'pages/corporate-spas' },
+  { route: '/corporate/events/', label: 'Corporate: Events & Stem Bars', docId: 'pages/corporate-events' },
+  { route: '/trade/funeral-directors/', label: 'Trade: Funeral Directors', docId: 'pages/trade-funeral-directors' },
+  { route: '/edits/', label: 'The Atelier Edits', docId: 'pages/edits-index' },
+  { route: '/edits/gothic/', label: 'The Gothic Wing Hub', docId: 'pages/gothic-index' },
+  { route: '/edits/gothic/bouquets/', label: 'Gothic Bouquets', docId: 'pages/gothic-bouquets' },
+  { route: '/edits/gothic/weddings/', label: 'Gothic Weddings', docId: 'pages/gothic-weddings' },
+  { route: '/edits/gothic/installations/', label: 'Gothic Installations', docId: 'pages/gothic-installations' },
+  { route: '/edits/gothic/sympathy/', label: 'Gothic Sympathy', docId: 'pages/gothic-sympathy' },
+  ...locationsData.towns.map((t) => ({
+    route: `/locations/${t.slug}/`,
+    label: `Location: ${t.town}`,
+    docId: 'pages/locations',
+  })),
+  { route: '/privacy-policy/', label: 'Privacy Policy', docId: 'pages/privacy-policy' },
+  { route: '/terms/', label: 'Terms & Commission Policies', docId: 'pages/terms' },
+];
+---
+
+<Layout
+  title="Website Content & Photo Manager | SB Floristry Studio"
+  description="Internal SB Floristry visual content and photo management studio."
+  robots="noindex, nofollow"
+  minimalChrome={true}
+  disableViewTransitions={true}
+>
+  <style is:global>
+    #cms-studio-app {
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #cms-studio-logo {
+      height: 2rem;
+      width: auto;
+      object-fit: contain;
+    }
+    #cms-frame-viewport {
+      flex: 1 1 0%;
+      min-width: 0;
+      min-height: 0;
+    }
+    #cms-inspector-aside {
+      width: 100%;
+      min-height: 0;
+    }
+    @media (min-width: 640px) {
+      #cms-inspector-aside {
+        width: 390px;
+        flex-shrink: 0;
+      }
+    }
+    #cms-inspector-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(13, 13, 13, 0.72);
+      backdrop-filter: blur(3px);
+    }
+    .cms-focal-dot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 2px solid #FFFFFF;
+      background: #D4AF37;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+  </style>
+
+  {!auth.authenticated ? (
+    <section class="min-h-screen bg-sb-alabaster text-sb-charcoal flex items-center justify-center p-6">
+      <div class="bg-white border border-sb-charcoal/15 p-10 max-w-lg text-center shadow-sm">
+        <img
+          src={siteData.brand.logo.src}
+          alt={siteData.brand.logo.alt}
+          class="h-12 mx-auto mb-6 object-contain bg-sb-obsidian px-3 py-1.5"
+        />
+        <span class="text-[#8A6B2F] text-xs tracking-[0.28em] uppercase font-bold block mb-3">
+          {auth.mode === 'misconfigured' ? 'Configuration Required' : 'Access Restricted'}
+        </span>
+        <h1 class="font-serif text-3xl text-sb-charcoal font-light mb-4">
+          {auth.mode === 'misconfigured' ? 'Studio Auth Not Configured' : 'Staff Sign-In Required'}
+        </h1>
+        <p class="text-sm text-[#2A2A2A] leading-relaxed mb-6">
+          {auth.error || 'Please sign in via Cloudflare Access to access the SB Floristry Content Manager.'}
+        </p>
+        <a
+          href="/studio/"
+          class="inline-block bg-sb-obsidian text-sb-alabaster px-6 py-3 text-xs uppercase tracking-luxury font-bold"
+        >
+          Back to Studio Hub
+        </a>
+      </div>
+    </section>
+  ) : (
+    <div id="cms-studio-app" class="h-screen flex flex-col bg-[#F4F1EB] text-sb-charcoal overflow-hidden">
+      <!-- Top Studio Chrome Bar -->
+      <header class="bg-sb-obsidian text-sb-alabaster border-b border-sb-gold-brushed/40 px-4 py-2.5 shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Left: Brand & Back -->
+          <div class="flex items-center gap-3">
+            <a
+              href="/studio/"
+              class="inline-flex items-center gap-2 text-xs text-[#E8E4DC] hover:text-sb-gold-brushed transition-colors border border-white/15 px-2.5 py-1.5"
+              title="Back to Studio Hub"
+            >
+              <span>&larr;</span>
+              <span class="hidden sm:inline">Studio Hub</span>
+            </a>
+            <div class="flex items-center gap-2.5">
+              <img id="cms-studio-logo" src={siteData.brand.logo.src} alt={siteData.brand.logo.alt} class="h-8 w-auto object-contain" />
+              <div class="hidden xl:block">
+                <p class="text-xs font-serif tracking-wide text-sb-alabaster leading-none">Content Studio</p>
+                <p class="text-[10px] text-sb-gold-brushed uppercase tracking-widest mt-0.5">
+                  {storage.mode === 'local' ? 'Local Dev Mode' : `GitHub • ${storage.branch}`}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center: 4 Primary Tabs -->
+          <nav role="tablist" aria-label="Studio Workspace Modes" class="flex items-center bg-[#181818] border border-white/10 p-1 gap-1">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-cms-tab="visual"
+              class="cms-tab-btn px-3 sm:px-4 py-1.5 text-xs uppercase tracking-wider font-bold transition-colors bg-sb-gold-brushed text-sb-obsidian cursor-pointer"
+            >
+              Visual Editor
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-cms-tab="dashboard"
+              class="cms-tab-btn px-3 sm:px-4 py-1.5 text-xs uppercase tracking-wider font-bold transition-colors text-[#E8E4DC] hover:text-white cursor-pointer"
+            >
+              Dashboard
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-cms-tab="media"
+              class="cms-tab-btn px-3 sm:px-4 py-1.5 text-xs uppercase tracking-wider font-bold transition-colors text-[#E8E4DC] hover:text-white cursor-pointer"
+            >
+              Media Library
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-cms-tab="history"
+              class="cms-tab-btn px-3 sm:px-4 py-1.5 text-xs uppercase tracking-wider font-bold transition-colors text-[#E8E4DC] hover:text-white cursor-pointer"
+            >
+              History
+            </button>
+          </nav>
+
+          <!-- Right: Staff Badge, Dirty Counter, Discard, Publish -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <a
+              href="/studio/create-payment/"
+              class="hidden lg:inline-block text-[11px] uppercase tracking-wider text-[#E8E4DC]/80 hover:text-sb-gold-brushed px-2 py-1"
+            >
+              Payments
+            </a>
+
+            <span
+              id="cms-dirty-badge"
+              class="text-[11px] px-2.5 py-1 border border-white/15 bg-white/5 text-[#E8E4DC] whitespace-nowrap"
+            >
+              All saved
+            </span>
+
+            <button
+              type="button"
+              id="cms-discard-btn"
+              disabled
+              class="px-3 py-1.5 text-xs uppercase tracking-wider font-bold border border-white/25 text-[#E8E4DC] hover:border-red-400 hover:text-red-200 disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+            >
+              Discard
+            </button>
+
+            <button
+              type="button"
+              id="cms-publish-btn"
+              disabled
+              class="px-4 py-1.5 text-xs uppercase tracking-wider font-bold bg-sb-gold-brushed text-sb-obsidian hover:bg-white disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            >
+              Publish Changes
+            </button>
+
+            <span class="hidden 2xl:inline text-[11px] text-[#E8E4DC]/65 pl-1 border-l border-white/15">
+              {auth.email}
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Global Toast / Status Banner -->
+      <div
+        id="cms-toast"
+        role="status"
+        aria-live="polite"
+        class="hidden px-5 py-2.5 text-xs font-medium flex items-center justify-between gap-4 border-b shrink-0"
+      >
+        <span id="cms-toast-text"></span>
+        <div class="flex items-center gap-3">
+          <a id="cms-toast-link" href="#" target="_blank" rel="noopener" class="hidden underline font-bold"></a>
+          <button type="button" id="cms-toast-close" class="opacity-70 hover:opacity-100 cursor-pointer font-bold">&times;</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: VISUAL EDITOR -->
+      <section id="cms-panel-visual" class="cms-tab-panel flex-1 flex flex-col min-h-0">
+        <!-- Sub-toolbar -->
+        <div class="bg-white border-b border-sb-charcoal/15 px-4 py-2 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div class="flex flex-wrap items-center gap-3">
+            <label for="cms-visual-page-select" class="text-[10px] uppercase tracking-wider font-bold text-[#6B655E]">
+              Page:
+            </label>
+            <select
+              id="cms-visual-page-select"
+              class="bg-sb-alabaster border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-1.5 text-xs font-medium text-sb-charcoal"
+            >
+              {visualPageOptions.map((opt) => (
+                <option value={opt.route} data-doc-id={opt.docId}>{opt.label}</option>
+              ))}
+            </select>
+
+            <div class="flex items-center border border-sb-charcoal/20 bg-sb-alabaster p-0.5" role="group" aria-label="Preview Width">
+              <button type="button" data-viewport="desktop" class="cms-vp-btn px-2.5 py-1 text-[11px] font-bold bg-sb-obsidian text-white cursor-pointer">
+                Desktop
+              </button>
+              <button type="button" data-viewport="tablet" class="cms-vp-btn px-2.5 py-1 text-[11px] font-bold text-sb-charcoal hover:bg-white cursor-pointer">
+                Tablet
+              </button>
+              <button type="button" data-viewport="mobile" class="cms-vp-btn px-2.5 py-1 text-[11px] font-bold text-sb-charcoal hover:bg-white cursor-pointer">
+                Mobile
+              </button>
+            </div>
+
+            <div class="flex items-center border border-sb-charcoal/20 bg-sb-alabaster p-0.5" role="group" aria-label="Interaction Mode">
+              <button type="button" id="cms-mode-edit" class="px-3 py-1 text-[11px] font-bold bg-sb-gold-brushed text-sb-obsidian cursor-pointer">
+                Edit Mode
+              </button>
+              <button type="button" id="cms-mode-browse" class="px-3 py-1 text-[11px] font-bold text-sb-charcoal hover:bg-white cursor-pointer">
+                Browse Links
+              </button>
+            </div>
+
+            <span id="cms-visual-hint" class="text-xs text-[#6B655E] hidden lg:inline">
+              Click any text, button, or photo on the page to edit it (double-click text to type directly).
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <a
+              id="cms-open-live-link"
+              href="/"
+              target="_blank"
+              rel="noopener"
+              class="text-xs font-bold text-[#8A6B2F] hover:text-sb-charcoal transition-colors px-2 py-1"
+            >
+              Open Live &nearr;
+            </a>
+            <button
+              type="button"
+              id="cms-toggle-inspector"
+              class="border border-sb-charcoal/20 px-3 py-1 text-xs font-bold text-sb-charcoal hover:border-sb-gold-brushed cursor-pointer"
+            >
+              Hide Panel
+            </button>
+          </div>
+        </div>
+
+        <!-- Split Frame + Inspector -->
+        <div class="flex-1 flex min-h-0 overflow-hidden">
+          <!-- Iframe Viewport Container -->
+          <div id="cms-frame-viewport" class="flex-1 min-w-0 bg-[#E5E0D7] overflow-auto flex justify-center p-2 sm:p-4">
+            <div id="cms-frame-shell" class="w-full h-full bg-white shadow-xl border border-sb-charcoal/15 transition-all duration-300">
+              <iframe
+                id="cms-preview-frame"
+                src="/?studioPreview=1"
+                title="SB Floristry Live Visual Editor"
+                class="w-full h-full border-0 bg-white"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Collapsible Right Inspector -->
+          <aside
+            id="cms-inspector-aside"
+            class="w-full sm:w-[390px] bg-white border-l border-sb-charcoal/15 flex flex-col shrink-0 min-h-0"
+          >
+            <div id="cms-inspector-tabs" class="grid grid-cols-3 border-b border-sb-charcoal/15 bg-sb-alabaster shrink-0">
+              <button
+                type="button"
+                data-inspector-tab="selected"
+                class="cms-insp-tab py-2.5 text-[11px] uppercase tracking-wider font-bold border-b-2 border-sb-gold-brushed text-sb-charcoal bg-white cursor-pointer"
+              >
+                Selected
+              </button>
+              <button
+                type="button"
+                data-inspector-tab="page"
+                class="cms-insp-tab py-2.5 text-[11px] uppercase tracking-wider font-bold border-b-2 border-transparent text-[#6B655E] hover:text-sb-charcoal cursor-pointer"
+              >
+                Page Fields
+              </button>
+              <button
+                type="button"
+                data-inspector-tab="seo"
+                class="cms-insp-tab py-2.5 text-[11px] uppercase tracking-wider font-bold border-b-2 border-transparent text-[#6B655E] hover:text-sb-charcoal cursor-pointer"
+              >
+                SEO
+              </button>
+            </div>
+
+            <div id="cms-inspector-body" class="flex-1 overflow-y-auto p-5 space-y-5">
+              <div class="text-sm text-[#6B655E] py-8 text-center">
+                Loading studio content...
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: CONTENT DASHBOARD -->
+      <section id="cms-panel-dashboard" class="cms-tab-panel hidden flex-1 flex min-h-0 overflow-hidden">
+        <!-- Left Sidebar: 23 Documents -->
+        <aside class="w-72 md:w-80 bg-white border-r border-sb-charcoal/15 flex flex-col shrink-0 min-h-0">
+          <div class="p-4 border-b border-sb-charcoal/10 shrink-0">
+            <input
+              id="cms-doc-search"
+              type="search"
+              placeholder="Search pages or settings..."
+              class="w-full bg-sb-alabaster border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm text-sb-charcoal"
+            />
+          </div>
+          <div id="cms-doc-list" class="flex-1 overflow-y-auto p-3 space-y-5"></div>
+        </aside>
+
+        <!-- Main Structured Form Pane -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-10 bg-sb-alabaster">
+          <div id="cms-dashboard-editor" class="max-w-4xl mx-auto space-y-8"></div>
+        </main>
+      </section>
+
+      <!-- TAB 3: MEDIA LIBRARY -->
+      <section id="cms-panel-media" class="cms-tab-panel hidden flex-1 overflow-y-auto p-6 md:p-10 bg-sb-alabaster">
+        <div class="max-w-6xl mx-auto space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="text-[#8A6B2F] text-xs uppercase tracking-[0.25em] font-bold block mb-1">
+                Studio Photo Library
+              </span>
+              <h1 class="font-serif text-3xl text-sb-charcoal font-light">
+                Images &amp; Uploads
+              </h1>
+              <p class="text-sm text-[#6B655E] mt-1">
+                Upload photos straight from your phone or computer—images are automatically resized and optimised for fast loading before publishing.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="cms-media-refresh"
+              class="w-fit border border-sb-charcoal/25 bg-white hover:border-sb-gold-brushed px-4 py-2 text-xs uppercase tracking-wider font-bold cursor-pointer"
+            >
+              Refresh Library
+            </button>
+          </div>
+
+          <!-- Upload & Optimizer Panel -->
+          <div id="cms-media-upload-box" class="bg-white border border-sb-charcoal/15 p-6 space-y-5"></div>
+
+          <!-- Filter Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div id="cms-media-folder-tabs" class="flex flex-wrap gap-2"></div>
+            <input
+              id="cms-media-search"
+              type="search"
+              placeholder="Filter images by name..."
+              class="bg-white border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm w-64"
+            />
+          </div>
+
+          <!-- Image Grid -->
+          <div id="cms-media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: VERSION HISTORY -->
+      <section id="cms-panel-history" class="cms-tab-panel hidden flex-1 overflow-y-auto p-6 md:p-10 bg-sb-alabaster">
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span class="text-[#8A6B2F] text-xs uppercase tracking-[0.25em] font-bold block mb-1">
+                Version Control &amp; Undo
+              </span>
+              <h1 class="font-serif text-3xl text-sb-charcoal font-light">
+                Recent Published Changes
+              </h1>
+              <p class="text-sm text-[#6B655E] mt-1">
+                Every publish creates a permanent checkpoint. Restoring creates a new save point so nothing is ever lost.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="cms-history-refresh"
+              class="border border-sb-charcoal/25 bg-white hover:border-sb-gold-brushed px-4 py-2 text-xs uppercase tracking-wider font-bold cursor-pointer"
+            >
+              Refresh History
+            </button>
+          </div>
+
+          <div id="cms-history-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- Route Datalist for Link Inputs -->
+      <datalist id="cms-route-suggestions">
+        {routeSuggestions.map((route) => (
+          <option value={route}></option>
+        ))}
+      </datalist>
+
+      <!-- Native <dialog> 1: Reusable Media Picker & Uploader -->
+      <dialog
+        id="cms-media-dialog"
+        closedby="any"
+        aria-labelledby="cms-media-dialog-title"
+        class="w-[95vw] max-w-5xl max-h-[88vh] bg-sb-alabaster text-sb-charcoal border border-sb-gold-brushed shadow-2xl p-0 m-auto"
+      >
+        <div class="flex flex-col max-h-[88vh]">
+          <div class="bg-sb-obsidian text-sb-alabaster px-6 py-4 flex items-center justify-between border-b border-sb-gold-brushed/30 shrink-0">
+            <h1 id="cms-media-dialog-title" class="font-serif text-2xl font-light">
+              Choose or Upload a Photograph
+            </h1>
+            <button
+              type="button"
+              id="cms-media-dialog-close"
+              aria-label="Close photo picker"
+              class="text-xl text-[#E8E4DC] hover:text-sb-gold-brushed px-2 py-1 cursor-pointer"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div class="p-6 overflow-y-auto space-y-6 flex-1">
+            <div id="cms-modal-upload-box" class="bg-white border border-sb-charcoal/15 p-5 space-y-4"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div id="cms-modal-folder-tabs" class="flex flex-wrap gap-2"></div>
+              <input
+                id="cms-modal-media-search"
+                type="search"
+                placeholder="Search studio photos..."
+                class="bg-white border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-1.5 text-sm w-60"
+              />
+            </div>
+
+            <div id="cms-modal-media-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Native <dialog> 2: Publish Changes Confirmation -->
+      <dialog
+        id="cms-publish-dialog"
+        closedby="any"
+        aria-labelledby="cms-publish-dialog-title"
+        class="w-[92vw] max-w-xl bg-white text-sb-charcoal border border-sb-gold-brushed shadow-2xl p-0 m-auto"
+      >
+        <div class="bg-sb-obsidian text-sb-alabaster px-6 py-4 flex items-center justify-between border-b border-sb-gold-brushed/30">
+          <h1 id="cms-publish-dialog-title" class="font-serif text-2xl font-light">
+            Publish Website Changes
+          </h1>
+          <button
+            type="button"
+            id="cms-publish-dialog-close"
+            aria-label="Close publish dialog"
+            class="text-xl text-[#E8E4DC] hover:text-sb-gold-brushed px-2 cursor-pointer"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form id="cms-publish-form" class="p-6 space-y-5">
+          <p class="text-sm text-[#2A2A2A] leading-relaxed">
+            Review the updates below before saving them to your site:
+          </p>
+
+          <ul id="cms-publish-summary-list" class="bg-sb-alabaster border border-sb-charcoal/10 p-4 space-y-2 text-xs max-h-48 overflow-y-auto"></ul>
+
+          <div class="space-y-1.5">
+            <label for="cms-publish-note" class="block text-[10px] font-bold uppercase tracking-luxury text-[#2A2A2A]">
+              Short Change Note (Optional)
+            </label>
+            <input
+              id="cms-publish-note"
+              type="text"
+              maxlength="120"
+              placeholder="e.g. Updated spring bouquet guide pricing and hero photo"
+              class="w-full bg-sb-alabaster border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm"
+            />
+          </div>
+
+          <div id="cms-publish-error" class="hidden p-3 bg-red-50 border border-red-200 text-red-800 text-xs"></div>
+
+          <div class="flex justify-end gap-3 pt-2">
+            <button
+              type="button"
+              id="cms-publish-cancel"
+              class="border border-sb-charcoal/25 px-5 py-2.5 text-xs uppercase tracking-wider font-bold text-sb-charcoal hover:bg-sb-alabaster cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              id="cms-publish-confirm"
+              class="bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-obsidian hover:text-white px-6 py-2.5 text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer"
+            >
+              Publish Now
+            </button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- Native <dialog> 3: Shared Confirmation Dialog (Discard, Delete Image, Restore Version) -->
+      <dialog
+        id="cms-confirm-dialog"
+        aria-labelledby="cms-confirm-dialog-title"
+        class="w-[92vw] max-w-md bg-white text-sb-charcoal border border-sb-charcoal/25 shadow-2xl p-6 m-auto"
+      >
+        <h1 id="cms-confirm-dialog-title" class="font-serif text-2xl text-sb-charcoal font-light mb-3">
+          Confirm Action
+        </h1>
+        <p id="cms-confirm-dialog-body" class="text-sm text-[#2A2A2A] leading-relaxed mb-6"></p>
+        <form method="dialog" class="flex justify-end gap-3">
+          <button
+            type="submit"
+            value="cancel"
+            autofocus
+            class="border border-sb-charcoal/25 px-5 py-2 text-xs uppercase tracking-wider font-bold text-sb-charcoal hover:bg-sb-alabaster cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            id="cms-confirm-ok-btn"
+            value="confirm"
+            class="bg-red-700 text-white hover:bg-red-800 px-5 py-2 text-xs uppercase tracking-wider font-bold cursor-pointer"
+          >
+            Confirm
+          </button>
+        </form>
+      </dialog>
+    </div>
+  )}
+
+  <script is:inline>
+    (function () {
+      const appRoot = document.getElementById('cms-studio-app');
+      if (!appRoot) return;
+
+      // ---------- Safe Cross-Document Origin Validation ----------
+      function extractOrigin(candidate) {
+        try {
+          return Origin.from(candidate);
+        } catch (err) {
+          if (typeof MessageEvent !== 'undefined' && candidate instanceof MessageEvent) {
+            return Origin.from(candidate.origin);
+          }
+          throw err;
+        }
+      }
+
+      function isSameOriginMessage(event) {
+        try {
+          if ('Origin' in globalThis) {
+            return extractOrigin(event).isSameOrigin(Origin.from(self));
+          }
+          const evUrl = new URL(event.origin);
+          const selfUrl = new URL(window.location.href);
+          return evUrl.origin !== 'null' && evUrl.origin === selfUrl.origin;
+        } catch {
+          return false;
+        }
+      }
+
+      // ---------- Safari light-dismiss fallback for <dialog closedby="any"> ----------
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        document.querySelectorAll('dialog[closedby="any"]').forEach((dlg) => {
+          let pressedOutside = false;
+          dlg.addEventListener('pointerdown', (e) => {
+            pressedOutside = isOutside(e, dlg);
+          });
+          dlg.addEventListener('pointerup', (e) => {
+            if (pressedOutside && isOutside(e, dlg)) dlg.close();
+          });
+        });
+      }
+
+      // ---------- State ----------
+      const state = {
+        docsMeta: [],
+        originalDocs: {},
+        draftDocs: {},
+        dirtyDocs: new Set(),
+        pendingUploads: new Map(), // repoPath -> { path, publicPath, base64, dataUrl, size, origSize, name }
+        pendingDeletes: new Set(), // repoPath
+        previewBlobs: {}, // publicPath -> dataUrl
+        mediaItems: [],
+        mediaFolders: [],
+        historyCommits: [],
+        storageMode: 'local',
+        activeTab: 'visual',
+        activeDocId: 'pages/home',
+        activeVisualPath: '/',
+        inspectorTab: 'selected',
+        selectedElement: null, // { docId, path, kind, label }
+        interactionMode: 'edit',
+        mediaFolderFilter: 'all',
+        mediaSearch: '',
+        modalFolderFilter: 'all',
+        modalSearch: '',
+        mediaPickCallback: null,
+        headSha: '',
+      };
+
+      const ROUTE_TO_DOC = {
+        '/': 'pages/home',
+        '/bespoke-bouquets/': 'pages/bespoke-bouquets',
+        '/weddings-events/': 'pages/weddings-events',
+        '/funerals/': 'pages/funerals',
+        '/our-story/': 'pages/our-story',
+        '/contact/': 'pages/contact',
+        '/corporate/': 'pages/corporate-index',
+        '/corporate/hotels-boutiques/': 'pages/corporate-hotels',
+        '/corporate/spas-wellness/': 'pages/corporate-spas',
+        '/corporate/events/': 'pages/corporate-events',
+        '/trade/funeral-directors/': 'pages/trade-funeral-directors',
+        '/edits/': 'pages/edits-index',
+        '/edits/gothic/': 'pages/gothic-index',
+        '/edits/gothic/bouquets/': 'pages/gothic-bouquets',
+        '/edits/gothic/weddings/': 'pages/gothic-weddings',
+        '/edits/gothic/installations/': 'pages/gothic-installations',
+        '/edits/gothic/sympathy/': 'pages/gothic-sympathy',
+        '/privacy-policy/': 'pages/privacy-policy',
+        '/terms/': 'pages/terms',
+      };
+
+      // ---------- Utility Helpers ----------
+      function deepClone(val) {
+        return JSON.parse(JSON.stringify(val));
+      }
+
+      function getByPath(obj, dotPath) {
+        if (!obj || !dotPath) return undefined;
+        let cur = obj;
+        for (const key of dotPath.split('.')) {
+          if (cur == null || typeof cur !== 'object') return undefined;
+          cur = cur[key];
+        }
+        return cur;
+      }
+
+      function setByPath(obj, dotPath, value) {
+        if (!obj || !dotPath) return;
+        const keys = dotPath.split('.');
+        let cur = obj;
+        for (let i = 0; i < keys.length - 1; i++) {
+          const k = keys[i];
+          if (cur[k] == null || typeof cur[k] !== 'object') {
+            cur[k] = /^\d+$/.test(keys[i + 1]) ? [] : {};
+          }
+          cur = cur[k];
+        }
+        cur[keys[keys.length - 1]] = value;
+      }
+
+      function humanizeKey(key) {
+        if (/^\d+$/.test(key)) return `Item ${Number(key) + 1}`;
+        return String(key)
+          .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+          .replace(/[_-]+/g, ' ')
+          .replace(/\bcta\b/gi, 'Button / Link')
+          .replace(/\bseo\b/gi, 'SEO & Search')
+          .replace(/\bog\b/gi, 'Social Image')
+          .replace(/\bsrc\b/gi, 'Image File')
+          .replace(/\bhref\b/gi, 'Destination Link')
+          .replace(/\balt\b/gi, 'Image Description (Alt Text)')
+          .replace(/^\w/, (c) => c.toUpperCase());
+      }
+
+      function isImageObject(val) {
+        return (
+          val &&
+          typeof val === 'object' &&
+          !Array.isArray(val) &&
+          typeof val.src === 'string' &&
+          typeof val.alt === 'string'
+        );
+      }
+
+      function isLinkObject(val) {
+        return (
+          val &&
+          typeof val === 'object' &&
+          !Array.isArray(val) &&
+          typeof val.label === 'string' &&
+          typeof val.href === 'string' &&
+          Object.keys(val).length <= 3
+        );
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return '0 KB';
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function slugifyFilename(name) {
+        const base = String(name || 'photo')
+          .replace(/\.[^.]+$/, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 48);
+        return base || 'studio-photo';
+      }
+
+      function resolveDocIdForPath(pathname) {
+        const norm = pathname.endsWith('/') ? pathname : `${pathname}/`;
+        if (norm.startsWith('/locations/')) return 'pages/locations';
+        return ROUTE_TO_DOC[norm] || 'pages/home';
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function showToast(message, tone, linkUrl, linkLabel) {
+        const toast = document.getElementById('cms-toast');
+        const textEl = document.getElementById('cms-toast-text');
+        const linkEl = document.getElementById('cms-toast-link');
+        if (!toast || !textEl || !linkEl) return;
+
+        toast.className =
+          tone === 'error'
+            ? 'px-5 py-2.5 text-xs font-medium flex items-center justify-between gap-4 border-b shrink-0 bg-red-50 text-red-900 border-red-200'
+            : tone === 'success'
+              ? 'px-5 py-2.5 text-xs font-medium flex items-center justify-between gap-4 border-b shrink-0 bg-emerald-50 text-emerald-950 border-emerald-200'
+              : 'px-5 py-2.5 text-xs font-medium flex items-center justify-between gap-4 border-b shrink-0 bg-amber-50 text-amber-950 border-amber-200';
+
+        textEl.textContent = message;
+        if (linkUrl && linkLabel) {
+          linkEl.href = linkUrl;
+          linkEl.textContent = linkLabel;
+          linkEl.classList.remove('hidden');
+        } else {
+          linkEl.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('cms-toast-close')?.addEventListener('click', () => {
+        document.getElementById('cms-toast')?.classList.add('hidden');
+      });
+
+      function openConfirmDialog({ title, message, confirmText = 'Confirm', confirmTone = 'danger' }) {
+        const dlg = document.getElementById('cms-confirm-dialog');
+        const titleEl = document.getElementById('cms-confirm-dialog-title');
+        const bodyEl = document.getElementById('cms-confirm-dialog-body');
+        const okBtn = document.getElementById('cms-confirm-ok-btn');
+        if (!dlg || !titleEl || !bodyEl || !okBtn) return Promise.resolve(false);
+
+        titleEl.textContent = title;
+        bodyEl.textContent = message;
+        okBtn.textContent = confirmText;
+        okBtn.className =
+          confirmTone === 'gold'
+            ? 'bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-obsidian hover:text-white px-5 py-2 text-xs uppercase tracking-wider font-bold cursor-pointer'
+            : 'bg-red-700 text-white hover:bg-red-800 px-5 py-2 text-xs uppercase tracking-wider font-bold cursor-pointer';
+
+        return new Promise((resolve) => {
+          const onClose = () => {
+            const val = dlg.returnValue;
+            dlg.returnValue = '';
+            dlg.removeEventListener('close', onClose);
+            resolve(val === 'confirm');
+          };
+          dlg.addEventListener('close', onClose);
+          dlg.showModal();
+        });
+      }
+
+      function updateDirtyUI() {
+        state.dirtyDocs.clear();
+        for (const doc of state.docsMeta) {
+          const a = JSON.stringify(state.originalDocs[doc.id] ?? {});
+          const b = JSON.stringify(state.draftDocs[doc.id] ?? {});
+          if (a !== b) state.dirtyDocs.add(doc.id);
+        }
+
+        const totalChanges =
+          state.dirtyDocs.size + state.pendingUploads.size + state.pendingDeletes.size;
+
+        const badge = document.getElementById('cms-dirty-badge');
+        const discardBtn = document.getElementById('cms-discard-btn');
+        const publishBtn = document.getElementById('cms-publish-btn');
+
+        if (badge) {
+          if (totalChanges === 0) {
+            badge.textContent = 'All saved';
+            badge.className = 'text-[11px] px-2.5 py-1 border border-white/15 bg-white/5 text-[#E8E4DC] whitespace-nowrap';
+          } else {
+            badge.textContent = `${totalChanges} unsaved change${totalChanges === 1 ? '' : 's'}`;
+            badge.className = 'text-[11px] px-2.5 py-1 border border-sb-gold-brushed bg-sb-gold-brushed/20 text-sb-gold-brushed font-bold whitespace-nowrap';
+          }
+        }
+        if (discardBtn) discardBtn.disabled = totalChanges === 0;
+        if (publishBtn) publishBtn.disabled = totalChanges === 0;
+
+        renderDocList();
+        pushDraftsToIframe();
+      }
+
+      function markFieldEdited(docId, path, value) {
+        if (!state.draftDocs[docId]) return;
+        setByPath(state.draftDocs[docId], path, value);
+        updateDirtyUI();
+      }
+
+      function pushDraftsToIframe() {
+        const frame = document.getElementById('cms-preview-frame');
+        if (!frame || !frame.contentWindow) return;
+        try {
+          frame.contentWindow.postMessage(
+            {
+              type: 'CMS_APPLY_DRAFTS',
+              drafts: state.draftDocs,
+              previewBlobs: state.previewBlobs,
+            },
+            window.location.origin
+          );
+        } catch {
+          // iframe not ready yet
+        }
+      }
+
+      function resolveThumbnailSrc(src) {
+        if (!src) return '';
+        if (state.previewBlobs[src]) return state.previewBlobs[src];
+        return src;
+      }
+
+      function attachImageFallback(imgEl, rawSrc) {
+        if (!rawSrc || !rawSrc.startsWith('/images/')) return;
+        imgEl.addEventListener(
+          'error',
+          () => {
+            if (imgEl.dataset.fallbackTried === 'true') return;
+            imgEl.dataset.fallbackTried = 'true';
+            imgEl.src = `/api/cms/media-preview/?path=${encodeURIComponent(rawSrc)}`;
+          },
+          { once: true }
+        );
+      }
+
+      // ---------- Reusable Field Renderers ----------
+      function buildImageEditorCard(docId, dotPath, labelText, imgObj, compact = false) {
+        const card = el('div', 'bg-white border border-sb-charcoal/15 p-4 space-y-3');
+        const header = el('div', 'flex items-center justify-between gap-2');
+        header.appendChild(el('p', 'text-[10px] uppercase tracking-luxury font-bold text-[#8A6B2F]', labelText));
+        const srcBadge = el('span', 'text-[11px] font-mono text-[#6B655E] truncate max-w-[180px]', imgObj.src || '');
+        header.appendChild(srcBadge);
+        card.appendChild(header);
+
+        // Preview + Click-to-set Focal Point
+        const previewWrap = el('div', `relative ${compact ? 'h-44' : 'h-56'} bg-sb-obsidian overflow-hidden border border-sb-charcoal/15 cursor-crosshair select-none`);
+        previewWrap.title = 'Click anywhere on the image to set the focal point';
+
+        const img = document.createElement('img');
+        img.src = resolveThumbnailSrc(imgObj.src);
+        img.alt = imgObj.alt || '';
+        img.className = 'w-full h-full object-cover pointer-events-none';
+        img.style.objectPosition = imgObj.position || '50% 50%';
+        attachImageFallback(img, imgObj.src);
+        previewWrap.appendChild(img);
+
+        const dot = el('div', 'cms-focal-dot');
+        const posParts = String(imgObj.position || '50% 50%').trim().split(/\s+/);
+        dot.style.left = posParts[0] && posParts[0].endsWith('%') ? posParts[0] : '50%';
+        dot.style.top = posParts[1] && posParts[1].endsWith('%') ? posParts[1] : '50%';
+        previewWrap.appendChild(dot);
+
+        const posLabel = el('span', 'absolute bottom-2 left-2 bg-black/75 text-white text-[10px] px-2 py-0.5 pointer-events-none', `Focal: ${imgObj.position || '50% 50%'}`);
+        previewWrap.appendChild(posLabel);
+
+        previewWrap.addEventListener('click', (e) => {
+          const rect = previewWrap.getBoundingClientRect();
+          const x = Math.max(0, Math.min(100, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+          const y = Math.max(0, Math.min(100, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
+          const newPos = `${x}% ${y}%`;
+          dot.style.left = `${x}%`;
+          dot.style.top = `${y}%`;
+          img.style.objectPosition = newPos;
+          posLabel.textContent = `Focal: ${newPos}`;
+          markFieldEdited(docId, `${dotPath}.position`, newPos);
+        });
+        card.appendChild(previewWrap);
+
+        const focalHint = el('p', 'text-[11px] text-[#6B655E]', 'Click anywhere on the preview above to adjust the focal point.');
+        card.appendChild(focalHint);
+
+        // Choose / Upload button
+        const btnRow = el('div', 'flex flex-wrap gap-2');
+        const pickBtn = el('button', 'bg-sb-obsidian text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-4 py-2 text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer', 'Choose / Upload Photo');
+        pickBtn.type = 'button';
+        pickBtn.addEventListener('click', () => {
+          openMediaPicker((chosenPublicPath) => {
+            markFieldEdited(docId, `${dotPath}.src`, chosenPublicPath);
+            img.src = resolveThumbnailSrc(chosenPublicPath);
+            srcBadge.textContent = chosenPublicPath;
+            renderInspector();
+            renderDashboardEditor();
+          });
+        });
+        btnRow.appendChild(pickBtn);
+        card.appendChild(btnRow);
+
+        // Alt Text Input
+        const altWrap = el('div', 'space-y-1');
+        const altLabel = el('label', 'block text-[10px] font-bold uppercase tracking-wider text-[#2A2A2A]', 'Photo Description (Alt Text)');
+        const altInput = document.createElement('input');
+        altInput.type = 'text';
+        altInput.value = imgObj.alt || '';
+        altInput.className = 'w-full bg-sb-alabaster border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm';
+        altInput.addEventListener('input', () => {
+          markFieldEdited(docId, `${dotPath}.alt`, altInput.value);
+          img.alt = altInput.value;
+        });
+        altWrap.appendChild(altLabel);
+        altWrap.appendChild(altInput);
+        card.appendChild(altWrap);
+
+        return card;
+      }
+
+      function buildLinkEditorCard(docId, dotPath, labelText, linkObj) {
+        const card = el('div', 'bg-white border border-sb-charcoal/15 p-4 space-y-3');
+        card.appendChild(el('p', 'text-[10px] uppercase tracking-luxury font-bold text-[#8A6B2F]', labelText));
+
+        const grid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-3');
+
+        const textWrap = el('div', 'space-y-1');
+        textWrap.appendChild(el('label', 'block text-[10px] font-bold uppercase tracking-wider text-[#2A2A2A]', 'Button / Link Text'));
+        const labelInput = document.createElement('input');
+        labelInput.type = 'text';
+        labelInput.value = linkObj.label || '';
+        labelInput.className = 'w-full bg-sb-alabaster border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm';
+        labelInput.addEventListener('input', () => {
+          markFieldEdited(docId, `${dotPath}.label`, labelInput.value);
+        });
+        textWrap.appendChild(labelInput);
+
+        const hrefWrap = el('div', 'space-y-1');
+        hrefWrap.appendChild(el('label', 'block text-[10px] font-bold uppercase tracking-wider text-[#2A2A2A]', 'Destination URL'));
+        const hrefInput = document.createElement('input');
+        hrefInput.type = 'text';
+        hrefInput.setAttribute('list', 'cms-route-suggestions');
+        hrefInput.value = linkObj.href || '';
+        hrefInput.className = 'w-full bg-sb-alabaster border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm font-mono';
+        hrefInput.addEventListener('input', () => {
+          markFieldEdited(docId, `${dotPath}.href`, hrefInput.value);
+        });
+        hrefWrap.appendChild(hrefInput);
+
+        grid.appendChild(textWrap);
+        grid.appendChild(hrefWrap);
+        card.appendChild(grid);
+        return card;
+      }
+
+      function buildSeoCard(docId, seoObj) {
+        const card = el('div', 'bg-white border border-sb-gold-brushed/50 p-5 space-y-4');
+        card.appendChild(el('p', 'text-[10px] uppercase tracking-luxury font-bold text-[#8A6B2F]', 'Search Engine & Social Sharing (SEO)'));
+
+        // Live Google Snippet Preview
+        const preview = el('div', 'bg-sb-alabaster border border-sb-charcoal/10 p-4 space-y-1');
+        const previewDomain = el('p', 'text-[11px] text-[#2A2A2A]', 'https://www.sbfloristry.co.uk');
+        const previewTitle = el('p', 'text-base text-[#1a0dab] font-medium leading-snug', seoObj.title || '');
+        const previewDesc = el('p', 'text-xs text-[#4d5156] leading-relaxed', seoObj.description || '');
+        preview.appendChild(previewDomain);
+        preview.appendChild(previewTitle);
+        preview.appendChild(previewDesc);
+        card.appendChild(preview);
+
+        // Title
+        const tWrap = el('div', 'space-y-1');
+        const tHead = el('div', 'flex justify-between items-center');
+        tHead.appendChild(el('label', 'text-[10px] font-bold uppercase tracking-wider text-[#2A2A2A]', 'Browser & Google Title'));
+        const tCount = el('span', 'text-[10px] text-[#6B655E]', `${(seoObj.title || '').length} / 60 chars`);
+        tHead.appendChild(tCount);
+        const tInput = document.createElement('input');
+        tInput.type = 'text';
+        tInput.value = seoObj.title || '';
+        tInput.className = 'w-full bg-sb-alabaster border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm';
+        tInput.addEventListener('input', () => {
+          tCount.textContent = `${tInput.value.length} / 60 chars`;
+          previewTitle.textContent = tInput.value;
+          markFieldEdited(docId, 'seo.title', tInput.value);
+        });
+        tWrap.appendChild(tHead);
+        tWrap.appendChild(tInput);
+        card.appendChild(tWrap);
+
+        // Description
+        const dWrap = el('div', 'space-y-1');
+        const dHead = el('div', 'flex justify-between items-center');
+        dHead.appendChild(el('label', 'text-[10px] font-bold uppercase tracking-wider text-[#2A2A2A]', 'Google Search Description'));
+        const dCount = el('span', 'text-[10px] text-[#6B655E]', `${(seoObj.description || '').length} / 160 chars`);
+        dHead.appendChild(dCount);
+        const dInput = document.createElement('textarea');
+        dInput.rows = 3;
+        dInput.value = seoObj.description || '';
+        dInput.className = 'w-full bg-sb-alabaster border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm resize-y';
+        dInput.addEventListener('input', () => {
+          dCount.textContent = `${dInput.value.length} / 160 chars`;
+          previewDesc.textContent = dInput.value;
+          markFieldEdited(docId, 'seo.description', dInput.value);
+        });
+        dWrap.appendChild(dHead);
+        dWrap.appendChild(dInput);
+        card.appendChild(dWrap);
+
+        // OG Image
+        if (typeof seoObj.ogImage === 'string') {
+          const ogWrap = el('div', 'space-y-1');
+          ogWrap.appendChild(el('label', 'block text-[10px] font-bold uppercase tracking-wider text-[#2A2A2A]', 'Social Share Preview Image URL'));
+          const row = el('div', 'flex gap-2');
+          const ogInput = document.createElement('input');
+          ogInput.type = 'text';
+          ogInput.value = seoObj.ogImage;
+          ogInput.className = 'flex-1 bg-sb-alabaster border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-xs font-mono';
+          ogInput.addEventListener('input', () => {
+            markFieldEdited(docId, 'seo.ogImage', ogInput.value);
+          });
+          const ogPick = el('button', 'border border-sb-charcoal/25 px-3 py-2 text-xs font-bold hover:border-sb-gold-brushed cursor-pointer', 'Pick Photo');
+          ogPick.type = 'button';
+          ogPick.addEventListener('click', () => {
+            openMediaPicker((publicPath) => {
+              const full = `https://www.sbfloristry.co.uk${publicPath}`;
+              ogInput.value = full;
+              markFieldEdited(docId, 'seo.ogImage', full);
+            });
+          });
+          row.appendChild(ogInput);
+          row.appendChild(ogPick);
+          ogWrap.appendChild(row);
+          card.appendChild(ogWrap);
+        }
+
+        return card;
+      }
+
+      function createBlankClone(sample) {
+        if (typeof sample === 'string') return '';
+        if (typeof sample === 'number') return 0;
+        if (typeof sample === 'boolean') return false;
+        if (Array.isArray(sample)) return [];
+        if (sample && typeof sample === 'object') {
+          const out = {};
+          for (const [k, v] of Object.entries(sample)) {
+            if (k === 'src') out[k] = '/images/hero.jpg';
+            else if (k === 'position') out[k] = '50% 50%';
+            else if (k === 'href') out[k] = '/contact/';
+            else out[k] = createBlankClone(v);
+          }
+          return out;
+        }
+        return '';
+      }
+
+      function buildFieldNode(docId, key, val, dotPath, compact = false) {
+        const labelText = humanizeKey(key);
+
+        if (key === 'seo' && val && typeof val === 'object') {
+          return buildSeoCard(docId, val);
+        }
+        if (isImageObject(val)) {
+          return buildImageEditorCard(docId, dotPath, labelText, val, compact);
+        }
+        if (isLinkObject(val)) {
+          return buildLinkEditorCard(docId, dotPath, labelText, val);
+        }
+
+        if (typeof val === 'boolean') {
+          const row = el('label', 'flex items-center justify-between gap-4 bg-white border border-sb-charcoal/15 p-3.5 cursor-pointer');
+          row.appendChild(el('span', 'text-sm font-medium text-sb-charcoal', labelText));
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = val;
+          cb.className = 'w-5 h-5 accent-[#C5A059] cursor-pointer';
+          cb.addEventListener('change', () => {
+            markFieldEdited(docId, dotPath, cb.checked);
+          });
+          row.appendChild(cb);
+          return row;
+        }
+
+        if (typeof val === 'number') {
+          const wrap = el('div', 'space-y-1');
+          wrap.appendChild(el('label', 'block text-[10px] font-bold uppercase tracking-wider text-[#2A2A2A]', labelText));
+          const num = document.createElement('input');
+          num.type = 'number';
+          num.step = 'any';
+          num.value = String(val);
+          num.className = 'w-full bg-white border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm';
+          num.addEventListener('input', () => {
+            const parsed = Number(num.value);
+            if (!Number.isNaN(parsed)) markFieldEdited(docId, dotPath, parsed);
+          });
+          wrap.appendChild(num);
+          return wrap;
+        }
+
+        if (typeof val === 'string') {
+          const wrap = el('div', 'space-y-1');
+          wrap.appendChild(el('label', 'block text-[10px] font-bold uppercase tracking-wider text-[#2A2A2A]', labelText));
+          const isLong = val.length > 85 || val.includes('\n');
+          const input = isLong ? document.createElement('textarea') : document.createElement('input');
+          if (isLong) {
+            input.rows = Math.min(6, Math.max(3, Math.ceil(val.length / 75)));
+            input.className = 'w-full bg-white border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm leading-relaxed resize-y';
+          } else {
+            input.type = 'text';
+            input.className = 'w-full bg-white border border-sb-charcoal/20 focus:border-sb-gold-brushed outline-none px-3 py-2 text-sm';
+          }
+          input.value = val;
+          input.addEventListener('input', () => {
+            markFieldEdited(docId, dotPath, input.value);
+          });
+          wrap.appendChild(input);
+          return wrap;
+        }
+
+        if (Array.isArray(val)) {
+          const box = el('div', 'bg-white border border-sb-charcoal/15 p-4 space-y-3');
+          const top = el('div', 'flex items-center justify-between gap-2 border-b border-sb-charcoal/10 pb-2');
+          top.appendChild(el('span', 'text-xs uppercase tracking-wider font-bold text-[#8A6B2F]', `${labelText} (${val.length})`));
+          const addBtn = el('button', 'bg-sb-alabaster border border-sb-charcoal/25 hover:border-sb-gold-brushed px-2.5 py-1 text-[11px] font-bold cursor-pointer', '+ Add Item');
+          addBtn.type = 'button';
+          addBtn.addEventListener('click', () => {
+            const nextArr = deepClone(val);
+            nextArr.push(val.length > 0 ? createBlankClone(val[0]) : '');
+            markFieldEdited(docId, dotPath, nextArr);
+            renderDashboardEditor();
+            renderInspector();
+          });
+          top.appendChild(addBtn);
+          box.appendChild(top);
+
+          val.forEach((item, idx) => {
+            const itemWrap = el('div', 'bg-sb-alabaster border border-sb-charcoal/10 p-3 space-y-3');
+            const bar = el('div', 'flex items-center justify-between gap-2');
+            const itemTitle =
+              item && typeof item === 'object'
+                ? item.title || item.heading || item.label || item.town || item.question || `#${idx + 1}`
+                : `#${idx + 1}`;
+            bar.appendChild(el('span', 'text-xs font-bold text-sb-charcoal truncate', `${idx + 1}. ${itemTitle}`));
+
+            const controls = el('div', 'flex items-center gap-1 shrink-0');
+            if (idx > 0) {
+              const up = el('button', 'px-2 py-0.5 text-[11px] border border-sb-charcoal/20 bg-white hover:border-sb-gold-brushed cursor-pointer', '↑');
+              up.type = 'button';
+              up.title = 'Move Up';
+              up.addEventListener('click', () => {
+                const nextArr = deepClone(val);
+                [nextArr[idx - 1], nextArr[idx]] = [nextArr[idx], nextArr[idx - 1]];
+                markFieldEdited(docId, dotPath, nextArr);
+                renderDashboardEditor();
+                renderInspector();
+              });
+              controls.appendChild(up);
+            }
+            if (idx < val.length - 1) {
+              const down = el('button', 'px-2 py-0.5 text-[11px] border border-sb-charcoal/20 bg-white hover:border-sb-gold-brushed cursor-pointer', '↓');
+              down.type = 'button';
+              down.title = 'Move Down';
+              down.addEventListener('click', () => {
+                const nextArr = deepClone(val);
+                [nextArr[idx + 1], nextArr[idx]] = [nextArr[idx], nextArr[idx + 1]];
+                markFieldEdited(docId, dotPath, nextArr);
+                renderDashboardEditor();
+                renderInspector();
+              });
+              controls.appendChild(down);
+            }
+            const rm = el('button', 'px-2 py-0.5 text-[11px] border border-red-200 bg-white text-red-700 hover:bg-red-50 cursor-pointer', 'Remove');
+            rm.type = 'button';
+            rm.addEventListener('click', () => {
+              const nextArr = deepClone(val);
+              nextArr.splice(idx, 1);
+              markFieldEdited(docId, dotPath, nextArr);
+              renderDashboardEditor();
+              renderInspector();
+            });
+            controls.appendChild(rm);
+            bar.appendChild(controls);
+            itemWrap.appendChild(bar);
+
+            const itemPath = `${dotPath}.${idx}`;
+            if (item && typeof item === 'object' && !Array.isArray(item) && !isImageObject(item) && !isLinkObject(item)) {
+              for (const [subK, subV] of Object.entries(item)) {
+                itemWrap.appendChild(buildFieldNode(docId, subK, subV, `${itemPath}.${subK}`, compact));
+              }
+            } else {
+              itemWrap.appendChild(buildFieldNode(docId, String(idx), item, itemPath, compact));
+            }
+            box.appendChild(itemWrap);
+          });
+
+          return box;
+        }
+
+        if (val && typeof val === 'object') {
+          const section = el('div', 'bg-white border border-sb-charcoal/15 p-5 space-y-4');
+          section.appendChild(el('h3', 'font-serif text-xl text-sb-charcoal font-light border-b border-sb-charcoal/10 pb-2', labelText));
+          for (const [subK, subV] of Object.entries(val)) {
+            section.appendChild(buildFieldNode(docId, subK, subV, `${dotPath}.${subK}`, compact));
+          }
+          return section;
+        }
+
+        return el('div');
+      }
+
+      // ---------- Tab Switching ----------
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.cms-tab-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-cms-tab') === tabName;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = active
+            ? 'cms-tab-btn px-3 sm:px-4 py-1.5 text-xs uppercase tracking-wider font-bold transition-colors bg-sb-gold-brushed text-sb-obsidian cursor-pointer'
+            : 'cms-tab-btn px-3 sm:px-4 py-1.5 text-xs uppercase tracking-wider font-bold transition-colors text-[#E8E4DC] hover:text-white cursor-pointer';
+        });
+
+        document.querySelectorAll('.cms-tab-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `cms-panel-${tabName}`);
+        });
+
+        if (tabName === 'dashboard') {
+          renderDocList();
+          renderDashboardEditor();
+        } else if (tabName === 'media') {
+          loadMedia();
+        } else if (tabName === 'history') {
+          loadHistory();
+        }
+      }
+
+      document.querySelectorAll('.cms-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-cms-tab') || 'visual');
+        });
+      });
+
+      // ---------- Visual Editor Controls ----------
+      const visualSelect = document.getElementById('cms-visual-page-select');
+      const previewFrame = document.getElementById('cms-preview-frame');
+      const openLiveLink = document.getElementById('cms-open-live-link');
+
+      function navigateVisualFrame(route) {
+        state.activeVisualPath = route;
+        state.activeDocId = resolveDocIdForPath(route);
+        state.selectedElement = null;
+        if (openLiveLink) openLiveLink.href = route;
+        if (visualSelect && visualSelect.value !== route) {
+          visualSelect.value = route;
+        }
+        if (previewFrame) {
+          const sep = route.includes('?') ? '&' : '?';
+          previewFrame.src = `${route}${sep}studioPreview=1`;
+        }
+        renderInspector();
+      }
+
+      visualSelect?.addEventListener('change', () => {
+        navigateVisualFrame(visualSelect.value);
+      });
+
+      document.querySelectorAll('.cms-vp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const vp = btn.getAttribute('data-viewport');
+          const shell = document.getElementById('cms-frame-shell');
+          document.querySelectorAll('.cms-vp-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'cms-vp-btn px-2.5 py-1 text-[11px] font-bold bg-sb-obsidian text-white cursor-pointer'
+              : 'cms-vp-btn px-2.5 py-1 text-[11px] font-bold text-sb-charcoal hover:bg-white cursor-pointer';
+          });
+          if (!shell) return;
+          if (vp === 'mobile') shell.style.width = '390px';
+          else if (vp === 'tablet') shell.style.width = '768px';
+          else shell.style.width = '100%';
+        });
+      });
+
+      function setVisualInteractionMode(mode) {
+        state.interactionMode = mode;
+        const editBtn = document.getElementById('cms-mode-edit');
+        const browseBtn = document.getElementById('cms-mode-browse');
+        const hintEl = document.getElementById('cms-visual-hint');
+        if (editBtn && browseBtn) {
+          editBtn.className =
+            mode === 'edit'
+              ? 'px-3 py-1 text-[11px] font-bold bg-sb-gold-brushed text-sb-obsidian cursor-pointer'
+              : 'px-3 py-1 text-[11px] font-bold text-sb-charcoal hover:bg-white cursor-pointer';
+          browseBtn.className =
+            mode === 'browse'
+              ? 'px-3 py-1 text-[11px] font-bold bg-sb-gold-brushed text-sb-obsidian cursor-pointer'
+              : 'px-3 py-1 text-[11px] font-bold text-sb-charcoal hover:bg-white cursor-pointer';
+        }
+        if (hintEl) {
+          hintEl.textContent =
+            mode === 'edit'
+              ? 'Click any text, button, or photo on the page to edit it (double-click text to type directly).'
+              : 'Browse mode: click site menus and links normally to open any page.';
+        }
+        if (previewFrame?.contentWindow) {
+          previewFrame.contentWindow.postMessage(
+            { type: 'CMS_SET_MODE', mode },
+            window.location.origin
+          );
+        }
+      }
+
+      document.getElementById('cms-mode-edit')?.addEventListener('click', () => setVisualInteractionMode('edit'));
+      document.getElementById('cms-mode-browse')?.addEventListener('click', () => setVisualInteractionMode('browse'));
+
+      document.getElementById('cms-toggle-inspector')?.addEventListener('click', (e) => {
+        const aside = document.getElementById('cms-inspector-aside');
+        if (!aside) return;
+        const isHidden = aside.classList.toggle('hidden');
+        e.currentTarget.textContent = isHidden ? 'Show Panel' : 'Hide Panel';
+      });
+
+      document.querySelectorAll('.cms-insp-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.inspectorTab = btn.getAttribute('data-inspector-tab') || 'selected';
+          document.querySelectorAll('.cms-insp-tab').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'cms-insp-tab py-2.5 text-[11px] uppercase tracking-wider font-bold border-b-2 border-sb-gold-brushed text-sb-charcoal bg-white cursor-pointer'
+              : 'cms-insp-tab py-2.5 text-[11px] uppercase tracking-wider font-bold border-b-2 border-transparent text-[#6B655E] hover:text-sb-charcoal cursor-pointer';
+          });
+          renderInspector();
+        });
+      });
+
+      function renderInspector() {
+        const body = document.getElementById('cms-inspector-body');
+        if (!body) return;
+        body.textContent = '';
+
+        const docId = state.selectedElement?.docId || state.activeDocId;
+        const docData = state.draftDocs[docId];
+        if (!docData) {
+          body.appendChild(el('p', 'text-sm text-[#6B655E] py-8 text-center', 'Loading page content...'));
+          return;
+        }
+
+        if (state.inspectorTab === 'selected') {
+          if (!state.selectedElement) {
+            const empty = el('div', 'bg-sb-alabaster border border-sb-charcoal/15 p-6 text-center space-y-3');
+            empty.appendChild(el('p', 'font-serif text-xl text-sb-charcoal', 'Click Anything on the Page'));
+            empty.appendChild(
+              el(
+                'p',
+                'text-xs text-[#6B655E] leading-relaxed',
+                'Click any headline, paragraph, button, or photograph in the preview on the left to edit it here right away—or switch to the Page Fields or SEO tabs above.'
+              )
+            );
+            const quickPageBtn = el('button', 'border border-sb-charcoal/25 bg-white px-4 py-2 text-xs font-bold hover:border-sb-gold-brushed cursor-pointer', 'Browse All Page Fields');
+            quickPageBtn.type = 'button';
+            quickPageBtn.addEventListener('click', () => {
+              document.querySelector('[data-inspector-tab="page"]')?.click();
+            });
+            empty.appendChild(quickPageBtn);
+            body.appendChild(empty);
+            return;
+          }
+
+          const { docId: selDoc, path: selPath, kind: selKind, label: selLabel } = state.selectedElement;
+          const selData = state.draftDocs[selDoc];
+          const val = getByPath(selData, selPath);
+
+          const metaBox = el('div', 'flex items-center justify-between gap-2 border-b border-sb-charcoal/10 pb-3');
+          metaBox.appendChild(el('span', 'text-xs font-bold uppercase tracking-wider text-[#8A6B2F]', selLabel || selPath));
+          const docMeta = state.docsMeta.find((d) => d.id === selDoc);
+          metaBox.appendChild(el('span', 'text-[10px] px-2 py-0.5 bg-sb-linen text-[#6B655E]', docMeta?.label || selDoc));
+          body.appendChild(metaBox);
+
+          if (selDoc === 'pages/locations' && selPath.startsWith('template.')) {
+            body.appendChild(
+              el(
+                'div',
+                'bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950 leading-relaxed',
+                'Tip: This wording is shared across all 8 town pages. Keep {town}, {countyOrRegion}, and {postcodes} where you want the town name to appear.'
+              )
+            );
+          }
+
+          if (selKind === 'image' && isImageObject(val)) {
+            body.appendChild(buildImageEditorCard(selDoc, selPath, selLabel || 'Photo', val, true));
+          } else if (selKind === 'link' && isLinkObject(val)) {
+            body.appendChild(buildLinkEditorCard(selDoc, selPath, selLabel || 'Button / Link', val));
+          } else if (typeof val === 'string') {
+            body.appendChild(buildFieldNode(selDoc, selLabel || 'Text', val, selPath, true));
+            body.appendChild(
+              el('p', 'text-[11px] text-[#6B655E]', 'Tip: You can also double-click text directly on the page to type inline.')
+            );
+          } else if (val !== undefined) {
+            body.appendChild(buildFieldNode(selDoc, selLabel || 'Field', val, selPath, true));
+          }
+
+          const openDashBtn = el('button', 'w-full border border-sb-charcoal/20 py-2 text-xs font-bold text-sb-charcoal hover:border-sb-gold-brushed cursor-pointer', 'Open Full Page in Dashboard →');
+          openDashBtn.type = 'button';
+          openDashBtn.addEventListener('click', () => {
+            state.activeDocId = selDoc;
+            switchTab('dashboard');
+          });
+          body.appendChild(openDashBtn);
+        } else if (state.inspectorTab === 'page') {
+          const activeData = state.draftDocs[state.activeDocId];
+          const activeMeta = state.docsMeta.find((d) => d.id === state.activeDocId);
+          body.appendChild(el('p', 'font-serif text-xl text-sb-charcoal border-b border-sb-charcoal/10 pb-2', activeMeta?.label || state.activeDocId));
+          for (const [k, v] of Object.entries(activeData || {})) {
+            if (k === 'seo') continue;
+            body.appendChild(buildFieldNode(state.activeDocId, k, v, k, true));
+          }
+        } else if (state.inspectorTab === 'seo') {
+          const activeData = state.draftDocs[state.activeDocId];
+          if (activeData && activeData.seo) {
+            body.appendChild(buildSeoCard(state.activeDocId, activeData.seo));
+          } else {
+            body.appendChild(el('p', 'text-sm text-[#6B655E]', 'Global settings do not have per-page SEO tags. Select any website page to edit its SEO title and description.'));
+          }
+        }
+      }
+
+      // ---------- Iframe Bridge Message Handling ----------
+      window.addEventListener('message', (event) => {
+        if (!isSameOriginMessage(event)) return;
+        const msg = event.data;
+        if (!msg || typeof msg !== 'object') return;
+
+        if (msg.type === 'CMS_BRIDGE_READY') {
+          const pathname = msg.pathname || '/';
+          state.activeVisualPath = pathname;
+          state.activeDocId = resolveDocIdForPath(pathname);
+          if (openLiveLink) openLiveLink.href = pathname;
+          if (visualSelect) {
+            const matchOpt = Array.from(visualSelect.options).find((o) => o.value === pathname);
+            if (matchOpt) visualSelect.value = pathname;
+          }
+          setVisualInteractionMode(state.interactionMode);
+          pushDraftsToIframe();
+          renderInspector();
+        } else if (msg.type === 'CMS_SELECT') {
+          state.selectedElement = {
+            docId: msg.docId,
+            path: msg.path,
+            kind: msg.kind || 'text',
+            label: msg.label || msg.path,
+          };
+          state.inspectorTab = 'selected';
+          document.querySelectorAll('.cms-insp-tab').forEach((b) => {
+            const active = b.getAttribute('data-inspector-tab') === 'selected';
+            b.className = active
+              ? 'cms-insp-tab py-2.5 text-[11px] uppercase tracking-wider font-bold border-b-2 border-sb-gold-brushed text-sb-charcoal bg-white cursor-pointer'
+              : 'cms-insp-tab py-2.5 text-[11px] uppercase tracking-wider font-bold border-b-2 border-transparent text-[#6B655E] hover:text-sb-charcoal cursor-pointer';
+          });
+          document.getElementById('cms-inspector-aside')?.classList.remove('hidden');
+          const toggleBtn = document.getElementById('cms-toggle-inspector');
+          if (toggleBtn) toggleBtn.textContent = 'Hide Panel';
+          renderInspector();
+        } else if (msg.type === 'CMS_INLINE_EDIT') {
+          if (msg.docId && msg.path && state.draftDocs[msg.docId]) {
+            setByPath(state.draftDocs[msg.docId], msg.path, msg.value);
+            updateDirtyUI();
+            if (
+              state.selectedElement &&
+              state.selectedElement.docId === msg.docId &&
+              state.selectedElement.path === msg.path &&
+              state.inspectorTab === 'selected'
+            ) {
+              renderInspector();
+            }
+          }
+        }
+      });
+
+      // ---------- Tab 2: Content Dashboard ----------
+      const docSearchInput = document.getElementById('cms-doc-search');
+      docSearchInput?.addEventListener('input', renderDocList);
+
+      function renderDocList() {
+        const list = document.getElementById('cms-doc-list');
+        if (!list) return;
+        list.textContent = '';
+
+        const q = (docSearchInput?.value || '').trim().toLowerCase();
+        const groups = new Map();
+        for (const doc of state.docsMeta) {
+          if (
+            q &&
+            !doc.label.toLowerCase().includes(q) &&
+            !doc.description.toLowerCase().includes(q) &&
+            !doc.route.toLowerCase().includes(q)
+          ) {
+            continue;
+          }
+          if (!groups.has(doc.group)) groups.set(doc.group, []);
+          groups.get(doc.group).push(doc);
+        }
+
+        for (const [groupName, items] of groups.entries()) {
+          const groupDiv = el('div', 'space-y-1');
+          groupDiv.appendChild(el('p', 'text-[10px] uppercase tracking-[0.2em] font-bold text-[#8A6B2F] px-2 pb-1', groupName));
+
+          for (const doc of items) {
+            const isSelected = doc.id === state.activeDocId;
+            const isDirty = state.dirtyDocs.has(doc.id);
+            const btn = el(
+              'button',
+              `w-full text-left px-3 py-2 text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                isSelected
+                  ? 'bg-sb-obsidian text-sb-alabaster font-bold'
+                  : 'text-sb-charcoal hover:bg-sb-linen'
+              }`
+            );
+            btn.type = 'button';
+            btn.appendChild(el('span', 'truncate', doc.label));
+            if (isDirty) {
+              const dot = el('span', 'w-2 h-2 rounded-full bg-sb-gold-brushed shrink-0');
+              dot.title = 'Unsaved edits';
+              btn.appendChild(dot);
+            }
+            btn.addEventListener('click', () => {
+              state.activeDocId = doc.id;
+              renderDocList();
+              renderDashboardEditor();
+            });
+            groupDiv.appendChild(btn);
+          }
+
+          list.appendChild(groupDiv);
+        }
+      }
+
+      function renderDashboardEditor() {
+        const container = document.getElementById('cms-dashboard-editor');
+        if (!container) return;
+        container.textContent = '';
+
+        const meta = state.docsMeta.find((d) => d.id === state.activeDocId);
+        const data = state.draftDocs[state.activeDocId];
+        if (!meta || !data) return;
+
+        // Header bar
+        const head = el('div', 'bg-white border border-sb-charcoal/15 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4');
+        const info = el('div');
+        info.appendChild(el('span', 'text-[10px] uppercase tracking-[0.25em] font-bold text-[#8A6B2F] block mb-1', meta.group));
+        info.appendChild(el('h1', 'font-serif text-3xl text-sb-charcoal font-light', meta.label));
+        info.appendChild(el('p', 'text-sm text-[#6B655E] mt-1', meta.description));
+        head.appendChild(info);
+
+        const actions = el('div', 'flex flex-wrap items-center gap-2 shrink-0');
+        const visBtn = el('button', 'bg-sb-obsidian text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-4 py-2 text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer', 'Edit Visually');
+        visBtn.type = 'button';
+        visBtn.addEventListener('click', () => {
+          switchTab('visual');
+          navigateVisualFrame(meta.route);
+        });
+        actions.appendChild(visBtn);
+
+        const liveA = el('a', 'border border-sb-charcoal/25 px-4 py-2 text-xs uppercase tracking-wider font-bold text-sb-charcoal hover:border-sb-gold-brushed', 'View Live ↗');
+        liveA.href = meta.route;
+        liveA.target = '_blank';
+        liveA.rel = 'noopener';
+        actions.appendChild(liveA);
+        head.appendChild(actions);
+        container.appendChild(head);
+
+        if (meta.id === 'pages/locations') {
+          container.appendChild(
+            el(
+              'div',
+              'bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950 leading-relaxed',
+              'Location Pages Tip: The "Template" section defines wording shared across every Essex town page (keep {town}, {countyOrRegion}, and {postcodes} intact). Edit the "Towns" cards below to customize each town’s individual story and delivery radius.'
+            )
+          );
+        }
+
+        if (meta.id === 'global/delivery') {
+          container.appendChild(
+            el(
+              'div',
+              'bg-white border border-sb-charcoal/15 p-4 text-xs text-[#2A2A2A] leading-relaxed',
+              'Delivery Settings: Valid postcode prefixes (e.g., RM1, CM14) and standard delivery thresholds used across delivery validation.'
+            )
+          );
+        }
+
+        for (const [k, v] of Object.entries(data)) {
+          container.appendChild(buildFieldNode(meta.id, k, v, k, false));
+        }
+      }
+
+      // ---------- Tab 3 & Modal: Media Library & Client Image Optimizer ----------
+      async function compressImageFile(file, preset) {
+        const isTransparentPng = preset === 'logo' || file.type === 'image/png' && preset === 'logo';
+        const maxDim = preset === 'hero' ? 2000 : preset === 'card' ? 1400 : 1200;
+
+        let bitmap;
+        if ('createImageBitmap' in window) {
+          bitmap = await createImageBitmap(file);
+        } else {
+          bitmap = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = URL.createObjectURL(file);
+          });
+        }
+
+        const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+        const w = Math.max(1, Math.round(bitmap.width * scale));
+        const h = Math.max(1, Math.round(bitmap.height * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas 2D context unavailable.');
+        ctx.drawImage(bitmap, 0, 0, w, h);
+        if (typeof bitmap.close === 'function') bitmap.close();
+
+        const mime = isTransparentPng ? 'image/png' : 'image/jpeg';
+        const ext = isTransparentPng ? 'png' : 'jpg';
+        const dataUrl = canvas.toDataURL(mime, isTransparentPng ? undefined : 0.85);
+        const base64 = dataUrl.split(',')[1] || '';
+        const byteLength = Math.floor((base64.length * 3) / 4);
+        return { dataUrl, base64, ext, byteLength, width: w, height: h };
+      }
+
+      function buildUploadWidget(containerEl, onUploadedSelect) {
+        containerEl.textContent = '';
+        containerEl.appendChild(el('p', 'text-xs uppercase tracking-wider font-bold text-[#8A6B2F]', 'Upload & Optimise New Photo'));
+
+        const controls = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-3');
+
+        const presetWrap = el('div', 'space-y-1');
+        presetWrap.appendChild(el('label', 'block text-[10px] font-bold uppercase tracking-wider text-[#2A2A2A]', 'Size Preset'));
+        const presetSelect = document.createElement('select');
+        presetSelect.className = 'w-full bg-sb-alabaster border border-sb-charcoal/20 px-2.5 py-1.5 text-xs';
+        [
+          ['hero', 'Hero / Full-Bleed (max 2000px JPG)'],
+          ['card', 'Card / Portrait (max 1400px JPG)'],
+          ['logo', 'Logo / Transparent PNG'],
+        ].forEach(([val, lbl]) => {
+          const o = document.createElement('option');
+          o.value = val;
+          o.textContent = lbl;
+          presetSelect.appendChild(o);
+        });
+        presetWrap.appendChild(presetSelect);
+
+        const folderWrap = el('div', 'space-y-1');
+        folderWrap.appendChild(el('label', 'block text-[10px] font-bold uppercase tracking-wider text-[#2A2A2A]', 'Save Into Folder'));
+        const folderSelect = document.createElement('select');
+        folderSelect.className = 'w-full bg-sb-alabaster border border-sb-charcoal/20 px-2.5 py-1.5 text-xs';
+        [
+          ['uploads', 'uploads/ (Recommended)'],
+          ['editorial', 'editorial/'],
+        ].forEach(([val, lbl]) => {
+          const o = document.createElement('option');
+          o.value = val;
+          o.textContent = lbl;
+          folderSelect.appendChild(o);
+        });
+        folderWrap.appendChild(folderSelect);
+
+        const nameWrap = el('div', 'space-y-1');
+        nameWrap.appendChild(el('label', 'block text-[10px] font-bold uppercase tracking-wider text-[#2A2A2A]', 'Filename (Optional)'));
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.placeholder = 'e.g. spring-peony-bouquet';
+        nameInput.className = 'w-full bg-sb-alabaster border border-sb-charcoal/20 px-2.5 py-1.5 text-xs';
+        nameWrap.appendChild(nameInput);
+
+        controls.appendChild(presetWrap);
+        controls.appendChild(folderWrap);
+        controls.appendChild(nameWrap);
+        containerEl.appendChild(controls);
+
+        const dropZone = el('label', 'block border-2 border-dashed border-sb-charcoal/25 hover:border-sb-gold-brushed bg-sb-alabaster p-5 text-center cursor-pointer transition-colors');
+        dropZone.appendChild(el('p', 'text-sm font-medium text-sb-charcoal', 'Click to choose a photo or drag & drop here'));
+        dropZone.appendChild(el('p', 'text-xs text-[#6B655E] mt-1', 'Supports JPEG, PNG, and WebP • Automatically resized & compressed'));
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'image/jpeg,image/png,image/webp';
+        fileInput.className = 'hidden';
+        dropZone.appendChild(fileInput);
+        containerEl.appendChild(dropZone);
+
+        const statusLine = el('p', 'hidden text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-2');
+        containerEl.appendChild(statusLine);
+
+        async function handleFile(file) {
+          if (!file) return;
+          statusLine.classList.remove('hidden');
+          statusLine.className = 'text-xs font-medium text-[#2A2A2A] bg-sb-linen border border-sb-charcoal/10 px-3 py-2';
+          statusLine.textContent = `Optimising "${file.name}" (${formatBytes(file.size)})...`;
+
+          try {
+            const res = await compressImageFile(file, presetSelect.value);
+            const slug = slugifyFilename(nameInput.value || file.name);
+            const folder = folderSelect.value === 'editorial' ? 'editorial' : 'uploads';
+            const repoPath = `public/images/${folder}/${slug}.${res.ext}`;
+            const publicPath = `/images/${folder}/${slug}.${res.ext}`;
+
+            state.pendingUploads.set(repoPath, {
+              path: repoPath,
+              publicPath,
+              base64: res.base64,
+              dataUrl: res.dataUrl,
+              size: res.byteLength,
+              origSize: file.size,
+              name: `${slug}.${res.ext}`,
+            });
+            state.pendingDeletes.delete(repoPath);
+            state.previewBlobs[publicPath] = res.dataUrl;
+
+            statusLine.className = 'text-xs font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-2';
+            statusLine.textContent = `Ready: ${publicPath} (${formatBytes(file.size)} → ${formatBytes(res.byteLength)}, ${res.width}×${res.height}px). Click Publish Changes when finished.`;
+
+            updateDirtyUI();
+            renderMediaLibrary();
+            if (typeof onUploadedSelect === 'function') {
+              onUploadedSelect(publicPath);
+            }
+          } catch (err) {
+            statusLine.className = 'text-xs font-medium text-red-800 bg-red-50 border border-red-200 px-3 py-2';
+            statusLine.textContent = err instanceof Error ? err.message : 'Unable to process this image.';
+          }
+        }
+
+        fileInput.addEventListener('change', () => {
+          if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+          fileInput.value = '';
+        });
+        dropZone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropZone.classList.add('border-sb-gold-brushed');
+        });
+        dropZone.addEventListener('dragleave', () => {
+          dropZone.classList.remove('border-sb-gold-brushed');
+        });
+        dropZone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('border-sb-gold-brushed');
+          if (e.dataTransfer?.files?.[0]) handleFile(e.dataTransfer.files[0]);
+        });
+      }
+
+      async function loadMedia() {
+        try {
+          const res = await fetch('/api/cms/media/');
+          const data = await res.json();
+          if (res.ok) {
+            state.mediaItems = data.items || [];
+            state.mediaFolders = data.folders || [];
+            renderMediaLibrary();
+          }
+        } catch {
+          showToast('Unable to load media library.', 'error');
+        }
+      }
+
+      function getCombinedMediaList() {
+        const map = new Map();
+        for (const item of state.mediaItems) {
+          if (!state.pendingDeletes.has(item.repoPath)) {
+            map.set(item.path, item);
+          }
+        }
+        for (const up of state.pendingUploads.values()) {
+          map.set(up.publicPath, {
+            path: up.publicPath,
+            repoPath: up.path,
+            folder: up.path.includes('/editorial/') ? 'editorial' : 'uploads',
+            name: up.name,
+            size: up.size,
+            pending: true,
+            usedIn: [],
+          });
+        }
+        return Array.from(map.values()).sort((a, b) => a.path.localeCompare(b.path));
+      }
+
+      function renderMediaCards({ gridEl, folderTabsEl, searchVal, folderFilter, onFolderClick, pickMode, onPick }) {
+        const list = getCombinedMediaList();
+        const folders = Array.from(new Set(list.map((i) => i.folder))).sort();
+
+        if (folderTabsEl) {
+          folderTabsEl.textContent = '';
+          ['all', ...folders].forEach((f) => {
+            const active = folderFilter === f;
+            const btn = el(
+              'button',
+              `px-3 py-1 text-xs uppercase tracking-wider font-bold border cursor-pointer ${
+                active
+                  ? 'bg-sb-obsidian text-white border-sb-obsidian'
+                  : 'bg-white text-sb-charcoal border-sb-charcoal/20 hover:border-sb-gold-brushed'
+              }`,
+              f === 'all' ? 'All Photos' : f
+            );
+            btn.type = 'button';
+            btn.addEventListener('click', () => onFolderClick(f));
+            folderTabsEl.appendChild(btn);
+          });
+        }
+
+        if (!gridEl) return;
+        gridEl.textContent = '';
+        const q = (searchVal || '').trim().toLowerCase();
+        const filtered = list.filter((item) => {
+          if (folderFilter !== 'all' && item.folder !== folderFilter) return false;
+          if (q && !item.path.toLowerCase().includes(q) && !item.name.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          gridEl.appendChild(el('p', 'text-sm text-[#6B655E] col-span-full py-8 text-center', 'No matching images found.'));
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const card = el('div', 'bg-white border border-sb-charcoal/15 overflow-hidden flex flex-col justify-between');
+          const imgBox = el('div', 'aspect-[4/3] bg-sb-obsidian overflow-hidden relative');
+          const img = document.createElement('img');
+          img.src = resolveThumbnailSrc(item.path);
+          img.alt = item.name;
+          img.loading = 'lazy';
+          img.className = 'w-full h-full object-cover';
+          attachImageFallback(img, item.path);
+          imgBox.appendChild(img);
+
+          if (item.pending) {
+            imgBox.appendChild(el('span', 'absolute top-2 left-2 bg-sb-gold-brushed text-sb-obsidian text-[10px] font-bold uppercase px-2 py-0.5', 'Unsaved Upload'));
+          }
+          card.appendChild(imgBox);
+
+          const body = el('div', 'p-3 space-y-2');
+          body.appendChild(el('p', 'text-xs font-bold text-sb-charcoal truncate', item.name));
+          const usageCount = item.usedIn?.length || 0;
+          const metaRow = el('div', 'flex items-center justify-between text-[11px] text-[#6B655E]');
+          metaRow.appendChild(el('span', '', formatBytes(item.size)));
+          metaRow.appendChild(el('span', usageCount > 0 ? 'text-[#8A6B2F] font-bold' : '', usageCount > 0 ? `Used on ${usageCount} page${usageCount === 1 ? '' : 's'}` : 'Unused'));
+          body.appendChild(metaRow);
+
+          const btnRow = el('div', 'flex items-center gap-2 pt-1');
+          if (pickMode) {
+            const selectBtn = el('button', 'w-full bg-sb-gold-brushed text-sb-obsidian hover:bg-sb-obsidian hover:text-white py-2 text-xs uppercase tracking-wider font-bold cursor-pointer', 'Select Photo');
+            selectBtn.type = 'button';
+            selectBtn.addEventListener('click', () => onPick(item.path));
+            btnRow.appendChild(selectBtn);
+          } else {
+            const copyBtn = el('button', 'flex-1 border border-sb-charcoal/20 py-1.5 text-[11px] font-bold hover:border-sb-gold-brushed cursor-pointer', 'Copy Path');
+            copyBtn.type = 'button';
+            copyBtn.addEventListener('click', async () => {
+              try {
+                await navigator.clipboard.writeText(item.path);
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => { copyBtn.textContent = 'Copy Path'; }, 1400);
+              } catch {
+                // ignore
+              }
+            });
+            btnRow.appendChild(copyBtn);
+
+            const isProtected = item.path === '/images/logo.png' || item.path === '/images/hero.jpg';
+            if (!isProtected) {
+              const delBtn = el('button', 'border border-red-200 text-red-700 hover:bg-red-50 px-2.5 py-1.5 text-[11px] font-bold cursor-pointer', 'Delete');
+              delBtn.type = 'button';
+              delBtn.addEventListener('click', async () => {
+                if (item.pending) {
+                  state.pendingUploads.delete(item.repoPath);
+                  delete state.previewBlobs[item.path];
+                  updateDirtyUI();
+                  renderMediaLibrary();
+                  return;
+                }
+                const warn =
+                  usageCount > 0
+                    ? `Warning: "${item.name}" is currently used on ${usageCount} page(s) (${item.usedIn.map((u) => u.label).join(', ')}). Deleting it will leave a broken image unless you replace it. Queue for deletion?`
+                    : `Queue "${item.name}" for deletion when you next Publish Changes?`;
+                const ok = await openConfirmDialog({
+                  title: 'Delete Studio Photo',
+                  message: warn,
+                  confirmText: 'Queue Deletion',
+                });
+                if (ok) {
+                  state.pendingDeletes.add(item.repoPath);
+                  updateDirtyUI();
+                  renderMediaLibrary();
+                }
+              });
+              btnRow.appendChild(delBtn);
+            }
+          }
+          body.appendChild(btnRow);
+          card.appendChild(body);
+          gridEl.appendChild(card);
+        });
+      }
+
+      function renderMediaLibrary() {
+        renderMediaCards({
+          gridEl: document.getElementById('cms-media-grid'),
+          folderTabsEl: document.getElementById('cms-media-folder-tabs'),
+          searchVal: state.mediaSearch,
+          folderFilter: state.mediaFolderFilter,
+          onFolderClick: (f) => {
+            state.mediaFolderFilter = f;
+            renderMediaLibrary();
+          },
+          pickMode: false,
+        });
+      }
+
+      function renderModalMediaLibrary() {
+        renderMediaCards({
+          gridEl: document.getElementById('cms-modal-media-grid'),
+          folderTabsEl: document.getElementById('cms-modal-folder-tabs'),
+          searchVal: state.modalSearch,
+          folderFilter: state.modalFolderFilter,
+          onFolderClick: (f) => {
+            state.modalFolderFilter = f;
+            renderModalMediaLibrary();
+          },
+          pickMode: true,
+          onPick: (chosenPath) => {
+            document.getElementById('cms-media-dialog')?.close();
+            if (typeof state.mediaPickCallback === 'function') {
+              state.mediaPickCallback(chosenPath);
+            }
+          },
+        });
+      }
+
+      function openMediaPicker(callback) {
+        state.mediaPickCallback = callback;
+        const dlg = document.getElementById('cms-media-dialog');
+        if (!dlg) return;
+        const modalUpload = document.getElementById('cms-modal-upload-box');
+        if (modalUpload) {
+          buildUploadWidget(modalUpload, (newPublicPath) => {
+            dlg.close();
+            if (typeof state.mediaPickCallback === 'function') {
+              state.mediaPickCallback(newPublicPath);
+            }
+          });
+        }
+        renderModalMediaLibrary();
+        if (!state.mediaItems.length) loadMedia().then(renderModalMediaLibrary);
+        dlg.showModal();
+      }
+
+      document.getElementById('cms-media-dialog-close')?.addEventListener('click', () => {
+        document.getElementById('cms-media-dialog')?.close();
+      });
+      document.getElementById('cms-media-search')?.addEventListener('input', (e) => {
+        state.mediaSearch = e.target.value;
+        renderMediaLibrary();
+      });
+      document.getElementById('cms-modal-media-search')?.addEventListener('input', (e) => {
+        state.modalSearch = e.target.value;
+        renderModalMediaLibrary();
+      });
+      document.getElementById('cms-media-refresh')?.addEventListener('click', loadMedia);
+
+      // ---------- Tab 4: Version History ----------
+      async function loadHistory() {
+        const listEl = document.getElementById('cms-history-list');
+        if (!listEl) return;
+        listEl.textContent = '';
+        listEl.appendChild(el('p', 'text-sm text-[#6B655E]', 'Loading change history...'));
+
+        try {
+          const res = await fetch('/api/cms/history/');
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Failed to load history.');
+          state.historyCommits = data.commits || [];
+          renderHistory();
+        } catch (err) {
+          listEl.textContent = '';
+          listEl.appendChild(el('p', 'text-sm text-red-700', err instanceof Error ? err.message : 'Unable to load history.'));
+        }
+      }
+
+      function renderHistory() {
+        const listEl = document.getElementById('cms-history-list');
+        if (!listEl) return;
+        listEl.textContent = '';
+
+        if (!state.historyCommits.length) {
+          listEl.appendChild(el('p', 'text-sm text-[#6B655E]', 'No commits found yet.'));
+          return;
+        }
+
+        state.historyCommits.forEach((c, idx) => {
+          const card = el('div', 'bg-white border border-sb-charcoal/15 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4');
+          const left = el('div', 'space-y-1');
+          left.appendChild(el('p', 'font-serif text-lg text-sb-charcoal', c.message || 'Studio update'));
+          const dateStr = c.date ? new Date(c.date).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+          left.appendChild(
+            el('p', 'text-xs text-[#6B655E]', `${c.authorName || 'Studio'} • ${dateStr} • Version ${c.shortSha}`)
+          );
+          card.appendChild(left);
+
+          const right = el('div', 'flex items-center gap-2 shrink-0');
+          if (c.htmlUrl) {
+            const gh = el('a', 'border border-sb-charcoal/20 px-3 py-1.5 text-xs font-bold hover:border-sb-gold-brushed', 'GitHub ↗');
+            gh.href = c.htmlUrl;
+            gh.target = '_blank';
+            gh.rel = 'noopener';
+            right.appendChild(gh);
+          }
+
+          if (idx > 0) {
+            const restoreBtn = el('button', 'border border-sb-gold-brushed text-[#8A6B2F] hover:bg-sb-gold-brushed hover:text-sb-obsidian px-3.5 py-1.5 text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer', 'Restore');
+            restoreBtn.type = 'button';
+            restoreBtn.addEventListener('click', async () => {
+              const ok = await openConfirmDialog({
+                title: `Restore Version ${c.shortSha}?`,
+                message: `This will restore all site text and settings to "${c.message}" as a new save point. Any current unsaved edits will be overwritten.`,
+                confirmText: 'Restore Version',
+                confirmTone: 'gold',
+              });
+              if (!ok) return;
+
+              try {
+                showToast(`Restoring version ${c.shortSha}...`, 'info');
+                const res = await fetch('/api/cms/revert/', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ commitSha: c.sha }),
+                });
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.error || 'Restore failed.');
+                await loadInitialContent();
+                await loadHistory();
+                showToast(result.message || `Restored version ${c.shortSha}.`, 'success', result.commitUrl, result.shortSha ? `View ${result.shortSha}` : '');
+              } catch (err) {
+                showToast(err instanceof Error ? err.message : 'Restore failed.', 'error');
+              }
+            });
+            right.appendChild(restoreBtn);
+          } else {
+            right.appendChild(el('span', 'text-[10px] uppercase tracking-wider font-bold bg-sb-linen px-2.5 py-1 text-[#8A6B2F]', 'Current'));
+          }
+
+          card.appendChild(right);
+          listEl.appendChild(card);
+        });
+      }
+
+      document.getElementById('cms-history-refresh')?.addEventListener('click', loadHistory);
+
+      // ---------- Discard & Publish Flows ----------
+      document.getElementById('cms-discard-btn')?.addEventListener('click', async () => {
+        const ok = await openConfirmDialog({
+          title: 'Discard Unsaved Changes?',
+          message: 'All unpublished text edits, photo changes, and queued uploads in this session will be reverted to the live version.',
+          confirmText: 'Discard Changes',
+        });
+        if (!ok) return;
+
+        state.draftDocs = deepClone(state.originalDocs);
+        state.pendingUploads.clear();
+        state.pendingDeletes.clear();
+        state.previewBlobs = {};
+        updateDirtyUI();
+        renderInspector();
+        renderDashboardEditor();
+        renderMediaLibrary();
+        showToast('Unsaved changes discarded.', 'info');
+      });
+
+      const publishDlg = document.getElementById('cms-publish-dialog');
+      document.getElementById('cms-publish-btn')?.addEventListener('click', () => {
+        const list = document.getElementById('cms-publish-summary-list');
+        const errBox = document.getElementById('cms-publish-error');
+        if (errBox) errBox.classList.add('hidden');
+        if (list) {
+          list.textContent = '';
+          for (const docId of state.dirtyDocs) {
+            const meta = state.docsMeta.find((d) => d.id === docId);
+            list.appendChild(el('li', 'text-sb-charcoal font-medium', `• Update page/settings: ${meta?.label || docId}`));
+          }
+          for (const up of state.pendingUploads.values()) {
+            list.appendChild(el('li', 'text-emerald-800 font-medium', `• Upload new photo: ${up.publicPath} (${formatBytes(up.size)})`));
+          }
+          for (const delPath of state.pendingDeletes) {
+            list.appendChild(el('li', 'text-red-800 font-medium', `• Delete photo: ${delPath}`));
+          }
+        }
+        publishDlg?.showModal();
+      });
+
+      document.getElementById('cms-publish-dialog-close')?.addEventListener('click', () => publishDlg?.close());
+      document.getElementById('cms-publish-cancel')?.addEventListener('click', () => publishDlg?.close());
+
+      document.getElementById('cms-publish-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const confirmBtn = document.getElementById('cms-publish-confirm');
+        const noteInput = document.getElementById('cms-publish-note');
+        const errBox = document.getElementById('cms-publish-error');
+
+        if (errBox) errBox.classList.add('hidden');
+        if (confirmBtn) {
+          confirmBtn.disabled = true;
+          confirmBtn.textContent = 'Publishing...';
+        }
+
+        try {
+          const changes = {};
+          for (const docId of state.dirtyDocs) {
+            changes[docId] = state.draftDocs[docId];
+          }
+          const uploads = Array.from(state.pendingUploads.values()).map((u) => ({
+            path: u.path,
+            base64: u.base64,
+          }));
+          const deletes = Array.from(state.pendingDeletes);
+
+          const res = await fetch('/api/cms/publish/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              changes,
+              uploads,
+              deletes,
+              summary: noteInput?.value || '',
+            }),
+          });
+          const result = await res.json();
+          if (!res.ok) throw new Error(result.error || 'Unable to publish changes.');
+
+          for (const docId of state.dirtyDocs) {
+            state.originalDocs[docId] = deepClone(state.draftDocs[docId]);
+          }
+          state.pendingUploads.clear();
+          state.pendingDeletes.clear();
+          if (noteInput) noteInput.value = '';
+          updateDirtyUI();
+          publishDlg?.close();
+
+          showToast(
+            result.message || 'Changes published!',
+            'success',
+            result.commitUrl,
+            result.shortSha ? `View Commit ${result.shortSha}` : ''
+          );
+
+          await loadMedia();
+        } catch (err) {
+          if (errBox) {
+            errBox.textContent = err instanceof Error ? err.message : 'Publishing failed.';
+            errBox.classList.remove('hidden');
+          }
+        } finally {
+          if (confirmBtn) {
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = 'Publish Now';
+          }
+        }
+      });
+
+      window.addEventListener('beforeunload', (e) => {
+        const total = state.dirtyDocs.size + state.pendingUploads.size + state.pendingDeletes.size;
+        if (total > 0) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+      // ---------- Initial Boot ----------
+      async function loadInitialContent() {
+        const res = await fetch('/api/cms/content/');
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to load content.');
+
+        state.docsMeta = data.docs || [];
+        state.originalDocs = data.documents || {};
+        state.draftDocs = deepClone(state.originalDocs);
+        state.headSha = data.headSha || '';
+        state.storageMode = data.storageMode || 'local';
+
+        updateDirtyUI();
+        renderInspector();
+        renderDocList();
+        renderDashboardEditor();
+      }
+
+      const mainUploadBox = document.getElementById('cms-media-upload-box');
+      if (mainUploadBox) buildUploadWidget(mainUploadBox);
+
+      loadInitialContent().then(() => {
+        loadMedia();
+      }).catch((err) => {
+        showToast(err instanceof Error ? err.message : 'Failed to initialize Studio.', 'error');
+      });
+    })();
+  </script>
+</Layout>

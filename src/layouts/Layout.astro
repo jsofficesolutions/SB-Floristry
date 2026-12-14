@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import CartModal from '../components/CartModal.astro';
 import { ViewTransitions } from 'astro:transitions';
 import { features } from '../config/features';
+import siteData from '../data/cms/global/site.json';
 
 interface Props {
   title: string;
@@ -11,6 +12,7 @@ interface Props {
   robots?: string;
   theme?: 'light' | 'dark';
   minimalChrome?: boolean;
+  disableViewTransitions?: boolean;
   includeLocalBusinessSchema?: boolean;
   ogImage?: string;
 }
@@ -21,43 +23,32 @@ const {
   robots = 'index, follow',
   theme = 'light',
   minimalChrome = false,
+  disableViewTransitions = false,
   includeLocalBusinessSchema = false,
-  ogImage = 'https://www.sbfloristry.co.uk/images/hero.jpg',
+  ogImage = siteData.brand.defaultOgImage,
 } = Astro.props;
 
-const cleanTitle = title?.includes('SB Floristry') ? title : `${title} | SB Floristry`;
+const brandName = siteData.brand.name;
+const cleanTitle = title?.includes(brandName) ? title : `${title} | ${brandName}`;
 const canonicalUrl = new URL(Astro.url.pathname, 'https://www.sbfloristry.co.uk').toString();
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': ['Florist', 'LocalBusiness'],
-  name: 'SB Floristry',
-  description:
-    'Mother-and-daughter luxury floral design studio in Romford, Essex, crafting bespoke bouquets, wedding installations, corporate florals, gothic botanical designs, and dignified sympathy tributes across Essex and Greater London.',
-  image: 'https://www.sbfloristry.co.uk/images/hero.jpg',
+  name: brandName,
+  description: siteData.schema.description,
+  image: siteData.brand.defaultOgImage,
   '@id': 'https://www.sbfloristry.co.uk/#studio',
   url: 'https://www.sbfloristry.co.uk',
-  telephone: '+447712707849',
-  email: 'info@sbfloristry.co.uk',
+  telephone: siteData.contact.telephoneInternational,
+  email: siteData.contact.email,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Romford',
     addressRegion: 'Essex',
     addressCountry: 'GB',
   },
-  areaServed: [
-    'Romford',
-    'Brentwood',
-    'Chigwell',
-    'Chelmsford',
-    'Epping',
-    'Gidea Park',
-    'Upminster',
-    'Hornchurch',
-    'Loughton',
-    'Essex',
-    'Greater London',
-  ],
+  areaServed: siteData.schema.areaServed,
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -72,7 +63,7 @@ const localBusinessSchema = {
       closes: '14:00',
     },
   ],
-  priceRange: '£££',
+  priceRange: siteData.schema.priceRange,
 };
 
 const isDark = theme === 'dark';
@@ -88,7 +79,7 @@ const isDark = theme === 'dark';
   <meta name="robots" content={robots} />
   <link rel="canonical" href={canonicalUrl} />
 
-  <ViewTransitions />
+  {!disableViewTransitions && <ViewTransitions />}
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
@@ -96,7 +87,22 @@ const isDark = theme === 'dark';
   <meta property="og:title" content={cleanTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
-  <meta property="og:site_name" content="SB Floristry" />
+  <meta property="og:site_name" content={brandName} />
+
+  <script
+    is:inline
+    define:vars={{
+      defaultSuccessHeading: siteData.enquiryDefaults.successHeading,
+      defaultSuccessBody: siteData.enquiryDefaults.successBody,
+      defaultErrorFallback: siteData.enquiryDefaults.errorFallback,
+    }}
+  >
+    window.__sbEnquiryDefaults = {
+      successHeading: defaultSuccessHeading,
+      successBody: defaultSuccessBody,
+      errorFallback: defaultErrorFallback,
+    };
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
@@ -339,9 +345,11 @@ const isDark = theme === 'dark';
           e.preventDefault();
           const btn = form.querySelector('button[type="submit"]');
           const statusBox = form.querySelector('[data-form-status]');
-          const successHeading = form.dataset.successHeading || 'Thank You — Your Enquiry Is With Us';
+          const defaults = window.__sbEnquiryDefaults || {};
+          const successHeading = form.dataset.successHeading || defaults.successHeading || 'Thank You — Your Enquiry Is With Us';
           const successBody =
             form.dataset.successBody ||
+            defaults.successBody ||
             'Your message has reached Sonja and Biljana at our Romford studio. We read every enquiry personally and will reply within 24 to 48 hours. If your enquiry is urgent—particularly regarding a funeral tribute—please call us directly on 07712 707 849.';
           const isDarkForm = form.dataset.darkForm === 'true';
           const origText = btn ? btn.textContent.trim() : 'Send';
@@ -385,6 +393,7 @@ const isDark = theme === 'dark';
                 : 'p-4 mb-4 text-xs tracking-wider bg-red-50 text-red-800 border border-red-200 block';
               statusBox.textContent =
                 err.message ||
+                (window.__sbEnquiryDefaults && window.__sbEnquiryDefaults.errorFallback) ||
                 'There was an issue sending your enquiry. Please call 07712 707 849 or email info@sbfloristry.co.uk.';
             }
             if (btn) {
@@ -395,6 +404,25 @@ const isDark = theme === 'dark';
         });
       });
     });
+
+    (function loadStudioVisualBridge() {
+      try {
+        if (window.self === window.top) return;
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('studioPreview') === '1') {
+          window.sessionStorage.setItem('sb_studio_visual', '1');
+        }
+        if (window.sessionStorage.getItem('sb_studio_visual') !== '1') return;
+        if (document.getElementById('sb-studio-visual-bridge')) return;
+        const script = document.createElement('script');
+        script.id = 'sb-studio-visual-bridge';
+        script.src = '/studio-visual-bridge.js';
+        script.defer = true;
+        document.head.appendChild(script);
+      } catch {
+        // ignore sandboxed frame checks
+      }
+    })();
   </script>
 </body>
 </html>

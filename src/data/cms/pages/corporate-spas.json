@@ -1,0 +1,155 @@
+{
+  "seo": {
+    "title": "Luxury Spa & Wellness Florist Essex & London | SB Floristry",
+    "description": "Calm, humidity-resilient weekly flowers for luxury spas, clinics, salons, and wellness retreats in Essex & London. Request a floral proposal.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/collection-signature.jpg"
+  },
+  "hero": {
+    "image": {
+      "src": "/images/collection-signature.jpg",
+      "alt": "Calm minimalist floral design for luxury spas and wellness clinics",
+      "position": "50% 50%"
+    },
+    "breadcrumbParent": {
+      "label": "Corporate & Hospitality",
+      "href": "/corporate/"
+    },
+    "breadcrumbCurrent": "Spas & Wellness",
+    "eyebrow": "Spas, Aesthetic Clinics & Luxury Salons • Essex & London",
+    "heading": "Calm, Minimalist Floral Design for Spas and Wellness Spaces",
+    "subheading": "Pared-back, humidity-resilient weekly flowers and botanical styling for luxury spas, wellness retreats, aesthetic clinics, and salons across Essex and London—delivered quietly before your first appointment.",
+    "primaryCta": {
+      "label": "Request a Sensory Floral Proposal",
+      "href": "/contact/?service=spas-wellness"
+    },
+    "secondaryCta": {
+      "label": "See How We Style Wellness Spaces ↓",
+      "href": "#wellness-spaces"
+    }
+  },
+  "reality": {
+    "eyebrow": "Practical Botanical Craft",
+    "heading": "Built for Humidity, Clean Lines, and Sensitive Spaces",
+    "paragraphs": [
+      "Wellness spaces place completely different demands on cut flowers than a standard reception or retail shop. Heavy, overly perfumed stems can clash with treatment oils, dusty pollen creates mess on pale stone counters, and delicate blooms wilt rapidly near heated pools or warm treatment rooms.",
+      "At SB Floristry, we style spas, private aesthetic clinics, and luxury salons across Essex and London with calm, uncluttered botanical arrangements chosen specifically for your climate. Using sculptural, long-lasting stems—such as white orchids, sleek calla lilies, waxy anthuriums, and fragrant eucalyptus—we keep your interiors looking fresh, serene, and unhurried from Monday through Sunday."
+    ],
+    "pillars": [
+      {
+        "title": "Humidity-Resilient Stems",
+        "description": "Varieties selected to hold their crisp structure in warm reception lounges and thermal suites."
+      },
+      {
+        "title": "Scent- & Pollen-Conscious",
+        "description": "Clean, low-pollen blooms that never overpower your chosen essential oils or treatment rooms."
+      },
+      {
+        "title": "Quiet Pre-Opening Swaps",
+        "description": "Fresh arrangements delivered and changed over before your first client walks in."
+      },
+      {
+        "title": "Vessel Loan & Simple Billing",
+        "description": "Tactile stone, ceramic, or glass vessels included on rotation with clear monthly invoicing."
+      }
+    ]
+  },
+  "spaces": {
+    "eyebrow": "Where We Style",
+    "heading": "Pared-Back Detail Across Every Touchpoint",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Reception Desks & Waiting Lounges",
+        "description": "Welcoming, architectural focal pieces for spa receptions, aesthetic clinics in Chigwell and Brentwood, and luxury hair or beauty salons. Designed to calm the eye the moment clients arrive without crowding your desk space.",
+        "image": {
+          "src": "/images/collection-signature.jpg",
+          "alt": "Calm minimalist floral display on a spa reception desk",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "02",
+        "title": "Treatment Suites & Consultation Rooms",
+        "description": "Quiet, low-profile bud vases and minimalist single-stem studies—such as a single arching orchid or crisp eucalyptus sprig—that soften clinical surfaces while keeping rooms serene and completely uncluttered.",
+        "image": {
+          "src": "/images/product-pure-elegance.jpg",
+          "alt": "Minimalist white blooms and botanical accents for treatment suites",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "03",
+        "title": "Poolside, Hydrotherapy & Relaxation Lounges",
+        "description": "Moisture-tolerant botanical displays, glossy structural foliage, and stone-vessel arrangements selected to thrive in warm, humid air without drooping mid-week.",
+        "image": {
+          "src": "/images/product-wild-meadow.jpg",
+          "alt": "Humidity-resilient botanical foliage for thermal and relaxation lounges",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "04",
+        "title": "Clinic Launches, Press Previews & Wellness Evenings",
+        "description": "Opening a new treatment wing, hosting a skincare brand preview, or welcoming VIP members for an evening event? We provide one-off botanical installations, table accents, and luxury gifting tailored to your brand palette.",
+        "image": {
+          "src": "/images/gallery-4.jpg",
+          "alt": "Botanical floral installation for a wellness clinic launch or press preview",
+          "position": "50% 50%"
+        }
+      }
+    ]
+  },
+  "mechanics": {
+    "eyebrow": "Account Mechanics",
+    "heading": "Consistent Freshness, Zero Extra Admin",
+    "steps": [
+      {
+        "number": "01",
+        "title": "On-Site Walkthrough",
+        "description": "We visit your spa, clinic, or salon to check room temperatures, natural light, and surface finishes—discussing whether you prefer purely unscented minimalism or subtle natural herbs like rosemary and eucalyptus."
+      },
+      {
+        "number": "02",
+        "title": "Tailored Weekly Proposal",
+        "description": "We send a clear proposal covering vessel finishes, stem styles, placement points, and monthly pricing (weekly accounts start from £100 per week)."
+      },
+      {
+        "number": "03",
+        "title": "Quiet Weekly Rotations",
+        "description": "Each week, we arrive at your agreed quiet window, swap your vessels cleanly, and leave zero petals or water marks behind."
+      }
+    ]
+  },
+  "coverage": {
+    "eyebrow": "Essex & Greater London",
+    "heading": "Serving Local Clinics, Salons & London Retreats",
+    "body": "From our Romford design studio, we care for weekly wellness accounts across Romford, Brentwood, Chigwell, Chelmsford, Epping, Loughton, Canary Wharf, and Central London.",
+    "crossLinks": [
+      {
+        "prefix": "Managing a hotel spa alongside guest lobbies and dining rooms?",
+        "link": {
+          "label": "Explore Hotels & Boutiques →",
+          "href": "/corporate/hotels-boutiques/"
+        }
+      },
+      {
+        "prefix": "Planning a brand launch, skincare preview, or VIP stem bar?",
+        "link": {
+          "label": "Explore Corporate Events, PR & Stem Bars →",
+          "href": "/corporate/events/"
+        }
+      }
+    ]
+  },
+  "closingCta": {
+    "eyebrow": "Begin Your Account",
+    "heading": "Request a Sensory Floral Proposal",
+    "body": "Invite Biljana and Sonja to walk your spa, clinic, or salon—or share photos of your reception and treatment rooms for an initial weekly guide. We respond to all commercial enquiries within 24 to 48 hours.",
+    "cta": {
+      "label": "Request a Sensory Floral Proposal",
+      "href": "/contact/?service=spas-wellness"
+    },
+    "directPrefix": "Prefer to speak directly? Call",
+    "directMiddle": "or email"
+  }
+}

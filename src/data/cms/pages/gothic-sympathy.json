@@ -1,0 +1,154 @@
+{
+  "seo": {
+    "title": "Dark Velvet, Black Rose & Alternative Funeral Flowers | SB Floristry",
+    "description": "Dignified bespoke funeral tributes in velvety black roses, deep crimson, and dark botanical foliage across Romford, Essex & London. Direct funeral director liaison.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/editorial/gothic-sympathy-tribute.jpg"
+  },
+  "hero": {
+    "image": {
+      "src": "/images/editorial/gothic-sympathy-tribute.jpg",
+      "alt": "Dignified deep crimson, black rose, and rosemary funeral coffin spray with matte black satin ribbon",
+      "position": "50% 50%"
+    },
+    "breadcrumbParent": {
+      "label": "The Gothic Wing",
+      "href": "/edits/gothic/"
+    },
+    "breadcrumbCurrent": "Dark-Velvet & Alternative Sympathy",
+    "eyebrow": "Compassionate Bespoke Tributes • Romford, Essex & London",
+    "heading": "Deep-Velvet, Black Rose & Alternative Farewell Tributes",
+    "subheading": "For loved ones who never suited traditional pastels—dignified coffin sprays, wreaths, and sheaves hand-crafted with velvety black roses, deep claret, and natural foliage, delivered directly to your funeral director.",
+    "primaryCta": {
+      "label": "Arrange a Gentle Consultation",
+      "href": "#gothic-sympathy-brief"
+    },
+    "phoneCtaLabel": "Call 07712 707 849",
+    "ribbon": "Direct Funeral Director Liaison  •  Handwritten Tribute Cards  •  Unhurried Personal Guidance"
+  },
+  "steps": [
+    {
+      "number": "01",
+      "title": "A Quiet Conversation",
+      "description": "Call 07712 707 849 or send a short note below—there is no pressure to have every detail decided."
+    },
+    {
+      "number": "02",
+      "title": "Hand-Crafted With Meaning",
+      "description": "Fresh velvety black roses, deep oxblood blooms, rosemary, and dark foliage arranged in our Romford studio."
+    },
+    {
+      "number": "03",
+      "title": "Direct Funeral Liaison",
+      "description": "We confirm arrival times directly with your funeral director and deliver in person ahead of the service."
+    }
+  ],
+  "tributes": {
+    "eyebrow": "Thoughtful Farewell Designs",
+    "heading": "Deep-Velvet & Personal Tributes",
+    "intro": "Every tribute is crafted by hand using fresh, natural-stemmed flowers and foliage—guided gently around the person you are remembering.",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Deep-Velvet & Black-Rose Coffin Sprays",
+        "guide": "Guide: From £210",
+        "description": "Double-ended organic casket sprays of black roses, crimson Baccara roses, dark calla lilies, rosemary, and olive foliage finished with matte-black satin ribbon.",
+        "image": {
+          "src": "/images/editorial/gothic-sympathy-tribute.jpg",
+          "alt": "Double-ended deep crimson, black rose, and rosemary coffin spray",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "02",
+        "title": "Dark-Botanical Wreaths & Hearts",
+        "guide": "Guide: From £95",
+        "description": "Hand-crafted circular wreaths and hearts layered with deep plum ranunculus, velvety dark blooms, and rich seasonal foliage.",
+        "image": {
+          "src": "/images/editorial/gothic-bouquet-portrait.jpg",
+          "alt": "Dark botanical black rose and calla lily wreath or tribute",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "03",
+        "title": "Tied Noir Sheaves & Family Posies",
+        "guide": "Guide: From £75",
+        "description": "Graceful hand-tied sheaves for the service or intimate dark-velvet posies for close family members to place.",
+        "image": {
+          "src": "/images/editorial/services-bouquets-sculptural.jpg",
+          "alt": "Tied dark crimson and black calla lily sympathy sheaf",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "04",
+        "title": "Bespoke Personal Tributes",
+        "guide": "Guide: Price on Application",
+        "description": "Custom tributes incorporating meaningful dark blooms, herbs, woodland textures, or personalised ribbon wording.",
+        "image": {
+          "src": "/images/editorial/services-bouquets-jewel.jpg",
+          "alt": "Bespoke deep plum and burgundy personal farewell floral tribute",
+          "position": "50% 50%"
+        }
+      }
+    ]
+  },
+  "enquiryForm": {
+    "eyebrow": "Gentle Guidance",
+    "heading": "Arrange a Personal Tribute",
+    "introPrefix": "Share as much or as little as you feel able to below. Sonja or Biljana will respond gently within 24 hours—or call",
+    "introSuffix": "during studio hours.",
+    "successHeading": "Thank You — Your Sympathy Enquiry Is With Us",
+    "successBody": "Sonja or Biljana will review your note gently and reply within 24 hours. If you need immediate reassurance or wish to talk things through, please call 07712 707 849.",
+    "nameLabel": "Your Name *",
+    "phoneLabel": "Telephone Number *",
+    "phoneHint": "Many families prefer a quiet phone call—let us know if you would rather we email",
+    "emailLabel": "Email Address *",
+    "dateLabel": "Date of Service (If Known)",
+    "directorLabel": "Funeral Director & Location (If Known)",
+    "directorPlaceholder": "e.g. Funeral director name in Romford, Brentwood, or London",
+    "tributeTypeLabel": "Tribute Type (Optional)",
+    "tributeOptions": [
+      "Coffin / Casket Spray",
+      "Dark-Velvet Wreath or Heart",
+      "Tied Sheaf or Posy",
+      "Bespoke Personal Tribute",
+      "Home Sympathy Arrangement",
+      "Unsure — Please Guide Me"
+    ],
+    "notesLabel": "Colours, Favourite Flowers & Handwritten Card Message (Optional)",
+    "notesPlaceholder": "Share any preferred shades (e.g. black roses & deep crimson, dark plum, or black & ivory), approximate budget, or card note...",
+    "submitLabel": "Send Sympathy Enquiry",
+    "reassurance": "Nothing is charged today. Once we gently confirm everything with you and your funeral director, we send a private payment link (Apple Pay, Shop Pay, or card)."
+  },
+  "faq": {
+    "eyebrow": "Good to Know",
+    "heading": "Questions About Dark-Velvet Tributes",
+    "items": [
+      {
+        "question": "How much notice do you need if a funeral date is soon?",
+        "answer": "While 5 to 7 days helps us source specialist black and deep-claret varieties, we understand funeral timelines move quickly. Please call 07712 707 849 even at shorter notice and we will always tell you honestly what our growers can supply in time."
+      },
+      {
+        "question": "Do you coordinate directly with our funeral director?",
+        "answer": "Yes. Once you share the funeral director’s name and service date, we liaise directly with their branch to confirm exact arrival windows and deliver your flowers personally ahead of the service."
+      },
+      {
+        "question": "Are the black roses and dark blooms fresh, real stems?",
+        "answer": "Yes—every tribute uses fresh, natural-stemmed flowers and foliage, including velvety black and Baccara roses, dark calla lilies, plum ranunculus, rosemary, and eucalyptus. Never artificial flowers or novelty props."
+      },
+      {
+        "question": "Which areas across Essex and London do you cover?",
+        "answer": "We deliver directly to funeral directors, crematoria, and family homes across Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Chelmsford, Epping, and Greater London."
+      }
+    ],
+    "backLink": {
+      "label": "← Back to The Gothic Wing",
+      "href": "/edits/gothic/"
+    },
+    "classicLink": {
+      "label": "View Classic Sympathy Tributes →",
+      "href": "/funerals/"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "seo": {
+    "title": "Contact & Enquiries | Luxury Florist Essex | SB Floristry",
+    "description": "Enquire with SB Floristry in Romford for bespoke bouquets, 2027 Essex & London weddings, corporate florals, gothic designs, and sympathy tributes.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/story-arranging.jpg"
+  },
+  "hero": {
+    "eyebrow": "Enquiries & Consultations • Romford Studio",
+    "heading": "Start Your Floral Enquiry",
+    "subheading": "Whether you are planning a 2027 wedding, commissioning a bespoke or gothic bouquet, arranging a sympathy tribute, or styling a commercial venue, share the essentials below. Biljana and Sonja read every message personally."
+  },
+  "form": {
+    "heading": "Tell Us What You Have in Mind",
+    "intro": "You do not need every stem decided before getting in touch. Share your date, postcode or venue, approximate budget, and any saved inspiration images—and we will reply within 24 to 48 hours.",
+    "successHeading": "Thank You — Your Enquiry Is With Us",
+    "successBody": "Your message has reached Sonja and Biljana at our Romford studio. We read every enquiry personally and will reply within 24 to 48 hours. If your enquiry is urgent—particularly regarding a funeral tribute—please call us directly on 07712 707 849.",
+    "nameLabel": "Your Name *",
+    "namePlaceholder": "e.g. Sarah Mitchell",
+    "emailLabel": "Email Address *",
+    "emailPlaceholder": "e.g. sarah@example.co.uk",
+    "phoneLabel": "Telephone Number *",
+    "phonePlaceholder": "e.g. 07700 900000",
+    "serviceLabel": "What Are You Enquiring About? *",
+    "serviceOptions": [
+      "Weddings & Private Events (2027 & Beyond)",
+      "Custom Bespoke Bouquet (From £120)",
+      "The Gothic Wing — Dark Botanical Commission",
+      "Funerals & Sympathy Tributes",
+      "Corporate: Hotels & Luxury Boutiques",
+      "Corporate: Spas, Clinics & Wellness",
+      "Corporate: Events, PR & Luxury Stem Bars",
+      "General Studio Enquiry"
+    ],
+    "dateLabel": "Event, Service, or Delivery Date",
+    "dateHint": "5–7 days’ notice for bouquets; 1+ month ideal for events",
+    "postcodeLabel": "Delivery Postcode or Venue Name *",
+    "postcodePlaceholder": "e.g. RM2, Brentwood, Maylands Golf Club, or Central London",
+    "budgetLabel": "Approximate Budget",
+    "budgetOptions": [
+      "£120 – £180 (Signature Bespoke / Gothic Bouquet)",
+      "£180 – £250+ (Statement / Grand Bouquet)",
+      "£100+/week (Corporate Weekly Rotation)",
+      "£1,500 – £2,500 (Intimate Wedding / Event)",
+      "£2,500 – £3,500+ (Full-Service Wedding / Installation)",
+      "Sympathy Tribute (Flexible / Guided)",
+      "Unsure — Please Advise"
+    ],
+    "detailsLabel": "Colour Palette, Style & Details *",
+    "detailsPlaceholder": "Share your preferred colours, venue mood, specific requests, or any flowers you love or prefer to avoid...",
+    "photosLabel": "Upload Inspiration Photos (Optional)",
+    "photosHint": "Up to 3 images",
+    "submitLabel": "Send Your Enquiry",
+    "reassurance": "No payment is taken today. Once we confirm availability and your brief, we will send a tailored proposal or a private, secure payment link."
+  },
+  "studioCard": {
+    "image": {
+      "src": "/images/story-arranging.jpg",
+      "alt": "SB Floristry Romford studio — hand-conditioning seasonal luxury stems",
+      "position": "50% 50%"
+    },
+    "eyebrow": "Direct Contact",
+    "heading": "The Romford Studio",
+    "locationTitle": "Private Design Studio — Romford, Essex",
+    "locationDescription": "Hand-delivering bespoke bouquets within 12 miles of Romford, and styling weddings, events, corporate spaces, and sympathy tributes across Essex and Greater London.",
+    "locationNote": "(Note: We are a private commission-only studio rather than a walk-in shop; studio collections and consultations are by appointment.)",
+    "hoursList": [
+      {
+        "day": "Monday – Friday",
+        "hours": "9:00am – 5:00pm"
+      },
+      {
+        "day": "Saturday",
+        "hours": "9:00am – 2:00pm"
+      },
+      {
+        "day": "Sunday",
+        "hours": "Closed (Private Event Styling Only)"
+      }
+    ],
+    "sympathyEyebrow": "Sympathy Reassurance Note",
+    "sympathyPrefix": "Arranging funeral flowers and prefer not to fill in a form? Call us directly on",
+    "sympathySuffix": "and we will talk everything through at your pace.",
+    "sympathyCta": {
+      "label": "View Sympathy Tributes →",
+      "href": "/funerals/"
+    }
+  },
+  "leadTimes": {
+    "eyebrow": "Before You Enquire",
+    "heading": "Notice Periods & Delivery Areas at a Glance",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Bespoke & Gothic Bouquets",
+        "description": "Starting from £120. Please allow 5 to 7 days’ notice so we can order fresh, luxury-grade stems specifically for your palette. Hand-delivered personally within 12 miles of Romford (Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Loughton, Epping, and Wanstead) or studio collection by appointment.",
+        "links": [
+          {
+            "label": "Bespoke Bouquets →",
+            "href": "/bespoke-bouquets/"
+          },
+          {
+            "label": "Black Rose & Gothic Bouquets →",
+            "href": "/edits/gothic/bouquets/"
+          }
+        ]
+      },
+      {
+        "number": "02",
+        "title": "Weddings, Events & Corporate",
+        "description": "Now welcoming 2027 wedding bookings across Essex and Greater London. For private events, staircase installations, and luxury stem bars, we ideally recommend at least one month’s notice, though we are always happy to check shorter dates. Weekly corporate accounts start from £100 per week.",
+        "links": [
+          {
+            "label": "Weddings & Events →",
+            "href": "/weddings-events/"
+          },
+          {
+            "label": "Corporate & Hospitality →",
+            "href": "/corporate/"
+          }
+        ]
+      },
+      {
+        "number": "03",
+        "title": "Funerals & Sympathy",
+        "description": "Direct delivery to funeral directors and homes across Romford, Brentwood, Chigwell, Chelmsford, Epping, and Greater London. While 5 to 7 days’ notice helps us source specialist stems, we understand funeral timings move quickly—please call us even at shorter notice.",
+        "links": [
+          {
+            "label": "View Sympathy Tributes →",
+            "href": "/funerals/"
+          }
+        ]
+      }
+    ]
+  }
+}

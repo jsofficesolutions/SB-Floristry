@@ -1,13 +1,16 @@
 export const prerender = false;
 
 import { Resend } from 'resend';
-import { getRuntimeEnv, getStudioPasscode } from '../../../utils/paymentToken.js';
+import { cmsJsonResponse, requireStudioApiAuth } from '../../../utils/cmsApi';
+import {
+  getRuntimeEnv,
+  getStudioPasscode,
+  isAllowedClientPaymentUrl,
+  timingSafeEqualStrings,
+} from '../../../utils/paymentToken.js';
 
 function jsonResponse(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  });
+  return cmsJsonResponse(data, status);
 }
 
 function escapeHtml(value) {
@@ -26,6 +29,9 @@ function formatGbp(value) {
 }
 
 export async function POST({ request, locals }) {
+  const { errorResponse } = await requireStudioApiAuth(request, locals);
+  if (errorResponse) return errorResponse;
+
   const { passcode: studioPasscode } = getStudioPasscode(locals);
   if (!studioPasscode) {
     return jsonResponse({ error: 'Server configuration missing: STUDIO_PASSCODE is not set.' }, 500);
@@ -38,18 +44,15 @@ export async function POST({ request, locals }) {
     return jsonResponse({ error: 'Invalid JSON request body.' }, 400);
   }
 
-  const providedPasscode = typeof body?.passcode === 'string' ? body.passcode.trim() : '';
-  if (!providedPasscode || providedPasscode !== studioPasscode) {
-    return jsonResponse({ error: 'Invalid studio passcode.' }, 401);
-  }
+  const authHeader = request.headers.get('authorization') || '';
+  const bearerPasscode = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const providedPasscode =
+    typeof body?.passcode === 'string' && body.passcode.trim()
+      ? body.passcode.trim()
+      : bearerPasscode;
 
-  const env = getRuntimeEnv(locals);
-  const apiKey = env.RESEND_API_KEY;
-  if (!apiKey) {
-    return jsonResponse(
-      { error: 'RESEND_API_KEY is not configured in .env or Cloudflare Pages.' },
-      400
-    );
+  if (!(await timingSafeEqualStrings(providedPasscode, studioPasscode))) {
+    return jsonResponse({ error: 'Invalid studio passcode.' }, 401);
   }
 
   const to = String(body?.to || '').trim();
@@ -68,6 +71,32 @@ export async function POST({ request, locals }) {
   }
   if (!client || !title || !clientUrl) {
     return jsonResponse({ error: 'Missing quote details or client link.' }, 400);
+  }
+
+  let requestOrigin = '';
+  try {
+    requestOrigin = new URL(request.url).origin;
+  } catch {
+    requestOrigin = '';
+  }
+
+  if (!isAllowedClientPaymentUrl(clientUrl, requestOrigin)) {
+    return jsonResponse(
+      {
+        error:
+          'Invalid client payment link URL. Only SB Floristry payment portal links may be emailed.',
+      },
+      400
+    );
+  }
+
+  const env = getRuntimeEnv(locals);
+  const apiKey = env.RESEND_API_KEY;
+  if (!apiKey) {
+    return jsonResponse(
+      { error: 'RESEND_API_KEY is not configured in .env or Cloudflare Pages.' },
+      400
+    );
   }
 
   const fromAddress =

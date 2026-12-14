@@ -1,0 +1,162 @@
+{
+  "seo": {
+    "title": "Dark Botanical Venue, Hotel & Brand Installations | SB Floristry",
+    "description": "Luxury gothic and dark-botanical floral installations for hotels, boutiques, PR launches, and staircases across Essex & London.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/editorial/gothic-installations-venue.jpg"
+  },
+  "hero": {
+    "image": {
+      "src": "/images/editorial/gothic-installations-venue.jpg",
+      "alt": "Sculptural dark-botanical lobby urn installation beside a limestone staircase",
+      "position": "50% 50%"
+    },
+    "breadcrumbParent": {
+      "label": "The Gothic Wing",
+      "href": "/edits/gothic/"
+    },
+    "breadcrumbCurrent": "Venue & Brand Installations",
+    "eyebrow": "Hotels, Boutiques, PR Launches & Private Spaces • Essex & London",
+    "heading": "Dark-Botanical Venue & Brand Installations",
+    "subheading": "Architectural black calla lilies, velvety black and claret roses, and moody seasonal branches—styled in matte-black stone urns and bespoke structures across Essex and London.",
+    "primaryCta": {
+      "label": "Request a Site Visit or Proposal",
+      "href": "#gothic-installation-brief"
+    },
+    "secondaryCta": {
+      "label": "Explore Formats ↓",
+      "href": "#installation-formats"
+    },
+    "ribbon": "Weekly Rotations From £120/wk  •  Evening Launches & PR  •  Vessel Loan & Clear-Down Included"
+  },
+  "journeySteps": [
+    {
+      "number": "01",
+      "title": "Brief or Walkthrough",
+      "description": "Share your space, launch date, or rotation needs—on-site visits available."
+    },
+    {
+      "number": "02",
+      "title": "Tailored Visual Proposal",
+      "description": "Itemised quote matched to your interior finishes, lighting, and palette."
+    },
+    {
+      "number": "03",
+      "title": "Discreet Installation",
+      "description": "Styled on-site out of hours or ahead of guest and press arrival."
+    },
+    {
+      "number": "04",
+      "title": "Vessel Loan & Clear-Down",
+      "description": "Matte-black urns and plinth vessels supplied and collected cleanly."
+    }
+  ],
+  "formats": {
+    "eyebrow": "Commercial & Event Formats",
+    "heading": "Select Your Installation Format",
+    "intro": "From weekly hotel reception urns to high-impact brand launches and seasonal architectural statements.",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Hotel Lobbies & Weekly Dark Rotations",
+        "meta": "From £120 / week  •  Vessel Loan Included",
+        "description": "Punctual weekly floral swaps for boutique hotels, private members’ clubs, and luxury retail counters with zero front-of-house hassle.",
+        "selectValue": "Weekly Dark-Botanical Hotel / Boutique Rotation",
+        "buttonLabel": "Select Weekly Rotation ↓",
+        "highlighted": false,
+        "image": {
+          "src": "/images/editorial/gothic-installations-venue.jpg",
+          "alt": "Hotel lobby dark-botanical stone pedestal urn installation",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "02",
+        "title": "Brand Launches, PR & Evening Dinners",
+        "meta": "Tailored by Proposal  •  Essex & London",
+        "description": "After-dark fragrance, fashion, and luxury spirit previews, candlelit press dinners, and interactive Noir Stem Bars for VIP gifting.",
+        "selectValue": "Dark-Botanical Brand Launch / PR Event",
+        "buttonLabel": "Select Launch / PR Event ↓",
+        "highlighted": true,
+        "image": {
+          "src": "/images/editorial/services-weddings-gala.jpg",
+          "alt": "Candlelit dark-botanical brand launch and evening dinner tablescape",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "03",
+        "title": "Seasonal Staircases, Entrances & Windows",
+        "meta": "1+ Month Notice Ideal",
+        "description": "Dramatic autumn/winter retail windows, townhouse staircase cascades, and bespoke private evening installations built on-site.",
+        "selectValue": "Seasonal Dark Staircase / Window Installation",
+        "buttonLabel": "Select Seasonal Installation ↓",
+        "highlighted": false,
+        "image": {
+          "src": "/images/editorial/gothic-hero.jpg",
+          "alt": "Architectural dark-botanical staircase and seasonal display",
+          "position": "50% 50%"
+        }
+      }
+    ]
+  },
+  "briefForm": {
+    "eyebrow": "Commercial & Venue Brief",
+    "heading": "Request a Site Visit or Proposal",
+    "intro": "Share your venue, timeline, and brief below—Biljana and Sonja reply personally within 24 to 48 hours.",
+    "successHeading": "Thank You — Your Installation Brief Is With Us",
+    "successBody": "Biljana and Sonja have received your commercial installation brief and will reply within 24 to 48 hours to arrange a site visit or tailored proposal.",
+    "nameLabel": "Your Name & Role *",
+    "companyLabel": "Company, Hotel or Venue Name *",
+    "emailLabel": "Work Email *",
+    "phoneLabel": "Direct Telephone *",
+    "typeLabel": "Installation Format *",
+    "budgetLabel": "Approximate Budget *",
+    "budgetOptions": [
+      "£120 – £250/wk Weekly Rotation",
+      "£750 – £2,000 Single Launch / Display",
+      "£2,000 – £5,000+ Full Venue / Staircase Production"
+    ],
+    "dateLabel": "Target Launch or Start Date",
+    "postcodeLabel": "Venue Postcode / Area *",
+    "postcodePlaceholder": "e.g. Mayfair W1, Shoreditch E1, or Brentwood CM14",
+    "paletteLabel": "Space & Aesthetic Brief *",
+    "palettePlaceholder": "e.g. Lobby plinth urns, dark autumn/winter boutique window, candlelit press dinner for 30...",
+    "photosLabel": "Site Photos or Moodboard (Optional)",
+    "photosHint": "Up to 3 images (5MB each)",
+    "notesLabel": "Access Times or Additional Notes (Optional)",
+    "notesPlaceholder": "Loading bay access, out-of-hours setup windows, or invoicing requirements...",
+    "submitLabel": "Request Site Visit / Proposal",
+    "directPrefix": "Prefer to discuss your brief directly? Call Biljana & Sonja on",
+    "directMiddle": "or email"
+  },
+  "faq": {
+    "eyebrow": "Good to Know",
+    "heading": "Commercial & Installation FAQs",
+    "items": [
+      {
+        "question": "Can you install and refresh displays out of hours?",
+        "answer": "Yes. We schedule early-morning or quiet-window installations and weekly rotations so your reception, boutique floor, or event team experiences zero disruption before guests or press arrive."
+      },
+      {
+        "question": "Are matte-black urns and vessels included?",
+        "answer": "Yes—our weekly contracts and event installations include loan of matte-black stoneware urns, plinths, and dark vessels tailored to your interior finishes, with discreet post-event clear-down included."
+      },
+      {
+        "question": "Which areas across Essex and London do you cover?",
+        "answer": "From our Romford studio, we service commercial clients and event venues across Essex (Brentwood, Chigwell, Chelmsford, Epping, Romford) and throughout Central and East London."
+      },
+      {
+        "question": "How do invoicing and account scheduling work?",
+        "answer": "Biljana manages all commercial scheduling, itemised proposals, and clean consolidated invoicing (supporting corporate card or GoCardless/bank transfer) so your finance and front-of-house teams have zero admin friction."
+      }
+    ],
+    "backLink": {
+      "label": "← Back to The Gothic Wing",
+      "href": "/edits/gothic/"
+    },
+    "corporateLink": {
+      "label": "View All Corporate & Hospitality Services →",
+      "href": "/corporate/"
+    }
+  }
+}

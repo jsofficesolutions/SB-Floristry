@@ -1,44 +1,60 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import c from '../data/cms/pages/funerals.json';
+import siteData from '../data/cms/global/site.json';
+import { cmsText, cmsImage, cmsLink } from '../utils/cmsAttrs';
 ---
 
 <Layout
-  title="Luxury Funeral & Sympathy Flowers Essex | SB Floristry"
-  description="Bespoke, dignified funeral flowers in Romford, Essex & London. Luxury coffin sprays, wreaths, and sheaves with direct funeral director delivery."
+  title={c.seo.title}
+  description={c.seo.description}
+  ogImage={c.seo.ogImage}
 >
   <!-- Section 1: Hero -->
-  <!-- Studio Image Slot: Soft natural-light photograph of an abundant, nature-led luxury funeral wreath or double-ended coffin spray -->
   <section class="relative min-h-[70vh] flex items-center overflow-hidden bg-sb-linen text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="absolute inset-0">
       <img
-        src="/images/collection-sympathy.jpg"
-        alt="Nature-led luxury funeral wreath and sympathy tribute"
+        src={c.hero.image.src}
+        alt={c.hero.image.alt}
         class="w-full h-full object-cover opacity-25"
         loading="eager"
+        style={`object-position: ${c.hero.image.position || '50% 50%'};`}
+        {...cmsImage('pages/funerals', 'hero.image', 'Funerals Hero Background')}
       />
       <div class="absolute inset-0 bg-gradient-to-b from-sb-alabaster/90 via-sb-linen/85 to-sb-alabaster"></div>
     </div>
 
     <div class="relative z-10 container mx-auto px-6 py-24 max-w-4xl text-center">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block">
-        Sympathy &amp; Remembrance &bull; Romford, Essex &amp; London
+      <span
+        class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-5 block"
+        {...cmsText('pages/funerals', 'hero.eyebrow', 'Hero Eyebrow')}
+      >
+        {c.hero.eyebrow}
       </span>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal text-sb-charcoal leading-[1.12] mb-8">
-        Dignified Funeral Flowers, Crafted With Quiet Care
+      <h1
+        class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal text-sb-charcoal leading-[1.12] mb-8"
+        {...cmsText('pages/funerals', 'hero.heading', 'Hero Headline')}
+      >
+        {c.hero.heading}
       </h1>
-      <p class="text-base md:text-xl text-[#2A2A2A] font-normal leading-relaxed max-w-3xl mx-auto mb-10">
-        Choosing flowers to honour someone you love is deeply personal. From our Romford studio, mother-and-daughter florists Sonja and Biljana offer warm, unhurried guidance and hand-crafted seasonal tributes—liaising directly with your chosen funeral director.
+      <p
+        class="text-base md:text-xl text-[#2A2A2A] font-normal leading-relaxed max-w-3xl mx-auto mb-10"
+        {...cmsText('pages/funerals', 'hero.subheading', 'Hero Subheading')}
+      >
+        {c.hero.subheading}
       </p>
 
       <div class="flex flex-col items-center gap-5">
         <a
-          href="#sympathy-enquiry"
+          href={c.hero.primaryCta.href}
           class="bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-10 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          {...cmsLink('pages/funerals', 'hero.primaryCta', 'Hero CTA Button')}
         >
-          Arrange a Gentle Consultation
+          {c.hero.primaryCta.label}
         </a>
         <p class="text-sm text-[#2A2A2A] font-normal">
-          Prefer to speak with us? Call our studio on <a href="tel:07712707849" class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4 hover:text-sb-gold-brushed transition-colors">07712 707 849</a>.
+          <span {...cmsText('pages/funerals', 'hero.phonePrompt', 'Hero Phone Prompt')}>{c.hero.phonePrompt}</span>{' '}
+          <a href={siteData.contact.phoneHref} class="text-sb-charcoal font-bold underline decoration-sb-gold-brushed underline-offset-4 hover:text-sb-gold-brushed transition-colors">{siteData.contact.phoneDisplay}</a>.
         </p>
       </div>
     </div>
@@ -48,165 +64,118 @@ import Layout from '../layouts/Layout.astro';
   <section class="py-24 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Personal, Never Formulaic
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/funerals', 'approach.eyebrow', 'Approach Eyebrow')}
+        >
+          {c.approach.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6">
-          A Thoughtful Alternative to Standard Catalogue Tributes
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-6"
+          {...cmsText('pages/funerals', 'approach.heading', 'Approach Heading')}
+        >
+          {c.approach.heading}
         </h2>
         <div class="space-y-5 text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
-          <p>
-            When you are saying goodbye to someone dear, standard catalogue arrangements can often feel impersonal. At SB Floristry, every sympathy tribute is designed from scratch to reflect the life, character, and favourite colours of your loved one.
-          </p>
-          <p>
-            We craft every spray, wreath, and sheaf personally using fresh, luxury-grade seasonal stems—heavy-headed garden roses, hydrangea, delphinium, stocks, and fragrant foliage—rather than stiff, mass-produced arrangements padded with cheap fillers. Whether you have a clear vision in mind or simply want gentle guidance over the phone, we move entirely at your pace.
-          </p>
+          {c.approach.paragraphs.map((para, idx) => (
+            <p {...cmsText('pages/funerals', `approach.paragraphs.${idx}`, `Approach Paragraph ${idx + 1}`)}>
+              {para}
+            </p>
+          ))}
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-            Unhurried Guidance
-          </h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Speak directly with <a href="/our-story/" class="text-sb-charcoal underline decoration-sb-gold-brushed/70 underline-offset-4 hover:text-sb-gold-brushed transition-colors">Sonja or Biljana</a>—never a call centre or automated ordering portal.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 100ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-            Finest Seasonal Stems
-          </h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Abundant, natural-looking tributes crafted with luxury blooms and textured foliage.
-          </p>
-        </div>
-
-        <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style="transition-delay: 200ms;">
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-3">
-            Direct Funeral Director Liaison
-          </h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            We coordinate timings and delivery directly with your chosen funeral home so you have one less detail to manage.
-          </p>
-        </div>
+        {c.approach.cards.map((card, idx) => (
+          <div class="bg-white border border-sb-charcoal/10 p-8 reveal" style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}>
+            <h3
+              class="font-serif text-2xl text-sb-charcoal font-light mb-3"
+              {...cmsText('pages/funerals', `approach.cards.${idx}.title`, `Approach Card ${idx + 1} Title`)}
+            >
+              {card.title}
+            </h3>
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/funerals', `approach.cards.${idx}.body`, `Approach Card ${idx + 1} Body`)}
+            >
+              {card.body}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- Section 3: Funeral & Sympathy Tributes -->
-  <!-- Pre-Launch Note: Starting prices reflect 2026/27 Essex & London luxury market benchmarks -->
   <section class="py-24 bg-white text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Tribute Guide
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/funerals', 'tributes.eyebrow', 'Tributes Eyebrow')}
+        >
+          {c.tributes.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
-          Bespoke Tributes, Tailored to Your Loved One
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5"
+          {...cmsText('pages/funerals', 'tributes.heading', 'Tributes Heading')}
+        >
+          {c.tributes.heading}
         </h2>
-        <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
-          Every design can be tailored to a meaningful colour palette—from classic soft whites and greenery to rich woodland tones, pastels, or vibrant garden shades.
+        <p
+          class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed"
+          {...cmsText('pages/funerals', 'tributes.intro', 'Tributes Intro')}
+        >
+          {c.tributes.intro}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-14">
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
-          <!-- Studio Image Slot: Double-ended luxury seasonal coffin spray -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/collection-sympathy.jpg"
-              alt="Double-ended seasonal coffin and casket floral spray"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">Coffin &amp; Casket Sprays</h3>
-            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5">
-              Guide: From £195
-            </p>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Abundant, double-ended sprays designed to rest gracefully along the length of the coffin or casket. Available in varying lengths to suit your service, tailored with your loved one’s favourite blooms and natural trailing foliage.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
-          <!-- Studio Image Slot: Organic luxury floral sympathy wreath or heart -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/product-pure-elegance.jpg"
-              alt="Hand-crafted luxury sympathy wreath and heart floral tribute"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">Luxury Wreaths &amp; Hearts</h3>
-            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5">
-              Guide: From £85
-            </p>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Hand-crafted circular wreaths and heart-shaped tributes built with layered seasonal flowers and lush foliage. Designed to feel generous, soft, and organic—honouring enduring love with quiet beauty.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal">
-          <!-- Studio Image Slot: Hand-tied sympathy sheaf and family posy -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/editorial/services-bouquets-romantic.jpg"
-              alt="Hand-tied sympathy floral sheaf and family posy"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">Sympathy Sheaves, Posies &amp; Baskets</h3>
-            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5">
-              Guide: From £65
-            </p>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Tied floral sheaves for the service, delicate posies for family members to place, or thoughtful seasonal arrangements sent directly to a grieving family’s home with a handwritten card.
-            </p>
-          </div>
-        </article>
-
-        <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style="transition-delay: 80ms;">
-          <!-- Studio Image Slot: Bespoke woodland or personal sympathy tribute -->
-          <div class="aspect-[16/10] overflow-hidden reveal-image">
-            <img
-              src="/images/gallery-4.jpg"
-              alt="Bespoke personal and woodland sympathy floral tribute"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div class="p-8 md:p-10">
-            <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">04</span>
-            <h3 class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2">Bespoke Personal Tributes</h3>
-            <p class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5">
-              Guide: Price on Application
-            </p>
-            <p class="text-[#2A2A2A] font-normal leading-relaxed">
-              Personalised floral lettering (such as MUM, DAD, or a loved one’s name), woodland and meadow-style tributes, or custom designs incorporating meaningful colours, herbs, and garden blooms that reflect their passions.
-            </p>
-          </div>
-        </article>
+        {c.tributes.cards.map((card, idx) => (
+          <article class="bg-sb-alabaster border border-sb-charcoal/10 overflow-hidden reveal" style={idx % 2 === 1 ? 'transition-delay: 80ms;' : undefined}>
+            <div class="aspect-[16/10] overflow-hidden reveal-image">
+              <img
+                src={card.image.src}
+                alt={card.image.alt}
+                class="w-full h-full object-cover"
+                loading="lazy"
+                style={`object-position: ${card.image.position || '50% 50%'};`}
+                {...cmsImage('pages/funerals', `tributes.cards.${idx}.image`, `${card.title} Image`)}
+              />
+            </div>
+            <div class="p-8 md:p-10">
+              <span
+                class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+                {...cmsText('pages/funerals', `tributes.cards.${idx}.number`, `Tribute ${idx + 1} Number`)}
+              >{card.number}</span>
+              <h3
+                class="font-serif text-2xl md:text-3xl text-sb-charcoal font-light mb-2"
+                {...cmsText('pages/funerals', `tributes.cards.${idx}.title`, `Tribute ${idx + 1} Title`)}
+              >{card.title}</h3>
+              <p
+                class="text-xs uppercase tracking-luxury font-medium text-[#8A6B2F] mb-5"
+                {...cmsText('pages/funerals', `tributes.cards.${idx}.guide`, `Tribute ${idx + 1} Price Guide`)}
+              >
+                {card.guide}
+              </p>
+              <p
+                class="text-[#2A2A2A] font-normal leading-relaxed"
+                {...cmsText('pages/funerals', `tributes.cards.${idx}.description`, `Tribute ${idx + 1} Description`)}
+              >
+                {card.description}
+              </p>
+            </div>
+          </article>
+        ))}
       </div>
 
       <div class="text-center mb-14 reveal">
         <a
-          href="#sympathy-enquiry"
+          href={c.tributes.consultCta.href}
           class="inline-block border border-sb-charcoal text-sb-charcoal hover:bg-sb-charcoal hover:text-sb-alabaster px-9 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+          {...cmsLink('pages/funerals', 'tributes.consultCta', 'Tributes Consultation Link')}
         >
-          Not sure what feels right? Talk Through Your Ideas With Us &darr;
+          {c.tributes.consultCta.label}
         </a>
       </div>
 
@@ -214,29 +183,41 @@ import Layout from '../layouts/Layout.astro';
       <div class="bg-sb-obsidian text-sb-alabaster border border-sb-gold-brushed/40 grid grid-cols-1 md:grid-cols-12 items-center overflow-hidden reveal">
         <div class="md:col-span-4 h-52 md:h-full min-h-[200px] bg-black">
           <img
-            src="/images/editorial/gothic-sympathy-tribute.jpg"
-            alt="Dignified deep crimson, black rose, and rosemary coffin spray with matte black satin ribbon"
+            src={c.tributes.gothicBanner.image.src}
+            alt={c.tributes.gothicBanner.image.alt}
             class="w-full h-full object-cover opacity-90"
             loading="lazy"
+            style={`object-position: ${c.tributes.gothicBanner.image.position || '50% 50%'};`}
+            {...cmsImage('pages/funerals', 'tributes.gothicBanner.image', 'Dark-Velvet Banner Image')}
           />
         </div>
         <div class="md:col-span-8 p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <span class="text-[#C9A962] text-[10px] tracking-[0.28em] uppercase font-bold mb-2 block">
-              The Gothic Wing &bull; Deep-Velvet &amp; Non-Traditional Tributes
+            <span
+              class="text-[#C9A962] text-[10px] tracking-[0.28em] uppercase font-bold mb-2 block"
+              {...cmsText('pages/funerals', 'tributes.gothicBanner.eyebrow', 'Dark-Velvet Banner Eyebrow')}
+            >
+              {c.tributes.gothicBanner.eyebrow}
             </span>
-            <h3 class="font-serif text-2xl md:text-3xl font-light text-sb-alabaster mb-2.5">
-              Honouring a Loved One Who Never Suited Pastels?
+            <h3
+              class="font-serif text-2xl md:text-3xl font-light text-sb-alabaster mb-2.5"
+              {...cmsText('pages/funerals', 'tributes.gothicBanner.heading', 'Dark-Velvet Banner Heading')}
+            >
+              {c.tributes.gothicBanner.heading}
             </h3>
-            <p class="text-[#E8E4DC] font-light text-sm md:text-base leading-relaxed">
-              We craft deeply dignified coffin sprays, wreaths, and sheaves in velvety black roses, deep claret, and dark foliage to reflect their true individuality.
+            <p
+              class="text-[#E8E4DC] font-light text-sm md:text-base leading-relaxed"
+              {...cmsText('pages/funerals', 'tributes.gothicBanner.description', 'Dark-Velvet Banner Description')}
+            >
+              {c.tributes.gothicBanner.description}
             </p>
           </div>
           <a
-            href="/edits/gothic/sympathy/"
+            href={c.tributes.gothicBanner.cta.href}
             class="shrink-0 w-fit border border-sb-gold-brushed text-sb-gold-brushed hover:bg-sb-gold-brushed hover:text-sb-obsidian px-7 py-3.5 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+            {...cmsLink('pages/funerals', 'tributes.gothicBanner.cta', 'Dark-Velvet Banner CTA')}
           >
-            View Dark-Velvet Tributes &rarr;
+            {c.tributes.gothicBanner.cta.label}
           </a>
         </div>
       </div>
@@ -247,38 +228,39 @@ import Layout from '../layouts/Layout.astro';
   <section class="py-24 bg-sb-linen text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-6xl">
       <div class="text-center mb-16 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          A Gentle Process
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/funerals', 'process.eyebrow', 'Process Eyebrow')}
+        >
+          {c.process.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light">
-          Simple, Supportive Steps
+        <h2
+          class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light"
+          {...cmsText('pages/funerals', 'process.heading', 'Process Heading')}
+        >
+          {c.process.heading}
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-        <div class="border-t border-sb-gold-brushed pt-6 reveal">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">01</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">A Quiet Conversation</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Call us on <a href="tel:07712707849" class="text-sb-charcoal font-normal underline decoration-sb-gold-brushed underline-offset-4">07712 707 849</a> or send a short note below with the service date and any colours or flowers you have in mind. There is no pressure to have every detail decided.
-          </p>
-        </div>
-
-        <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 100ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">02</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Personal Studio Craft</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            We source fresh, premium seasonal blooms specifically for your tribute and craft every piece by hand at our Romford studio, attaching your personal message on a handwritten card.
-          </p>
-        </div>
-
-        <div class="border-t border-sb-gold-brushed pt-6 reveal" style="transition-delay: 200ms;">
-          <span class="font-serif italic text-3xl text-[#8A6B2F] block mb-3">03</span>
-          <h3 class="font-serif text-2xl text-sb-charcoal font-light mb-4">Respectful, Punctual Delivery</h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            We contact your funeral director directly to confirm arrival times and deliver your flowers in person ahead of the service, ensuring everything is placed with care.
-          </p>
-        </div>
+        {c.process.steps.map((step, idx) => (
+          <div class="border-t border-sb-gold-brushed pt-6 reveal" style={idx > 0 ? `transition-delay: ${idx * 100}ms;` : undefined}>
+            <span
+              class="font-serif italic text-3xl text-[#8A6B2F] block mb-3"
+              {...cmsText('pages/funerals', `process.steps.${idx}.number`, `Step ${idx + 1} Number`)}
+            >{step.number}</span>
+            <h3
+              class="font-serif text-2xl text-sb-charcoal font-light mb-4"
+              {...cmsText('pages/funerals', `process.steps.${idx}.title`, `Step ${idx + 1} Title`)}
+            >{step.title}</h3>
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/funerals', `process.steps.${idx}.description`, `Step ${idx + 1} Description`)}
+            >
+              {step.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -287,22 +269,30 @@ import Layout from '../layouts/Layout.astro';
   <section id="sympathy-enquiry" class="py-24 bg-white text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-3xl">
       <div class="text-center mb-12 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Get in Touch
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/funerals', 'enquiryForm.eyebrow', 'Form Eyebrow')}
+        >
+          {c.enquiryForm.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5">
-          Arrange a Sympathy Consultation
+        <h2
+          class="font-serif text-3xl md:text-5xl text-sb-charcoal font-light mb-5"
+          {...cmsText('pages/funerals', 'enquiryForm.heading', 'Form Heading')}
+        >
+          {c.enquiryForm.heading}
         </h2>
         <p class="text-[#2A2A2A] font-normal leading-relaxed">
-          Share as much or as little as you feel able to below. Sonja or Biljana will respond gently within 24 hours—or call us directly on <a href="tel:07712707849" class="text-sb-charcoal font-normal underline decoration-sb-gold-brushed underline-offset-4">07712 707 849</a> during studio hours (Mon–Fri 9am–5pm, Sat 9am–2pm).
+          <span {...cmsText('pages/funerals', 'enquiryForm.introPrefix', 'Form Intro Prefix')}>{c.enquiryForm.introPrefix}</span>{' '}
+          <a href={siteData.contact.phoneHref} class="text-sb-charcoal font-normal underline decoration-sb-gold-brushed underline-offset-4">{siteData.contact.phoneDisplay}</a>{' '}
+          <span {...cmsText('pages/funerals', 'enquiryForm.introSuffix', 'Form Intro Suffix')}>{c.enquiryForm.introSuffix}</span>
         </p>
       </div>
 
       <form
         id="sympathy-enquiry-form"
         data-enquire-form
-        data-success-heading="Thank You — Your Sympathy Enquiry Is With Us"
-        data-success-body="Sonja or Biljana will review your note gently and reply within 24 hours. If you need immediate reassurance or wish to talk things through, please call us on 07712 707 849."
+        data-success-heading={c.enquiryForm.successHeading}
+        data-success-body={c.enquiryForm.successBody}
         class="space-y-8 bg-sb-alabaster border border-sb-charcoal/15 p-8 md:p-12 reveal"
       >
         <input type="hidden" name="interest" value="Funerals & Sympathy Tributes" />
@@ -312,8 +302,12 @@ import Layout from '../layouts/Layout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="sym-name" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Your Name *
+            <label
+              for="sym-name"
+              class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+              {...cmsText('pages/funerals', 'enquiryForm.nameLabel', 'Name Label')}
+            >
+              {c.enquiryForm.nameLabel}
             </label>
             <input
               id="sym-name"
@@ -325,8 +319,12 @@ import Layout from '../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="sym-phone" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Telephone Number *
+            <label
+              for="sym-phone"
+              class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+              {...cmsText('pages/funerals', 'enquiryForm.phoneLabel', 'Phone Label')}
+            >
+              {c.enquiryForm.phoneLabel}
             </label>
             <input
               id="sym-phone"
@@ -335,14 +333,20 @@ import Layout from '../layouts/Layout.astro';
               required
               class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base"
             />
-            <p class="text-[11px] text-gray-500 font-light">Many families prefer a brief phone call—let us know if you would rather we email</p>
+            <p class="text-[11px] text-gray-500 font-light" {...cmsText('pages/funerals', 'enquiryForm.phoneHint', 'Phone Hint')}>
+              {c.enquiryForm.phoneHint}
+            </p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label for="sym-email" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Email Address *
+            <label
+              for="sym-email"
+              class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+              {...cmsText('pages/funerals', 'enquiryForm.emailLabel', 'Email Label')}
+            >
+              {c.enquiryForm.emailLabel}
             </label>
             <input
               id="sym-email"
@@ -354,8 +358,12 @@ import Layout from '../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label for="sym-date" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-              Date of Service (If Known)
+            <label
+              for="sym-date"
+              class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+              {...cmsText('pages/funerals', 'enquiryForm.dateLabel', 'Service Date Label')}
+            >
+              {c.enquiryForm.dateLabel}
             </label>
             <input
               id="sym-date"
@@ -367,31 +375,31 @@ import Layout from '../layouts/Layout.astro';
         </div>
 
         <div class="space-y-2">
-          <label for="sym-director" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-            Funeral Director &amp; Location (If Known)
+          <label
+            for="sym-director"
+            class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+            {...cmsText('pages/funerals', 'enquiryForm.directorLabel', 'Funeral Director Label')}
+          >
+            {c.enquiryForm.directorLabel}
           </label>
           <input
             id="sym-director"
             type="text"
             name="postcode"
-            placeholder="e.g. Funeral director name in Romford, Brentwood, or Chigwell"
+            placeholder={c.enquiryForm.directorPlaceholder}
             class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400"
           />
         </div>
 
         <div class="space-y-3">
-          <span class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-            Tribute Type (Optional)
+          <span
+            class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+            {...cmsText('pages/funerals', 'enquiryForm.tributeTypeLabel', 'Tribute Types Heading')}
+          >
+            {c.enquiryForm.tributeTypeLabel}
           </span>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#2A2A2A] font-normal">
-            {[
-              'Coffin / Casket Spray',
-              'Luxury Wreath or Heart',
-              'Sympathy Sheaf or Posy',
-              'Bespoke Personal Tribute',
-              'Home Sympathy Arrangement',
-              'Unsure — Please Guide Me',
-            ].map((option) => (
+            {c.enquiryForm.tributeOptions.map((option, idx) => (
               <label class="flex items-center gap-3 bg-white border border-sb-charcoal/10 px-4 py-3 cursor-pointer hover:border-sb-gold-brushed transition-colors">
                 <input
                   type="checkbox"
@@ -399,21 +407,25 @@ import Layout from '../layouts/Layout.astro';
                   value={option}
                   class="accent-sb-gold-brushed w-4 h-4"
                 />
-                <span>{option}</span>
+                <span {...cmsText('pages/funerals', `enquiryForm.tributeOptions.${idx}`, `Tribute Option ${idx + 1}`)}>{option}</span>
               </label>
             ))}
           </div>
         </div>
 
         <div class="space-y-2">
-          <label for="sym-notes" class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]">
-            Colours, Favourite Flowers &amp; Any Notes (Optional)
+          <label
+            for="sym-notes"
+            class="block text-[10px] font-bold tracking-luxury uppercase text-[#2A2A2A]"
+            {...cmsText('pages/funerals', 'enquiryForm.notesLabel', 'Notes Label')}
+          >
+            {c.enquiryForm.notesLabel}
           </label>
           <textarea
             id="sym-notes"
             name="message"
             rows="4"
-            placeholder="Share any favourite blooms, colour tones, approximate budget, or handwritten card message..."
+            placeholder={c.enquiryForm.notesPlaceholder}
             class="w-full bg-transparent border-b border-gray-300 focus:border-sb-gold-brushed outline-none py-2.5 text-sb-charcoal text-base placeholder-gray-400 resize-y"
           ></textarea>
         </div>
@@ -422,13 +434,17 @@ import Layout from '../layouts/Layout.astro';
           <button
             type="submit"
             class="w-full md:w-auto bg-sb-charcoal text-sb-alabaster hover:bg-sb-gold-brushed hover:text-sb-obsidian px-12 py-4 text-xs uppercase tracking-luxury font-bold transition-colors duration-300"
+            {...cmsText('pages/funerals', 'enquiryForm.submitLabel', 'Submit Button Label')}
           >
-            Send Sympathy Enquiry
+            {c.enquiryForm.submitLabel}
           </button>
         </div>
 
-        <p class="text-xs text-[#2A2A2A] font-normal leading-relaxed border-t border-sb-charcoal/10 pt-5">
-          No payment is required now. Once we have spoken and agreed on the design, we will send a simple, private payment link so you can confirm at your own pace.
+        <p
+          class="text-xs text-[#2A2A2A] font-normal leading-relaxed border-t border-sb-charcoal/10 pt-5"
+          {...cmsText('pages/funerals', 'enquiryForm.reassurance', 'Form Reassurance Note')}
+        >
+          {c.enquiryForm.reassurance}
         </p>
       </form>
     </div>
@@ -437,14 +453,23 @@ import Layout from '../layouts/Layout.astro';
   <!-- Section 6: Areas We Serve -->
   <section class="py-20 bg-sb-alabaster text-sb-charcoal border-b border-sb-charcoal/10">
     <div class="container mx-auto px-6 max-w-4xl text-center reveal">
-      <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-        Essex &amp; London
+      <span
+        class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+        {...cmsText('pages/funerals', 'coverage.eyebrow', 'Coverage Eyebrow')}
+      >
+        {c.coverage.eyebrow}
       </span>
-      <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-5">
-        Direct Delivery to Funeral Directors &amp; Homes
+      <h2
+        class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light mb-5"
+        {...cmsText('pages/funerals', 'coverage.heading', 'Coverage Heading')}
+      >
+        {c.coverage.heading}
       </h2>
-      <p class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed">
-        From our Romford studio, we deliver funeral tributes directly to independent funeral directors, chapels of rest, and family homes across Romford, Gidea Park, Hornchurch, Upminster, Brentwood, Chigwell, Chelmsford, Epping, Loughton, and wider Greater London.
+      <p
+        class="text-[#2A2A2A] font-normal text-base md:text-lg leading-relaxed"
+        {...cmsText('pages/funerals', 'coverage.body', 'Coverage Text')}
+      >
+        {c.coverage.body}
       </p>
     </div>
   </section>
@@ -453,50 +478,37 @@ import Layout from '../layouts/Layout.astro';
   <section class="py-24 bg-white text-sb-charcoal">
     <div class="container mx-auto px-6 max-w-4xl">
       <div class="text-center mb-14 reveal">
-        <span class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block">
-          Helpful Information
+        <span
+          class="text-[#8A6B2F] text-xs tracking-[0.3em] uppercase font-medium mb-4 block"
+          {...cmsText('pages/funerals', 'faq.eyebrow', 'FAQ Eyebrow')}
+        >
+          {c.faq.eyebrow}
         </span>
-        <h2 class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light">
-          Frequently Asked Questions
+        <h2
+          class="font-serif text-3xl md:text-4xl text-sb-charcoal font-light"
+          {...cmsText('pages/funerals', 'faq.heading', 'FAQ Heading')}
+        >
+          {c.faq.heading}
         </h2>
       </div>
 
       <div class="space-y-8">
-        <div class="border-b border-sb-charcoal/15 pb-6 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            How much notice do you need for funeral flowers?
-          </h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Where possible, 5 to 7 days’ notice allows us to order specific luxury blooms directly from our growers. However, we understand that funeral arrangements often move quickly—please call us on <a href="tel:07712707849" class="text-sb-charcoal font-normal underline decoration-sb-gold-brushed underline-offset-4">07712 707 849</a> even at shorter notice, and we will always do our utmost to help.
-          </p>
-        </div>
-
-        <div class="border-b border-sb-charcoal/15 pb-6 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            Do you deliver directly to the funeral director?
-          </h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Yes. Simply share the name and branch of your funeral director along with the name of your loved one and the date of the service. We will liaise with them directly to ensure timely, respectful delivery.
-          </p>
-        </div>
-
-        <div class="border-b border-sb-charcoal/15 pb-6 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            Can you create tributes using natural, foam-free mechanics?
-          </h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Yes. Many families prefer natural, eco-conscious tributes such as tied sheaves or moss-based wreaths. Let us know if you have a preference—particularly for woodland or natural burial grounds—and we will design accordingly.
-          </p>
-        </div>
-
-        <div class="pb-2 reveal">
-          <h3 class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3">
-            Can I include a personal handwritten message?
-          </h3>
-          <p class="text-[#2A2A2A] font-normal leading-relaxed">
-            Of course. Every tribute includes a quality card neatly handwritten with your personal words, securely attached before delivery.
-          </p>
-        </div>
+        {c.faq.items.map((item, idx) => (
+          <div class={`${idx < c.faq.items.length - 1 ? 'border-b border-sb-charcoal/15 pb-6' : 'pb-2'} reveal`}>
+            <h3
+              class="font-serif text-xl md:text-2xl text-sb-charcoal font-light mb-3"
+              {...cmsText('pages/funerals', `faq.items.${idx}.question`, `FAQ ${idx + 1} Question`)}
+            >
+              {item.question}
+            </h3>
+            <p
+              class="text-[#2A2A2A] font-normal leading-relaxed"
+              {...cmsText('pages/funerals', `faq.items.${idx}.answer`, `FAQ ${idx + 1} Answer`)}
+            >
+              {item.answer}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>

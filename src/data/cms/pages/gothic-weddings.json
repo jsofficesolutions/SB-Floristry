@@ -1,0 +1,179 @@
+{
+  "seo": {
+    "title": "Gothic & Dark Romantic Wedding Florist Essex & London | SB Floristry",
+    "description": "Luxury gothic and dark-romantic wedding flowers across Essex & London. Black rose bridal bouquets, candlelit ceremony arches, and moody venue styling for 2027.",
+    "ogImage": "https://www.sbfloristry.co.uk/images/editorial/gothic-weddings-hero.jpg"
+  },
+  "hero": {
+    "image": {
+      "src": "/images/editorial/gothic-weddings-hero.jpg",
+      "alt": "Candlelit gothic and dark-romantic wedding ceremony arch and aisle meadows",
+      "position": "50% 50%"
+    },
+    "breadcrumbParent": {
+      "label": "The Gothic Wing",
+      "href": "/edits/gothic/"
+    },
+    "breadcrumbCurrent": "Gothic Weddings",
+    "eyebrow": "2027 & 2028 Bookings Open • Essex & Greater London",
+    "heading": "Gothic & Dark-Romantic Wedding Floristry",
+    "subheading": "For couples drawn to candlelit depth over traditional pastels—velvety black roses, dark calla lilies, and oxblood florals designed and styled on-site by Biljana & Sonja.",
+    "primaryCta": {
+      "label": "Request a Wedding Consultation",
+      "href": "#gothic-wedding-brief"
+    },
+    "secondaryCta": {
+      "label": "See What We Design ↓",
+      "href": "#gothic-wedding-pieces"
+    },
+    "ribbon": "Limited Annual Dates  •  Essex & London Venues  •  Full On-Site Styling & Clear-Down"
+  },
+  "journeySteps": [
+    {
+      "number": "01",
+      "title": "Share Date & Mood",
+      "description": "Tell us your venue, date, and a handful of inspiration images—no floral jargon required."
+    },
+    {
+      "number": "02",
+      "title": "Consultation & Proposal",
+      "description": "We review your venue layout and create a visual, itemised dark-floral proposal."
+    },
+    {
+      "number": "03",
+      "title": "Dark-Stem Sourcing",
+      "description": "A booking deposit locks your date; we reserve rare black & oxblood blooms from growers."
+    },
+    {
+      "number": "04",
+      "title": "On-Site Styling",
+      "description": "Biljana, Sonja & our team install every piece on the day and return for clear-down."
+    }
+  ],
+  "pieces": {
+    "eyebrow": "Bespoke Wedding Elements",
+    "heading": "What We Design for Your Day",
+    "intro": "Every celebration is designed around your venue architecture—pure noir, deep crimson & plum, or moody accents woven with ivory.",
+    "cards": [
+      {
+        "number": "01",
+        "title": "Bridal & Party Florals",
+        "description": "Cascading or hand-tied black roses, calla lilies, oxblood garden roses, and silk or velvet ribbons.",
+        "image": {
+          "src": "/images/editorial/gothic-bouquet-portrait.jpg",
+          "alt": "Gothic black rose and black calla lily bridal bouquet",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "02",
+        "title": "Ceremony Arches & Aisles",
+        "description": "Asymmetric floral meadows, broken arches, and historic stone or manor doorways framed in shadow and candlelight.",
+        "image": {
+          "src": "/images/editorial/gothic-weddings-hero.jpg",
+          "alt": "Dark romantic wedding ceremony arch and aisle meadow with taper candles",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "number": "03",
+        "title": "Candlelit Tables & Staircases",
+        "description": "Dark stoneware compotes, taper candle styling, trailing amaranthus, and sweeping staircase installations.",
+        "image": {
+          "src": "/images/editorial/services-weddings-gala.jpg",
+          "alt": "Candlelit dark-romantic reception tablescapes with deep burgundy florals",
+          "position": "50% 50%"
+        }
+      }
+    ],
+    "dualityQuote": "Want moody gothic drama softened with timeless ivory or champagne? Sonja and Biljana combine classic romance with dark-editorial precision—so your florals feel unmistakably yours.",
+    "dualityAttribution": "Sonja & Biljana • Mother & Daughter Studio"
+  },
+  "investment": {
+    "eyebrow": "Investment Guide",
+    "heading": "Select Your Wedding Scale",
+    "intro": "Every wedding is quoted individually around stem rarity, venue logistics, and scale.",
+    "tiers": [
+      {
+        "title": "Intimate & Bridal Party",
+        "price": "From £1,500",
+        "description": "Dark bridal & bridesmaid bouquets, buttonholes, ceremony focal pieces, and refined table accents for smaller gatherings.",
+        "selectValue": "£1,500 – £2,500 (Intimate & Bridal Party)",
+        "buttonLabel": "Select This Guide ↓",
+        "badge": "",
+        "highlighted": false
+      },
+      {
+        "title": "Full-Service Gothic Styling",
+        "price": "£2,500 – £3,500+",
+        "description": "Complete bridal party, ceremony arch or aisle meadows, candlelit reception tables, hired dark vessels, and full on-site styling.",
+        "selectValue": "£2,500 – £3,500+ (Full-Service Gothic Wedding)",
+        "buttonLabel": "Select This Guide ↓",
+        "badge": "Most Popular",
+        "highlighted": true
+      },
+      {
+        "title": "Estate & Manor Productions",
+        "price": "£3,500+",
+        "description": "Monumental staircase cascades, large-scale marquee or historic estate installations, and bespoke multi-room production.",
+        "selectValue": "£3,500+ (Estate & Manor Production)",
+        "buttonLabel": "Select This Guide ↓",
+        "badge": "",
+        "highlighted": false
+      }
+    ]
+  },
+  "briefForm": {
+    "eyebrow": "2027 & 2028 Bookings",
+    "heading": "Request a Gothic Wedding Consultation",
+    "intro": "Share your date, venue, and early vision—even if it is just a moodboard or colour note. Biljana and Sonja reply within 24 to 48 hours.",
+    "successHeading": "Thank You — Your Wedding Enquiry Is With Us",
+    "successBody": "Biljana and Sonja have received your gothic wedding brief and will check studio availability for your date within 24 to 48 hours.",
+    "dateLabel": "Wedding Date *",
+    "postcodeLabel": "Venue Name & Town *",
+    "postcodePlaceholder": "e.g. Maylands Golf Club, Essex or London venue",
+    "budgetLabel": "Approximate Floral Budget *",
+    "paletteLabel": "Palette, Mood & Elements Required *",
+    "palettePlaceholder": "e.g. Black roses & oxblood with ivory accents, bridal bouquet, ceremony arch, candlelit long tables...",
+    "photosLabel": "Moodboard / Inspiration Photos (Optional)",
+    "photosHint": "Up to 3 images (5MB each)",
+    "nameLabel": "Your Name(s) *",
+    "emailLabel": "Email Address *",
+    "phoneLabel": "Mobile Number *",
+    "notesLabel": "Guest Count or Additional Notes (Optional)",
+    "notesPlaceholder": "Approximate guest count, number of tables, or anything else you'd like us to know...",
+    "submitLabel": "Request My Wedding Consultation",
+    "directPrefix": "Prefer to chat through your ideas first? Call Biljana & Sonja on",
+    "directMiddle": "or email"
+  },
+  "faq": {
+    "eyebrow": "Good to Know",
+    "heading": "Gothic Wedding FAQs",
+    "items": [
+      {
+        "question": "How far in advance should we book our wedding date?",
+        "answer": "We take on a strictly limited number of weddings each year so every couple receives our full attention. We recommend enquiring 6 to 12 months ahead (2027 dates are open now), though we are always happy to check shorter timelines."
+      },
+      {
+        "question": "Do you travel across Essex and London for gothic weddings?",
+        "answer": "Yes. From our Romford studio, we travel across Essex (including Brentwood, Chigwell, Chelmsford, Epping, and Upminster) and throughout East & Central London for estates, townhouses, private clubs, and historic venues."
+      },
+      {
+        "question": "Do you supply dark stoneware urns, vessels, and taper candles?",
+        "answer": "Yes—our proposals include hired dark stoneware compotes, matte-black pedestal urns, glass candle hurricanes, and full post-event collection so you and your venue team have zero clear-down stress."
+      },
+      {
+        "question": "Can we mix gothic florals with classic ivory or blush tones?",
+        "answer": "Absolutely. Many couples love dark-romantic contrast—deep oxblood and black roses paired with warm ivory garden roses, champagne hues, or sculptural greenery."
+      }
+    ],
+    "backLink": {
+      "label": "← Back to The Gothic Wing",
+      "href": "/edits/gothic/"
+    },
+    "classicLink": {
+      "label": "View Classic Weddings & Events →",
+      "href": "/weddings-events/"
+    }
+  }
+}
